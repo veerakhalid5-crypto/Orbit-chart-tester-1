@@ -2,173 +2,222 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TradeDesk — Professional Charting & Teaching Platform</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TradeDesk — Professional Charting Workstation</title>
 <script src="https://unpkg.com/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{
-  --bg:#0b0e14; --panel:#11151d; --panel2:#161b26; --border:#222a38;
-  --text:#d7deea; --muted:#7d8a9e; --accent:#2f6bff; --accent2:#5b8cff;
-  --up:#26a69a; --down:#ef5350; --chart-bg:#0b0e14; --grid:#161c27;
-  --hover:#1b2230; --shadow:0 8px 30px rgba(0,0,0,.45);
+  --bg:#0b0e14;--panel:#11151d;--panel2:#161b26;--border:#222a38;--border2:#2c3648;
+  --text:#d7deea;--muted:#7d8a9e;--accent:#2f6bff;--accent2:#5b8cff;
+  --up:#26a69a;--down:#ef5350;--chart-bg:#0b0e14;--grid:#161c27;
+  --hover:#1b2230;--shadow:0 12px 40px rgba(0,0,0,.5);--toolbar:#0e121a;
 }
 html[data-theme="light"]{
-  --bg:#f4f6fa; --panel:#ffffff; --panel2:#f0f3f8; --border:#d9e0ea;
-  --text:#1c2430; --muted:#637083; --accent:#1f5eff; --accent2:#3f78ff;
-  --chart-bg:#ffffff; --grid:#eef2f7; --hover:#e9eef6; --shadow:0 8px 30px rgba(0,0,0,.12);
+  --bg:#f4f6fa;--panel:#ffffff;--panel2:#f0f3f8;--border:#d9e0ea;--border2:#c4cede;
+  --text:#1c2430;--muted:#637083;--accent:#1f5eff;--accent2:#3f78ff;
+  --chart-bg:#ffffff;--grid:#eef2f7;--hover:#e9eef6;--shadow:0 12px 40px rgba(0,0,0,.14);--toolbar:#eef1f6;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--bg);color:var(--text);
+html,body{height:100%;margin:0;background:var(--bg);color:var(--text);overflow:hidden;
   font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif;
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow:hidden}
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 button,input,select{font:inherit;color:inherit}
-button{background:transparent;border:0;cursor:pointer}
-::-webkit-scrollbar{width:9px;height:9px}
-::-webkit-scrollbar-thumb{background:#2a3344;border-radius:6px}
-html[data-theme="light"] ::-webkit-scrollbar-thumb{background:#c3cddb}
-::-webkit-scrollbar-track{background:transparent}
+button{background:transparent;border:0;cursor:pointer;padding:0}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px}
 
-#app{display:flex;flex-direction:column;height:100%}
+/* ========== APP LAYOUT ========== */
+#app{display:flex;flex-direction:column;height:100vh;width:100vw}
 
-/* ---------- top bar ---------- */
-#topbar{display:flex;align-items:center;gap:6px;height:46px;padding:0 10px;
-  background:var(--panel);border-bottom:1px solid var(--border);flex:0 0 auto;z-index:30}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.3px;
-  padding-right:10px;margin-right:4px;border-right:1px solid var(--border)}
-.brand i{width:10px;height:10px;border-radius:3px;background:var(--accent);display:block}
-.brand small{font-weight:500;color:var(--muted);font-size:10px}
-.tb-btn{height:30px;padding:0 10px;border-radius:6px;color:var(--text);
-  display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.tb-btn:hover{background:var(--hover)}
-.tb-btn.active{background:var(--accent);color:#fff}
-.tb-sep{width:1px;height:22px;background:var(--border);margin:0 4px}
-.spacer{flex:1}
-#symbolBtn{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px;border-radius:6px;
-  background:var(--panel2);border:1px solid var(--border);min-width:170px}
+/* ========== TOP BAR ========== */
+#topbar{flex:0 0 42px;height:42px;display:flex;align-items:center;gap:8px;
+  padding:0 12px;background:var(--toolbar);border-bottom:1px solid var(--border);z-index:20}
+.brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;letter-spacing:.2px;
+  padding-right:10px;margin-right:2px;border-right:1px solid var(--border)}
+.brand i{width:8px;height:8px;border-radius:2px;background:var(--accent)}
+.brand small{font-weight:500;color:var(--muted);font-size:9.5px;letter-spacing:.4px}
+#symbolBtn{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:6px;
+  background:var(--panel);border:1px solid var(--border);transition:.15s}
 #symbolBtn:hover{border-color:var(--accent)}
-#symbolBtn b{font-weight:600}
-#symbolBtn span{color:var(--muted);font-size:11px;margin-left:auto}
-#tfGroup{display:flex;gap:2px;background:var(--panel2);border:1px solid var(--border);
-  border-radius:7px;padding:2px}
-.tf-btn{height:24px;padding:0 7px;border-radius:5px;color:var(--muted);font-size:11.5px;font-weight:600}
-.tf-btn:hover{background:var(--hover);color:var(--text)}
-.tf-btn.active{background:var(--accent);color:#fff}
-.tf-btn:disabled{opacity:.28;cursor:not-allowed}
-#chartTypeSel{height:30px;background:var(--panel2);border:1px solid var(--border);
-  border-radius:6px;padding:0 6px;outline:none}
+#symbolBtn b{font-weight:600;font-size:12.5px}
+#symbolBtn span{color:var(--muted);font-size:10.5px}
+#symbolBtn .caret{color:var(--muted);font-size:9px;margin-left:2px}
+.tf-pills{display:flex;gap:1px;background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:2px}
+.tf-pill{height:24px;padding:0 8px;border-radius:5px;font-size:11px;font-weight:600;color:var(--muted);transition:.12s}
+.tf-pill:hover{background:var(--hover);color:var(--text)}
+.tf-pill.active{background:var(--accent);color:#fff}
+.tf-more{height:24px;padding:0 6px;border-radius:5px;font-size:11px;color:var(--muted)}
+.tf-more:hover{background:var(--hover);color:var(--text)}
+#chartTypeSel{height:30px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:0 8px;font-size:11.5px;outline:none}
+.spacer{flex:1}
+.tb-btn{width:32px;height:30px;border-radius:6px;display:grid;place-items:center;
+  color:var(--muted);font-size:15px;transition:.12s}
+.tb-btn:hover{background:var(--hover);color:var(--text)}
+.tb-btn.wide{width:auto;padding:0 10px;display:inline-flex;gap:6px;font-size:11.5px;font-weight:600}
+.tb-btn.active{background:var(--accent);color:#fff}
 
-/* ---------- layout ---------- */
-#body{flex:1;display:flex;min-height:0}
-#leftPanel{width:248px;flex:0 0 248px;background:var(--panel);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;min-height:0;transition:margin-left .22s ease}
-#rightPanel{width:286px;flex:0 0 286px;background:var(--panel);border-left:1px solid var(--border);
-  display:flex;flex-direction:column;min-height:0;transition:margin-right .22s ease}
-body.present #leftPanel{margin-left:-248px}
-body.present #rightPanel{margin-right:-286px}
-body.present #topbar{height:0;overflow:hidden;border:0}
-body.present #presentExit{display:flex}
-#presentExit{display:none;position:fixed;top:12px;right:12px;z-index:100;background:var(--panel);
-  border:1px solid var(--border);border-radius:8px;padding:7px 12px;box-shadow:var(--shadow)}
+/* ========== WORKSPACE ========== */
+#workspace{flex:1;display:flex;min-height:0;min-width:0}
 
-/* ---------- panels ---------- */
-.ptabs{display:flex;border-bottom:1px solid var(--border);flex:0 0 auto}
-.ptab{flex:1;padding:9px 4px;text-align:center;color:var(--muted);font-weight:600;font-size:11.5px;
-  letter-spacing:.3px;border-bottom:2px solid transparent}
-.ptab:hover{color:var(--text)}
-.ptab.active{color:var(--accent2);border-bottom-color:var(--accent)}
-.psearch{padding:8px;flex:0 0 auto;display:flex;gap:6px}
-.psearch input{flex:1;height:30px;background:var(--panel2);border:1px solid var(--border);
-  border-radius:6px;padding:0 9px;outline:none;min-width:0}
-.psearch input:focus{border-color:var(--accent)}
-.chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 8px 8px;flex:0 0 auto}
-.chip{height:24px;padding:0 9px;border-radius:12px;background:var(--panel2);
-  border:1px solid var(--border);font-size:11px;color:var(--muted)}
-.chip.active{background:rgba(47,107,255,.18);border-color:var(--accent);color:var(--accent2)}
-.plist{flex:1;overflow-y:auto;min-height:0;padding:0 6px 10px}
-.sym-row{display:flex;align-items:center;gap:7px;width:100%;padding:6px 8px;border-radius:6px;text-align:left}
-.sym-row:hover{background:var(--hover)}
-.sym-row.active{background:rgba(47,107,255,.16)}
-.sym-row .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
-.sym-row .nm{font-weight:600;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sym-row .ex{margin-left:auto;font-size:10px;color:var(--muted);flex:0 0 auto}
-.list-note{padding:8px 10px;color:var(--muted);font-size:11px}
-.empty{padding:18px 12px;color:var(--muted);font-size:12px;text-align:center}
-
-/* indicator / object rows */
-.ind-row{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:6px;margin:1px 4px}
-.ind-row:hover{background:var(--hover)}
-.ind-row .iname{flex:1;min-width:0;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ind-row .icat{font-size:10px;color:var(--muted)}
-.ibtn{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:var(--muted);flex:0 0 auto}
-.ibtn:hover{background:var(--panel2);color:var(--text)}
-.ibtn.on{color:var(--accent2)}
-.sect{padding:9px 10px 4px;font-size:10.5px;font-weight:700;letter-spacing:.8px;color:var(--muted);text-transform:uppercase}
-.lib-row{display:flex;align-items:center;gap:7px;width:100%;padding:6px 9px;border-radius:6px;text-align:left}
-.lib-row:hover{background:var(--hover)}
-.lib-row .add{margin-left:auto;color:var(--accent2);font-size:16px;line-height:1}
-
-/* ---------- chart ---------- */
-#chartWrap{flex:1;position:relative;min-width:0;background:var(--chart-bg);overflow:hidden}
-#chart{position:absolute;inset:0}
-#drawCanvas{position:absolute;inset:0;z-index:5;pointer-events:none}
-#drawCanvas.active{pointer-events:auto;cursor:crosshair}
-#legend{position:absolute;top:8px;left:10px;z-index:10;pointer-events:none;
-  display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:11.5px;
-  background:rgba(10,14,22,.72);border:1px solid var(--border);border-radius:7px;
-  padding:5px 9px;backdrop-filter:blur(6px);max-width:calc(100% - 20px)}
-html[data-theme="light"] #legend{background:rgba(255,255,255,.82)}
-#legend .lg-sym{font-weight:700;font-size:12px}
-#legend .lg-tf{color:var(--muted);font-weight:600}
-#legend .lg-v{color:var(--muted)}
-#legend .lg-v b{color:var(--text);font-weight:600;margin-left:3px}
-#legend .up{color:var(--up)} #legend .down{color:var(--down)}
-#statusPill{position:absolute;bottom:8px;right:12px;z-index:10;font-size:10.5px;color:var(--muted);
-  background:rgba(10,14,22,.72);border:1px solid var(--border);border-radius:20px;padding:3px 10px;
-  display:flex;align-items:center;gap:6px;pointer-events:none;backdrop-filter:blur(6px)}
-html[data-theme="light"] #statusPill{background:rgba(255,255,255,.85)}
-#statusPill .dot{width:7px;height:7px;border-radius:50%;background:var(--up)}
-#statusPill.warn .dot{background:#f0a020}
-#statusPill.err .dot{background:var(--down)}
-#toolPalette{position:absolute;left:10px;top:50%;transform:translateY(-50%);z-index:12;
-  display:none;flex-direction:column;gap:2px;background:var(--panel);border:1px solid var(--border);
-  border-radius:10px;padding:4px;box-shadow:var(--shadow);max-height:72%;overflow-y:auto}
-#toolPalette.show{display:flex}
-.tool-btn{width:34px;height:34px;border-radius:7px;display:grid;place-items:center;color:var(--muted);font-size:16px}
+/* ========== TOOL RAIL ========== */
+#toolRail{flex:0 0 44px;width:44px;background:var(--panel);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;padding:6px 2px;gap:1px;overflow-y:auto;overflow-x:hidden;
+  transition:margin-left .2s ease}
+body.noRail #toolRail{margin-left:-44px}
+.tool-btn{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;
+  font-size:16px;color:var(--muted);position:relative;transition:.12s;flex:0 0 auto}
 .tool-btn:hover{background:var(--hover);color:var(--text)}
 .tool-btn.active{background:var(--accent);color:#fff}
-#selBar{position:absolute;z-index:13;display:none;align-items:center;gap:6px;background:var(--panel);
-  border:1px solid var(--border);border-radius:9px;padding:4px 7px;box-shadow:var(--shadow);font-size:11px}
-#selBar.show{display:flex}
-#selBar input[type=color]{width:26px;height:24px;border:0;background:none;padding:0;cursor:pointer}
-#selBar select{height:24px;background:var(--panel2);border:1px solid var(--border);border-radius:5px}
+.tool-btn .chev{position:absolute;bottom:1px;right:2px;font-size:7px;opacity:.75;
+  width:12px;height:12px;display:grid;place-items:center;border-radius:3px}
+.tool-btn .chev:hover{background:rgba(255,255,255,.15)}
+.tool-sep{height:1px;background:var(--border);margin:4px 8px;flex:0 0 auto}
+.tool-group-label{font-size:8px;color:var(--muted);text-align:center;letter-spacing:.5px;
+  padding:2px 0;text-transform:uppercase;font-weight:700;opacity:.7}
 
-/* ---------- modal ---------- */
-.modal-back{position:fixed;inset:0;background:rgba(4,7,12,.62);z-index:200;
-  display:none;align-items:center;justify-content:center;backdrop-filter:blur(3px)}
+/* ========== CHART AREA ========== */
+#chartArea{flex:1;position:relative;min-width:0;min-height:0;background:var(--chart-bg);overflow:hidden}
+#chart{position:absolute;inset:0}
+#drawCanvas{position:absolute;inset:0;z-index:5;pointer-events:none}
+#drawCanvas.active{pointer-events:auto}
+#drawCanvas.tool{cursor:crosshair}
+#drawCanvas.eraser{cursor:cell}
+
+#legend{position:absolute;top:8px;left:10px;z-index:8;pointer-events:none;
+  display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:11px;
+  background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;
+  padding:4px 9px;backdrop-filter:blur(8px);max-width:calc(100% - 20px)}
+html[data-theme="light"] #legend{background:rgba(255,255,255,.88)}
+#legend .sym{font-weight:700;font-size:12px}
+#legend .tf{color:var(--muted);font-weight:600}
+#legend .v{color:var(--muted)}
+#legend .v b{color:var(--text);font-weight:600;margin-left:2px}
+#legend .up{color:var(--up)}#legend .down{color:var(--down)}
+
+#statusBar{position:absolute;bottom:6px;right:10px;z-index:8;pointer-events:none;
+  font-size:10px;color:var(--muted);background:rgba(10,14,22,.72);
+  border:1px solid var(--border);border-radius:20px;padding:2px 9px;
+  display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
+html[data-theme="light"] #statusBar{background:rgba(255,255,255,.88)}
+#statusBar .dot{width:6px;height:6px;border-radius:50%;background:var(--up)}
+#statusBar.warn .dot{background:#f0a020}
+#statusBar.err .dot{background:var(--down)}
+
+/* selection bar */
+#selBar{position:absolute;z-index:12;display:none;align-items:center;gap:6px;
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  padding:4px 7px;box-shadow:var(--shadow);font-size:11px}
+#selBar.show{display:flex}
+#selBar input[type=color]{width:26px;height:24px;border:0;background:none;padding:0;cursor:pointer;border-radius:4px}
+#selBar select{height:24px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;font-size:11px;padding:0 4px}
+#selBar .sbtn{width:24px;height:24px;border-radius:5px;display:grid;place-items:center;color:var(--muted);font-size:13px}
+#selBar .sbtn:hover{background:var(--panel2);color:var(--text)}
+
+/* ========== PRESENTATION MODE ========== */
+body.present #topbar{height:0;overflow:hidden;border:0;padding:0;flex:0 0 0}
+body.present #toolRail{background:rgba(17,21,29,.6);backdrop-filter:blur(10px)}
+body.present #legend{background:rgba(10,14,22,.5)}
+#presentExit{display:none;position:fixed;top:10px;right:10px;z-index:100;
+  background:var(--panel);border:1px solid var(--border);border-radius:7px;
+  padding:6px 11px;box-shadow:var(--shadow);font-size:11px;font-weight:600}
+body.present #presentExit{display:flex;align-items:center;gap:5px}
+#presentExit:hover{border-color:var(--accent)}
+
+/* ========== FLYOUTS ========== */
+.flyout{position:absolute;z-index:50;background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;box-shadow:var(--shadow);display:none;overflow:hidden;
+  backdrop-filter:blur(12px)}
+.flyout.show{display:block}
+.flyout-header{padding:10px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:8px;font-weight:600;font-size:12px}
+.flyout-header input{flex:1;height:28px;background:var(--panel2);border:1px solid var(--border);
+  border-radius:6px;padding:0 9px;outline:none;font-size:12px}
+.flyout-header input:focus{border-color:var(--accent)}
+.flyout-body{overflow-y:auto;max-height:70vh;padding:4px 0}
+.flyout-close{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;
+  color:var(--muted);font-size:14px;margin-left:auto}
+.flyout-close:hover{background:var(--hover);color:var(--text)}
+
+/* symbol flyout */
+#symbolFlyout{top:48px;left:12px;width:380px}
+#symbolFlyout .market-tabs{display:flex;gap:2px;padding:6px 10px;border-bottom:1px solid var(--border)}
+.mkt-tab{height:26px;padding:0 12px;border-radius:5px;font-size:11.5px;font-weight:600;color:var(--muted)}
+.mkt-tab:hover{background:var(--hover);color:var(--text)}
+.mkt-tab.active{background:var(--accent);color:#fff}
+#symbolFlyout .exch-row{display:flex;flex-wrap:wrap;gap:4px;padding:6px 10px;border-bottom:1px solid var(--border)}
+.exch-chip{height:22px;padding:0 8px;border-radius:11px;font-size:10.5px;
+  background:var(--panel2);border:1px solid var(--border);color:var(--muted)}
+.exch-chip:hover{border-color:var(--accent2);color:var(--text)}
+.exch-chip.active{background:rgba(47,107,255,.18);border-color:var(--accent);color:var(--accent2)}
+.sym-item{display:flex;align-items:center;gap:8px;width:100%;padding:7px 12px;text-align:left;font-size:12px}
+.sym-item:hover{background:var(--hover)}
+.sym-item.active{background:rgba(47,107,255,.16)}
+.sym-item .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.sym-item .nm{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sym-item .ex{font-size:10px;color:var(--muted);flex:0 0 auto}
+.flyout-note{padding:7px 12px;color:var(--muted);font-size:10.5px;text-align:center}
+
+/* indicator flyout */
+#indicatorFlyout{top:48px;right:12px;width:340px}
+.ind-active-row{display:flex;align-items:center;gap:6px;padding:5px 10px}
+.ind-active-row:hover{background:var(--hover)}
+.ind-active-row .nm{flex:1;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ind-active-row .cat{font-size:9.5px;color:var(--muted)}
+.ind-active-row .ibtn{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;
+  color:var(--muted);font-size:12px;flex:0 0 auto}
+.ind-active-row .ibtn:hover{background:var(--panel2);color:var(--text)}
+.ind-active-row .ibtn.on{color:var(--accent2)}
+.ind-cat{font-size:9.5px;font-weight:700;letter-spacing:.6px;color:var(--accent2);
+  text-transform:uppercase;padding:8px 12px 3px}
+.ind-lib-row{display:flex;align-items:center;gap:8px;width:100%;padding:6px 12px;text-align:left;font-size:12px}
+.ind-lib-row:hover{background:var(--hover)}
+.ind-lib-row .add{margin-left:auto;color:var(--accent2);font-size:15px;line-height:1}
+
+/* layout flyout */
+#layoutFlyout{top:48px;right:12px;width:340px}
+.layout-item{display:flex;align-items:center;gap:6px;padding:7px 10px}
+.layout-item .info{flex:1;min-width:0}
+.layout-item .nm{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.layout-item .meta{font-size:10px;color:var(--muted)}
+.layout-item .ibtn{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;
+  color:var(--muted);font-size:11px;flex:0 0 auto}
+.layout-item .ibtn:hover{background:var(--panel2);color:var(--text)}
+.save-row{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border)}
+.save-row input{flex:1;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 8px;font-size:11.5px;outline:none}
+.save-row input:focus{border-color:var(--accent)}
+
+/* tool flyout (submenu) */
+#toolFlyout{left:50px;padding:4px;min-width:170px}
+.tool-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;
+  border-radius:5px;font-size:11.5px;text-align:left}
+.tool-item:hover{background:var(--hover)}
+.tool-item.active{background:var(--accent);color:#fff}
+.tool-item .tic{font-size:14px;width:18px;text-align:center}
+
+/* ========== MODAL ========== */
+.modal-back{position:fixed;inset:0;background:rgba(4,7,12,.66);z-index:200;
+  display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .modal-back.show{display:flex}
-.modal{width:min(520px,92vw);max-height:84vh;overflow:auto;background:var(--panel);
-  border:1px solid var(--border);border-radius:13px;box-shadow:var(--shadow)}
-.modal h3{margin:0;padding:14px 16px;border-bottom:1px solid var(--border);font-size:14px}
+.modal{width:min(480px,92vw);max-height:84vh;overflow:auto;background:var(--panel);
+  border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
+.modal h3{margin:0;padding:13px 16px;border-bottom:1px solid var(--border);font-size:13px}
 .modal .mbody{padding:14px 16px}
-.modal .mfoot{padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end}
-.btn{height:32px;padding:0 14px;border-radius:7px;background:var(--panel2);
-  border:1px solid var(--border);font-weight:600}
+.modal .mfoot{padding:11px 16px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end}
+.btn{height:30px;padding:0 13px;border-radius:6px;background:var(--panel2);
+  border:1px solid var(--border);font-weight:600;font-size:11.5px}
 .btn:hover{border-color:var(--accent)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.field{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.field label{flex:0 0 120px;color:var(--muted);font-size:12px}
-.field input[type=number],.field input[type=text]{flex:1;height:30px;background:var(--panel2);
-  border:1px solid var(--border);border-radius:6px;padding:0 8px;outline:none;min-width:0}
-.field input[type=color]{width:44px;height:30px;border:1px solid var(--border);
-  border-radius:6px;background:var(--panel2);padding:2px}
-.field select{flex:1;height:30px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 6px}
-.layout-row{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);
-  border-radius:8px;margin-bottom:7px}
-.layout-row .lname{flex:1;font-weight:600;font-size:12px}
-.layout-row .lmeta{font-size:10.5px;color:var(--muted)}
-#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);
-  background:var(--panel);border:1px solid var(--border);border-radius:9px;padding:9px 16px;
-  box-shadow:var(--shadow);z-index:300;opacity:0;transition:.25s;pointer-events:none;font-size:12px}
+.field{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.field label{flex:0 0 110px;color:var(--muted);font-size:11.5px}
+.field input[type=number],.field input[type=text]{flex:1;height:28px;background:var(--panel2);
+  border:1px solid var(--border);border-radius:6px;padding:0 8px;outline:none;min-width:0;font-size:12px}
+.field input[type=color]{width:40px;height:28px;border:1px solid var(--border);border-radius:6px;background:var(--panel2);padding:1px}
+.field select{flex:1;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 5px;font-size:12px}
+
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(16px);
+  background:var(--panel);border:1px solid var(--border);border-radius:8px;
+  padding:8px 14px;box-shadow:var(--shadow);z-index:300;opacity:0;
+  transition:.22s;pointer-events:none;font-size:11.5px;font-weight:500}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .hidden{display:none!important}
 </style>
@@ -176,286 +225,214 @@ html[data-theme="light"] #statusPill{background:rgba(255,255,255,.85)}
 <body>
 <div id="app">
   <header id="topbar">
-    <div class="brand"><i></i><span>TradeDesk <small>pro charting</small></span></div>
-    <button id="symbolBtn" title="Search symbols"><b id="symbolLabel">—</b><span id="symbolEx">—</span></button>
-    <div id="tfGroup"></div>
+    <div class="brand"><i></i><span>TradeDesk</span></div>
+    <button id="symbolBtn" title="Search symbol (S)"><b id="symName">—</b><span id="symExch">—</span><span class="caret">▾</span></button>
+    <div class="tf-pills" id="tfPills"></div>
     <select id="chartTypeSel" title="Chart type">
       <option value="candles">Candles</option>
-      <option value="hollow">Hollow candles</option>
+      <option value="hollow">Hollow</option>
       <option value="bars">Bars</option>
       <option value="line">Line</option>
       <option value="area">Area</option>
       <option value="heikin">Heikin Ashi</option>
     </select>
-    <div class="tb-sep"></div>
-    <button class="tb-btn" id="indicatorBtn" title="Toggle indicator panel">ƒ Indicators</button>
-    <button class="tb-btn" id="drawBtn" title="Toggle drawing tools">✎ Draw</button>
     <div class="spacer"></div>
-    <button class="tb-btn" id="layoutsBtn" title="Save / load layouts">▤ Layouts</button>
-    <button class="tb-btn" id="themeBtn" title="Toggle theme">◐ Theme</button>
-    <button class="tb-btn" id="presentBtn" title="Presentation mode">▶ Present</button>
+    <button class="tb-btn wide" id="indBtn" title="Indicators (I)">ƒ <span>Indicators</span></button>
+    <button class="tb-btn wide" id="layBtn" title="Layouts (L)">▤ <span>Layouts</span></button>
+    <button class="tb-btn" id="themeBtn" title="Theme">◐</button>
+    <button class="tb-btn" id="presentBtn" title="Presentation (P)">▶</button>
     <button class="tb-btn" id="fsBtn" title="Fullscreen">⛶</button>
   </header>
 
-  <div id="body">
-    <aside id="leftPanel">
-      <div class="ptabs">
-        <button class="ptab active" data-mkt="crypto">Crypto</button>
-        <button class="ptab" data-mkt="forex">Forex</button>
-      </div>
-      <div class="psearch"><input id="symSearch" placeholder="Search symbol…" autocomplete="off"></div>
-      <div class="chips" id="exchangeChips"></div>
-      <div class="plist" id="symList"></div>
-    </aside>
-
-    <main id="chartWrap">
+  <div id="workspace">
+    <aside id="toolRail"></aside>
+    <main id="chartArea">
       <div id="chart"></div>
       <canvas id="drawCanvas"></canvas>
       <div id="legend">
-        <span class="lg-sym" id="lgSym">—</span>
-        <span class="lg-tf" id="lgTf"></span>
-        <span class="lg-v">O<b id="lgO">—</b></span>
-        <span class="lg-v">H<b id="lgH">—</b></span>
-        <span class="lg-v">L<b id="lgL">—</b></span>
-        <span class="lg-v">C<b id="lgC">—</b></span>
-        <span class="lg-v" id="lgChg"></span>
-        <span class="lg-v">Vol<b id="lgV">—</b></span>
+        <span class="sym" id="lgSym">—</span>
+        <span class="tf" id="lgTf"></span>
+        <span class="v">O<b id="lgO">—</b></span>
+        <span class="v">H<b id="lgH">—</b></span>
+        <span class="v">L<b id="lgL">—</b></span>
+        <span class="v">C<b id="lgC">—</b></span>
+        <span class="v" id="lgChg"></span>
+        <span class="v">V<b id="lgV">—</b></span>
       </div>
-      <div id="statusPill"><span class="dot"></span><span id="statusText">Idle</span></div>
-      <div id="toolPalette"></div>
+      <div id="statusBar"><span class="dot"></span><span id="statusText">Idle</span></div>
       <div id="selBar">
         <input type="color" id="selColor" title="Colour">
         <select id="selWidth" title="Line width">
-          <option value="1">1 px</option><option value="1.5">1.5 px</option>
-          <option value="2">2 px</option><option value="3">3 px</option><option value="4">4 px</option>
+          <option value="1">1</option><option value="1.5">1.5</option>
+          <option value="2">2</option><option value="3">3</option>
+          <option value="4">4</option><option value="6">6</option>
         </select>
-        <button class="ibtn" id="selDup" title="Duplicate">⧉</button>
-        <button class="ibtn" id="selDel" title="Delete (Del)">🗑</button>
+        <select id="selStyle" title="Line style">
+          <option value="0">Solid</option><option value="1">Dashed</option>
+          <option value="2">Dotted</option><option value="3">Large dashes</option>
+        </select>
+        <button class="sbtn" id="selDup" title="Duplicate (Ctrl+D)">⧉</button>
+        <button class="sbtn" id="selDel" title="Delete (Del)">🗑</button>
       </div>
     </main>
-
-    <aside id="rightPanel">
-      <div class="ptabs">
-        <button class="ptab active" data-rtab="ind">Indicators</button>
-        <button class="ptab" data-rtab="obj">Objects</button>
-      </div>
-      <div id="rtabInd" style="display:flex;flex-direction:column;min-height:0;flex:1">
-        <div class="psearch"><input id="indSearch" placeholder="Search indicators…" autocomplete="off"></div>
-        <div class="plist" id="indPanel"></div>
-      </div>
-      <div id="rtabObj" class="plist" style="display:none"></div>
-    </aside>
   </div>
 </div>
 
 <button id="presentExit">✕ Exit presentation</button>
-<div id="toast"></div>
 
-<!-- generic modal -->
+<div id="symbolFlyout" class="flyout"></div>
+<div id="indicatorFlyout" class="flyout"></div>
+<div id="layoutFlyout" class="flyout"></div>
+<div id="toolFlyout" class="flyout"></div>
+
 <div class="modal-back" id="modalBack">
-  <div class="modal" id="modal">
+  <div class="modal">
     <h3 id="modalTitle"></h3>
     <div class="mbody" id="modalBody"></div>
     <div class="mfoot" id="modalFoot"></div>
   </div>
 </div>
 
+<div id="toast"></div>
+
 <script>
-/* =====================================================================
-   TradeDesk — single-file charting platform
-   Dependencies: Lightweight Charts v5 standalone (window.LightweightCharts)
-   ===================================================================== */
 'use strict';
 const LWC = window.LightweightCharts;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const debounce = (fn, ms) => { let t; return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; };
-const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const fmtNum = (v, p) => v == null || !isFinite(v) ? '—' : v.toFixed(p == null ? 2 : p);
+const compact = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : n.toFixed(2);
 
-function toast(msg, ms = 2600) {
+function toast(msg, ms = 2800) {
   const t = $('#toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), ms);
 }
-function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
 
-/* =========================== 1. STATE ================================ */
-const TF_ALL = ['1m','3m','5m','15m','30m','45m','1h','2h','4h','6h','8h','12h','1d','3d','1w','1M'];
-const TF_LABEL = { '1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','45m':'45m','1h':'1H',
-  '2h':'2H','4h':'4H','6h':'6H','8h':'8H','12h':'12H','1d':'1D','3d':'3D','1w':'1W','1M':'1M' };
-const TF_SEC = { '1m':60,'3m':180,'5m':300,'15m':900,'30m':1800,'45m':2700,'1h':3600,'2h':7200,
-  '4h':14400,'6h':21600,'8h':28800,'12h':43200,'1d':86400,'3d':259200,'1w':604800,'1M':2592000 };
+/* =========================== STATE =========================== */
+const TF_ALL = ['1m', '3m', '5m', '15m', '30m', '45m', '1h', '2h', '4h', '6h', '8h', '12h', '1d', '3d', '1w', '1M'];
+const TF_COMMON = ['1m', '5m', '15m', '1h', '4h', '1d'];
+const TF_LABEL = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '45m': '45m',
+  '1h': '1H', '2h': '2H', '4h': '4H', '6h': '6H', '8h': '8H', '12h': '12H',
+  '1d': '1D', '3d': '3D', '1w': '1W', '1M': '1M' };
 
 const state = {
-  symbol: null,          // symbol object
-  timeframe: '1h',
-  chartType: 'candles',
+  symbol: null, timeframe: '1h', chartType: 'candles',
   theme: localStorage.getItem('td_theme') || 'dark',
-  indicators: [],        // active instances
-  drawings: [],          // current symbol drawings
-  candles: [],
-  market: 'crypto',
-  exchange: 'all',
-  tool: null,
-  selectedId: null,
+  indicators: [], drawings: [], candles: [], pricePrecision: 2,
+  market: 'crypto', exchange: 'all',
+  tool: null, selectedId: null, loading: false,
   meta: {},
-  loading: false,
 };
 
-/* =========================== 2. DATA LAYER =========================== */
+/* =========================== DATA LAYER =========================== */
 const PROXIES = [
   u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
   u => 'https://corsproxy.io/?url=' + encodeURIComponent(u),
 ];
-
 async function fetchWithTimeout(url, ms = 9000) {
-  const ctl = new AbortController();
-  const id = setTimeout(() => ctl.abort(), ms);
-  try { return await fetch(url, { signal: ctl.signal, cache: 'no-store' }); }
-  finally { clearTimeout(id); }
+  const ctl = new AbortController(); const id = setTimeout(() => ctl.abort(), ms);
+  try { return await fetch(url, { signal: ctl.signal, cache: 'no-store' }); } finally { clearTimeout(id); }
 }
-
-/** Try direct, then CORS proxies. Returns parsed JSON. */
 async function fetchJSON(url, { direct = true, proxies = true } = {}) {
   const errors = [];
   if (direct) {
-    try {
-      const r = await fetchWithTimeout(url);
-      if (r.ok) return await r.json();
-      errors.push('HTTP ' + r.status);
-    } catch (e) { errors.push(e.message); }
+    try { const r = await fetchWithTimeout(url); if (r.ok) return await r.json(); errors.push('HTTP ' + r.status); }
+    catch (e) { errors.push(e.message); }
   }
   if (proxies) {
     for (const mk of PROXIES) {
-      try {
-        const r = await fetchWithTimeout(mk(url), 14000);
-        if (r.ok) return await r.json();
-        errors.push('proxy HTTP ' + r.status);
-      } catch (e) { errors.push('proxy ' + e.message); }
+      try { const r = await fetchWithTimeout(mk(url), 14000); if (r.ok) return await r.json(); errors.push('proxy ' + r.status); }
+      catch (e) { errors.push('proxy ' + e.message); }
     }
   }
-  throw new Error('All fetch paths failed: ' + errors.join(' | '));
+  throw new Error('All fetch paths failed: ' + errors.join('|'));
 }
 
-/* ---------- symbol catalogue ---------- */
 const catalog = { crypto: [], forex: [] };
 const EXCHANGES = ['all', 'binance', 'bybit', 'okx'];
-
 const BINANCE_BASE = 'https://data-api.binance.vision';
 const BINANCE_QUOTES = ['USDT', 'USDC', 'FDUSD', 'BTC', 'ETH'];
+const MAJORS = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'NZD'];
 
 async function loadCryptoCatalog() {
   const out = [];
-  // --- Binance (CORS-friendly mirror) ---
   try {
-    const info = await fetchJSON(`${BINANCE_BASE}/api/v3/exchangeInfo`, { proxies: true });
+    const info = await fetchJSON(`${BINANCE_BASE}/api/v3/exchangeInfo`);
     for (const s of info.symbols || []) {
-      if (s.status !== 'TRADING') continue;
-      if (!BINANCE_QUOTES.includes(s.quoteAsset)) continue;
+      if (s.status !== 'TRADING' || !BINANCE_QUOTES.includes(s.quoteAsset)) continue;
       const pf = (s.filters || []).find(f => f.filterType === 'PRICE_FILTER');
-      out.push({
-        id: 'binance:' + s.symbol, symbol: s.symbol, name: s.baseAsset + '/' + s.quoteAsset,
+      out.push({ id: 'binance:' + s.symbol, symbol: s.symbol, name: s.baseAsset + '/' + s.quoteAsset,
         market: 'crypto', exchange: 'Binance', venue: 'binance', type: 'spot',
-        base: s.baseAsset, quote: s.quoteAsset,
-        tickSize: pf ? parseFloat(pf.tickSize) : 0,
-        score: (s.quoteAsset === 'USDT' ? 100 : 40) + (s.baseAsset === 'BTC' ? 50 : 0)
-      });
+        base: s.baseAsset, quote: s.quoteAsset, tickSize: pf ? parseFloat(pf.tickSize) : 0,
+        score: (s.quoteAsset === 'USDT' ? 100 : 40) + (s.baseAsset === 'BTC' ? 50 : 0) });
     }
-  } catch (e) { console.warn('Binance catalog failed', e); }
+  } catch (e) { console.warn('Binance failed', e); }
 
-  // --- Bybit ---
   for (const cat of ['spot', 'linear']) {
     try {
-      const j = await fetchJSON(`https://api.bybit.com/v5/market/instruments-info?category=${cat}&limit=1000`, { proxies: true });
+      const j = await fetchJSON(`https://api.bybit.com/v5/market/instruments-info?category=${cat}&limit=1000`);
       for (const s of (j.result && j.result.list) || []) {
         if (s.status && s.status !== 'Trading') continue;
         if (cat === 'linear' && !/USDT$/.test(s.symbol)) continue;
-        out.push({
-          id: `bybit:${cat}:${s.symbol}`, symbol: s.symbol,
+        out.push({ id: `bybit:${cat}:${s.symbol}`, symbol: s.symbol,
           name: (s.baseCoin || s.symbol.replace(/USDT$/, '')) + '/' + (s.quoteCoin || 'USDT'),
           market: 'crypto', exchange: 'Bybit', venue: 'bybit', type: cat,
           base: s.baseCoin || '', quote: s.quoteCoin || 'USDT',
-          tickSize: s.priceFilter ? parseFloat(s.priceFilter.tickSize) : 0,
-          score: cat === 'linear' ? 30 : 35
-        });
+          tickSize: s.priceFilter ? parseFloat(s.priceFilter.tickSize) : 0, score: cat === 'linear' ? 30 : 35 });
       }
-    } catch (e) { console.warn('Bybit catalog failed', cat, e); }
+    } catch (e) { console.warn('Bybit failed', e); }
   }
 
-  // --- OKX ---
   for (const it of ['SPOT', 'SWAP']) {
     try {
-      const j = await fetchJSON(`https://www.okx.com/api/v5/public/instruments?instType=${it}`, { proxies: true });
+      const j = await fetchJSON(`https://www.okx.com/api/v5/public/instruments?instType=${it}`);
       for (const s of j.data || []) {
         if (s.state && s.state !== 'live') continue;
         if (it === 'SWAP' && !/-USDT-SWAP$/.test(s.instId)) continue;
         const parts = s.instId.split('-');
-        out.push({
-          id: `okx:${it}:${s.instId}`, symbol: s.instId,
+        out.push({ id: `okx:${it}:${s.instId}`, symbol: s.instId,
           name: parts[0] + '/' + parts[1] + (it === 'SWAP' ? ' perp' : ''),
           market: 'crypto', exchange: 'OKX', venue: 'okx', type: it.toLowerCase(),
           base: parts[0], quote: parts[1],
-          tickSize: s.tickSz ? parseFloat(s.tickSz) : 0,
-          score: it === 'SPOT' ? 28 : 22
-        });
+          tickSize: s.tickSz ? parseFloat(s.tickSz) : 0, score: it === 'SPOT' ? 28 : 22 });
       }
-    } catch (e) { console.warn('OKX catalog failed', it, e); }
+    } catch (e) { console.warn('OKX failed', e); }
   }
 
-  // dedupe by id, sort by score then name
   const seen = new Set();
-  const dedup = out.filter(s => !seen.has(s.id) && seen.add(s.id));
-  dedup.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
-  catalog.crypto = dedup;
+  catalog.crypto = out.filter(s => !seen.has(s.id) && seen.add(s.id))
+    .sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
 }
 
-const MAJORS = ['USD', 'EUR', 'GBP', 'JPY', 'AUD', 'CAD', 'CHF', 'NZD'];
-
 async function loadForexCatalog() {
-  const fallback = { USD:'US Dollar', EUR:'Euro', GBP:'British Pound', JPY:'Japanese Yen',
-    AUD:'Australian Dollar', CAD:'Canadian Dollar', CHF:'Swiss Franc', NZD:'New Zealand Dollar',
-    SEK:'Swedish Krona', NOK:'Norwegian Krone', DKK:'Danish Krone', PLN:'Polish Zloty',
-    CZK:'Czech Koruna', HUF:'Hungarian Forint', RON:'Romanian Leu', BGN:'Bulgarian Lev',
-    TRY:'Turkish Lira', ILS:'Israeli Shekel', ZAR:'South African Rand', MXN:'Mexican Peso',
-    BRL:'Brazilian Real', INR:'Indian Rupee', KRW:'South Korean Won', SGD:'Singapore Dollar',
-    HKD:'Hong Kong Dollar', CNY:'Chinese Yuan', IDR:'Indonesian Rupiah', MYR:'Malaysian Ringgit',
-    PHP:'Philippine Peso', THB:'Thai Baht', ISK:'Icelandic Krona' };
-  let currencies = fallback;
+  const fb = { USD: 1, EUR: 1, GBP: 1, JPY: 1, AUD: 1, CAD: 1, CHF: 1, NZD: 1, SEK: 1, NOK: 1, DKK: 1,
+    PLN: 1, CZK: 1, HUF: 1, RON: 1, BGN: 1, TRY: 1, ILS: 1, ZAR: 1, MXN: 1, BRL: 1, INR: 1, KRW: 1,
+    SGD: 1, HKD: 1, CNY: 1, IDR: 1, MYR: 1, PHP: 1, THB: 1, ISK: 1 };
+  let codes = Object.keys(fb);
   try {
-    const c = await fetchJSON('https://api.frankfurter.dev/v1/currencies', { proxies: true });
-    if (c && typeof c === 'object' && Object.keys(c).length > 5) currencies = c;
-  } catch (e) { console.warn('Frankfurter currencies failed, using fallback', e); }
-  const codes = Object.keys(currencies);
+    const c = await fetchJSON('https://api.frankfurter.dev/v1/currencies');
+    if (c && typeof c === 'object' && Object.keys(c).length > 5) codes = Object.keys(c);
+  } catch (e) { console.warn('Frankfurter currencies failed', e); }
   const out = [];
   for (const base of codes) for (const quote of codes) {
     if (base === quote) continue;
     const tier = (MAJORS.includes(base) && MAJORS.includes(quote)) ? 3
       : (MAJORS.includes(base) || MAJORS.includes(quote)) ? 2 : 1;
-    out.push({
-      id: `fx:${base}/${quote}`, symbol: `${base}/${quote}`, name: `${base}/${quote}`,
+    out.push({ id: `fx:${base}/${quote}`, symbol: `${base}/${quote}`, name: `${base}/${quote}`,
       market: 'forex', exchange: 'ECB · Frankfurter', venue: 'frankfurter', type: 'daily',
-      base, quote, tickSize: 0, score: tier
-    });
+      base, quote, tickSize: 0, score: tier });
   }
   out.sort((a, b) => (b.score - a.score) || a.name.localeCompare(b.name));
   catalog.forex = out;
 }
 
-/* ---------- candle fetching ---------- */
-function normCandle(t, o, h, l, c, v) { return { time: t, open: o, high: h, low: l, close: c, volume: v || 0 }; }
-
-function aggregate(candles, keyFn) {
-  const out = [];
-  let cur = null, curKey = null;
-  for (const c of candles) {
-    const k = keyFn(c);
-    if (k !== curKey) { if (cur) out.push(cur); curKey = k; cur = { ...c }; }
-    else { cur.high = Math.max(cur.high, c.high); cur.low = Math.min(cur.low, c.low);
-      cur.close = c.close; cur.volume += c.volume; }
-  }
-  if (cur) out.push(cur);
-  return out;
-}
+/* =========================== CANDLE FETCH =========================== */
+const normCandle = (t, o, h, l, c, v) => ({ time: t, open: o, high: h, low: l, close: c, volume: v || 0 });
 function aggFactor(candles, f) {
   const out = [];
   for (let i = 0; i < candles.length; i += f) {
@@ -466,61 +443,57 @@ function aggFactor(candles, f) {
   }
   return out;
 }
+function aggregateBy(candles, keyFn) {
+  const out = []; let cur = null, curKey = null;
+  for (const c of candles) {
+    const k = keyFn(c);
+    if (k !== curKey) { if (cur) out.push(cur); curKey = k; cur = { ...c }; }
+    else { cur.high = Math.max(cur.high, c.high); cur.low = Math.min(cur.low, c.low); cur.close = c.close; cur.volume += c.volume; }
+  }
+  if (cur) out.push(cur);
+  return out;
+}
 
 async function fetchBinance(sym, tf) {
-  const interval = tf;
   let all = [], endTime = null;
   for (let page = 0; page < 2; page++) {
-    let url = `${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${interval}&limit=1000`;
+    let url = `${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${tf}&limit=1000`;
     if (endTime) url += `&endTime=${endTime}`;
-    const rows = await fetchJSON(url, { proxies: true });
-    const chunk = rows.map(r => normCandle(Math.floor(r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5]));
-    all = chunk.concat(all);
+    const rows = await fetchJSON(url);
+    all = rows.map(r => normCandle(Math.floor(r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5])).concat(all);
     endTime = rows[0][0] - 1;
     if (rows.length < 1000) break;
   }
   return all;
 }
-
 async function fetchBybit(sym, tf) {
-  const map = { '1m':'1','3m':'3','5m':'5','15m':'15','30m':'30','1h':'60','2h':'120','4h':'240',
-    '6h':'360','12h':'720','1d':'D','3d':'D','1w':'W','1M':'M' };
-  if (tf === '45m' || tf === '8h') throw new Error('Bybit does not support this interval directly');
+  const map = { '1m': '1', '3m': '3', '5m': '5', '15m': '15', '30m': '30', '1h': '60', '2h': '120',
+    '4h': '240', '6h': '360', '12h': '720', '1d': 'D', '3d': 'D', '1w': 'W', '1M': 'M' };
   const cat = sym.type === 'linear' ? 'linear' : 'spot';
-  const j = await fetchJSON(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym.symbol}&interval=${map[tf]}&limit=1000`, { proxies: true });
-  const list = (j.result && j.result.list) || [];
-  return list.map(r => normCandle(Math.floor(+r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5])).reverse();
+  const j = await fetchJSON(`https://api.bybit.com/v5/market/kline?category=${cat}&symbol=${sym.symbol}&interval=${map[tf]}&limit=1000`);
+  return ((j.result && j.result.list) || []).map(r => normCandle(Math.floor(+r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5])).reverse();
 }
-
 async function fetchOKX(sym, tf) {
-  const map = { '1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','1h':'1H','2h':'2H','4h':'4H',
-    '6h':'6H','12h':'12H','1d':'1D','3d':'3D','1w':'1W','1M':'1M' };
-  if (tf === '45m' || tf === '8h') throw new Error('OKX does not support this interval directly');
+  const map = { '1m': '1m', '3m': '3m', '5m': '5m', '15m': '15m', '30m': '30m', '1h': '1H', '2h': '2H',
+    '4h': '4H', '6h': '6H', '12h': '12H', '1d': '1D', '3d': '3D', '1w': '1W', '1M': '1M' };
   let all = [], after = null;
   for (let p = 0; p < 3; p++) {
     let url = `https://www.okx.com/api/v5/market/candles?instId=${sym.symbol}&bar=${map[tf]}&limit=300`;
     if (after) url += `&after=${after}`;
-    const j = await fetchJSON(url, { proxies: true });
-    const rows = j.data || [];
-    if (!rows.length) break;
-    const chunk = rows.map(r => normCandle(Math.floor(+r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5]));
-    all = chunk.concat(all);
+    const j = await fetchJSON(url);
+    const rows = j.data || []; if (!rows.length) break;
+    all = rows.map(r => normCandle(Math.floor(+r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5])).concat(all);
     after = rows[rows.length - 1][0];
     if (rows.length < 300) break;
   }
   return all;
 }
-
 async function fetchFrankfurter(sym, tf) {
-  if (!['1d', '1w', '1M'].includes(tf)) {
-    throw new Error('Intraday Forex is not available from the keyless ECB source. Use 1D / 1W / 1M.');
-  }
   const days = tf === '1d' ? 1400 : tf === '1w' ? 1800 : 2200;
-  const end = new Date();
-  const start = new Date(end.getTime() - days * 86400e3);
+  const end = new Date(), start = new Date(end.getTime() - days * 86400e3);
   const iso = d => d.toISOString().slice(0, 10);
   const url = `https://api.frankfurter.dev/v1/${iso(start)}..${iso(end)}?base=${sym.base}&symbols=${sym.quote}`;
-  const j = await fetchJSON(url, { proxies: true });
+  const j = await fetchJSON(url);
   const rates = j.rates || {};
   const dates = Object.keys(rates).sort();
   let prev = null; const out = [];
@@ -531,47 +504,48 @@ async function fetchFrankfurter(sym, tf) {
     out.push(normCandle(t, open, Math.max(open, close), Math.min(open, close), close, 0));
     prev = close;
   }
-  if (tf === '1w') return aggregate(out, c => { const dd = new Date(c.time * 1000); const day = (dd.getUTCDay() + 6) % 7; return Math.floor((c.time - day * 86400) / 604800); });
-  if (tf === '1M') return aggregate(out, c => { const dd = new Date(c.time * 1000); return dd.getUTCFullYear() * 100 + dd.getUTCMonth(); });
+  if (tf === '1w') return aggregateBy(out, c => { const dd = new Date(c.time * 1000); const day = (dd.getUTCDay() + 6) % 7; return Math.floor((c.time - day * 86400) / 604800); });
+  if (tf === '1M') return aggregateBy(out, c => { const dd = new Date(c.time * 1000); return dd.getUTCFullYear() * 100 + dd.getUTCMonth(); });
   return out;
 }
 
 async function fetchCandles(sym, tf) {
   let candles, note = '';
   if (sym.venue === 'frankfurter') {
+    if (!['1d', '1w', '1M'].includes(tf)) throw new Error('Intraday Forex requires a paid data provider or proxy');
     candles = await fetchFrankfurter(sym, tf);
-    note = 'ECB daily reference · OHLC approximated';
+    note = 'ECB daily reference';
   } else {
-    let srcTf = tf, aggregateFactor = 0;
-    if (tf === '45m') { srcTf = '15m'; aggregateFactor = 3; }
-    if (tf === '8h' && sym.venue === 'binance') srcTf = '8h';
+    let srcTf = tf, aggFactorVal = 0;
+    if (tf === '45m') { srcTf = '15m'; aggFactorVal = 3; }
+    if (tf === '8h' && sym.venue !== 'binance') { srcTf = '4h'; aggFactorVal = 2; }
     if (sym.venue === 'binance') candles = await fetchBinance(sym, srcTf);
-    else if (sym.venue === 'bybit') {
-      if (tf === '8h') { candles = await fetchBybit(sym, '4h'); aggregateFactor = 2; }
-      else candles = await fetchBybit(sym, srcTf);
-    }
-    else if (sym.venue === 'okx') {
-      if (tf === '8h') { candles = await fetchOKX(sym, '4h'); aggregateFactor = 2; }
-      else candles = await fetchOKX(sym, srcTf);
-    }
-    else throw new Error('Unknown data venue: ' + sym.venue);
-    if (aggregateFactor) candles = aggFactor(candles, aggregateFactor);
+    else if (sym.venue === 'bybit') candles = await fetchBybit(sym, srcTf);
+    else if (sym.venue === 'okx') candles = await fetchOKX(sym, srcTf);
+    else throw new Error('Unknown venue: ' + sym.venue);
+    if (aggFactorVal) candles = aggFactor(candles, aggFactorVal);
     note = 'Live · 15s poll';
   }
-  // de-dupe + sort + drop bad bars
   const map = new Map();
   for (const c of candles) if (isFinite(c.close) && c.time) map.set(c.time, c);
-  const clean = [...map.values()].sort((a, b) => a.time - b.time);
-  return { candles: clean, note };
+  return { candles: [...map.values()].sort((a, b) => a.time - b.time), note };
 }
 
-/* =========================== 3. CHART ================================ */
-const chartEl = $('#chart');
-const wrapEl = $('#chartWrap');
-let chart, mainSeries, indicatorSeries = [], overlayCtx, overlayCanvas;
-let pricePrecision = 2;
+/* =========================== CHART =========================== */
+const wrapEl = $('#chartWrap') || $('#chartArea');
+let chart, mainSeries, indSeries = [];
+let overlayCanvas, overlayCtx;
 
-function chartOptions() {
+function initChart() {
+  chart = LWC.createChart($('#chart'), chartOpts());
+  overlayCanvas = $('#drawCanvas');
+  overlayCtx = overlayCanvas.getContext('2d');
+  chart.timeScale().subscribeVisibleLogicalRangeChange(() => Draw.redraw());
+  chart.subscribeCrosshairMove(onCrosshair);
+  new ResizeObserver(() => { syncOverlaySize(); Draw.redraw(); }).observe($('#chartArea'));
+  syncOverlaySize();
+}
+function chartOpts() {
   return {
     autoSize: true,
     layout: { background: { type: 'solid', color: cssVar('--chart-bg') }, textColor: cssVar('--text'), fontSize: 11 },
@@ -579,23 +553,12 @@ function chartOptions() {
     crosshair: { mode: LWC.CrosshairMode.Normal },
     rightPriceScale: { borderColor: cssVar('--border'), scaleMargins: { top: 0.08, bottom: 0.08 } },
     timeScale: { borderColor: cssVar('--border'), timeVisible: true, secondsVisible: false, rightOffset: 6 },
-    localization: { priceFormatter: p => p == null ? '' : p.toFixed(pricePrecision) },
+    localization: { priceFormatter: p => p == null ? '' : p.toFixed(state.pricePrecision) },
   };
 }
-
-function initChart() {
-  chart = LWC.createChart(chartEl, chartOptions());
-  overlayCanvas = $('#drawCanvas');
-  overlayCtx = overlayCanvas.getContext('2d');
-  chart.timeScale().subscribeVisibleLogicalRangeChange(() => Draw.redraw());
-  chart.subscribeCrosshairMove(onCrosshair);
-  new ResizeObserver(() => { syncOverlaySize(); Draw.redraw(); }).observe(wrapEl);
-  syncOverlaySize();
-}
-
 function syncOverlaySize() {
   const dpr = window.devicePixelRatio || 1;
-  const w = wrapEl.clientWidth, h = wrapEl.clientHeight;
+  const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight;
   overlayCanvas.width = Math.round(w * dpr);
   overlayCanvas.height = Math.round(h * dpr);
   overlayCanvas.style.width = w + 'px';
@@ -611,7 +574,6 @@ const CHART_TYPES = {
   area: { type: LWC.AreaSeries, opts: () => ({ lineColor: '#2f6bff', topColor: 'rgba(47,107,255,.35)', bottomColor: 'rgba(47,107,255,.02)', lineWidth: 2 }) },
   heikin: { type: LWC.CandlestickSeries, opts: () => ({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' }) },
 };
-
 function heikinAshi(candles) {
   const out = []; let prev = null;
   for (const c of candles) {
@@ -622,58 +584,47 @@ function heikinAshi(candles) {
   }
   return out;
 }
-
 function seriesDataFor(candles, type) {
   if (type === 'line' || type === 'area') return candles.map(c => ({ time: c.time, value: c.close }));
   if (type === 'heikin') return heikinAshi(candles);
   return candles;
 }
-
 function buildMainSeries() {
   if (mainSeries) { try { chart.removeSeries(mainSeries); } catch (e) {} }
   const def = CHART_TYPES[state.chartType] || CHART_TYPES.candles;
-  const opts = { ...def.opts(), priceFormat: { type: 'price', precision: pricePrecision, minMove: Math.pow(10, -pricePrecision) } };
-  mainSeries = chart.addSeries(def.type, opts, 0);
+  mainSeries = chart.addSeries(def.type, {
+    ...def.opts(),
+    priceFormat: { type: 'price', precision: state.pricePrecision, minMove: Math.pow(10, -state.pricePrecision) },
+  }, 0);
   Draw.setSeries(mainSeries);
 }
-
 function setMainData() {
   mainSeries.setData(seriesDataFor(state.candles, state.chartType));
   const n = state.candles.length;
   if (n) chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 220), to: n + 6 });
   Draw.redraw();
 }
-
 function onCrosshair(param) {
   if (!param.time || !param.seriesData) return;
-  const d = param.seriesData.get(mainSeries);
-  if (!d) return;
   const c = state.candles.find(x => x.time === param.time);
   if (!c) return;
-  const prev = state.candles[state.candles.indexOf(c) - 1];
-  setLegend(c, prev);
+  setLegend(c, state.candles[state.candles.indexOf(c) - 1]);
 }
-function fmtNum(v) { return v == null || !isFinite(v) ? '—' : v.toFixed(pricePrecision); }
 function setLegend(c, prev) {
-  $('#lgO').textContent = fmtNum(c.open); $('#lgH').textContent = fmtNum(c.high);
-  $('#lgL').textContent = fmtNum(c.low); $('#lgC').textContent = fmtNum(c.close);
+  $('#lgO').textContent = fmtNum(c.open, state.pricePrecision);
+  $('#lgH').textContent = fmtNum(c.high, state.pricePrecision);
+  $('#lgL').textContent = fmtNum(c.low, state.pricePrecision);
+  $('#lgC').textContent = fmtNum(c.close, state.pricePrecision);
   $('#lgV').textContent = c.volume ? compact(c.volume) : '—';
   const chgEl = $('#lgChg');
-  if (prev) {
+  if (prev && prev.close) {
     const d = c.close - prev.close, p = d / prev.close * 100;
-    chgEl.textContent = `${d >= 0 ? '+' : ''}${fmtNum(d)} (${p >= 0 ? '+' : ''}${p.toFixed(2)}%)`;
-    chgEl.className = 'lg-v ' + (d >= 0 ? 'up' : 'down');
+    chgEl.textContent = `${d >= 0 ? '+' : ''}${fmtNum(d, state.pricePrecision)} (${p >= 0 ? '+' : ''}${p.toFixed(2)}%)`;
+    chgEl.className = 'v ' + (d >= 0 ? 'up' : 'down');
   } else chgEl.textContent = '';
 }
-function compact(n) {
-  if (n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
-  if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
-  if (n >= 1e3) return (n / 1e3).toFixed(2) + 'K';
-  return n.toFixed(2);
-}
 
-/* =========================== 4. INDICATORS =========================== */
-/* ---- math helpers ---- */
+/* =========================== INDICATORS =========================== */
 function smaClean(a, p) {
   const o = new Array(a.length).fill(null); if (a.length < p) return o;
   let s = 0; for (let i = 0; i < p; i++) s += a[i]; o[p - 1] = s / p;
@@ -741,22 +692,17 @@ function rsiCalc(c, p) {
   return o;
 }
 
-/* ---- indicator registry ---- */
 const IND = {};
-
-function def(id, name, cat, pane, inputs, plots, calc, extra = {}) {
-  IND[id] = { id, name, cat, pane, inputs, plots, calc, ...extra };
+function def(id, name, cat, pane, inputs, plots, calc, extra) {
+  IND[id] = Object.assign({ id, name, cat, pane, inputs, plots, calc }, extra || {});
 }
 
-/* Moving averages */
 def('sma', 'SMA', 'Moving Averages', 'main', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'sma', l: 'SMA', color: '#f0a020', width: 1.5 }],
   (c, p) => ({ sma: smaClean(closesOf(c), p.p) }));
-
 def('ema', 'EMA', 'Moving Averages', 'main', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'ema', l: 'EMA', color: '#2f6bff', width: 1.5 }],
   (c, p) => ({ ema: emaClean(closesOf(c), p.p) }));
-
 def('wma', 'WMA', 'Moving Averages', 'main', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'wma', l: 'WMA', color: '#ab47bc', width: 1.5 }],
   (c, p) => {
@@ -764,20 +710,16 @@ def('wma', 'WMA', 'Moving Averages', 'main', [{ k: 'p', l: 'Length', v: 20 }],
     for (let i = n - 1; i < a.length; i++) { let s = 0; for (let j = 0; j < n; j++) s += a[i - n + 1 + j] * (j + 1); o[i] = s / den; }
     return { wma: o };
   });
-
 def('hma', 'HMA', 'Moving Averages', 'main', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'hma', l: 'HMA', color: '#26c6da', width: 1.5 }],
   (c, p) => {
     const a = closesOf(c), n = p.p;
     const wma = (arr, m) => { const o = new Array(arr.length).fill(null), den = m * (m + 1) / 2;
       for (let i = m - 1; i < arr.length; i++) { let s = 0; for (let j = 0; j < m; j++) s += arr[i - m + 1 + j] * (j + 1); o[i] = s / den; } return o; };
-    const half = wma(a, Math.max(1, Math.floor(n / 2)));
-    const full = wma(a, n);
+    const half = wma(a, Math.max(1, Math.floor(n / 2))), full = wma(a, n);
     const raw = a.map((_, i) => half[i] != null && full[i] != null ? 2 * half[i] - full[i] : null);
     return { hma: wma(raw, Math.max(1, Math.round(Math.sqrt(n)))) };
   });
-
-/* Trend */
 def('supertrend', 'Supertrend', 'Trend', 'main', [{ k: 'p', l: 'ATR Length', v: 10 }, { k: 'm', l: 'Multiplier', v: 3 }],
   [{ k: 'st', l: 'Supertrend', color: '#26a69a', width: 2, colorFrom: 'colors' }],
   (c, p) => {
@@ -792,14 +734,13 @@ def('supertrend', 'Supertrend', 'Trend', 'main', [{ k: 'p', l: 'ATR Length', v: 
         bd = (bd > dn[i - 1] || c[i - 1].close < dn[i - 1]) ? bd : dn[i - 1];
       }
       up[i] = bu; dn[i] = bd;
-      if (i === 0 || st[i - 1] == null) { st[i] = bd; }
+      if (i === 0 || st[i - 1] == null) st[i] = bd;
       else if (st[i - 1] === up[i - 1]) st[i] = c[i].close > up[i] ? bd : bu;
       else st[i] = c[i].close < dn[i] ? bu : bd;
       col[i] = st[i] === bd ? '#26a69a' : '#ef5350';
     }
     return { st, colors: col };
   });
-
 def('psar', 'Parabolic SAR', 'Trend', 'main', [{ k: 's', l: 'Step', v: 0.02 }, { k: 'm', l: 'Max', v: 0.2 }],
   [{ k: 'psar', l: 'PSAR', color: '#f0a020', width: 1.5, type: 'dots' }],
   (c, p) => {
@@ -809,56 +750,37 @@ def('psar', 'Parabolic SAR', 'Trend', 'main', [{ k: 's', l: 'Step', v: 0.02 }, {
     let sar = bull ? c[0].low : c[0].high; o[0] = sar; o[1] = sar;
     for (let i = 2; i < n; i++) {
       sar = sar + af * (ep - sar);
-      if (bull) {
-        sar = Math.min(sar, c[i - 1].low, c[i - 2].low);
-        if (c[i].low < sar) { bull = false; sar = ep; ep = c[i].low; af = p.s; }
-        else if (c[i].high > ep) { ep = c[i].high; af = Math.min(af + p.s, p.m); }
-      } else {
-        sar = Math.max(sar, c[i - 1].high, c[i - 2].high);
-        if (c[i].high > sar) { bull = true; sar = ep; ep = c[i].high; af = p.s; }
-        else if (c[i].low < ep) { ep = c[i].low; af = Math.min(af + p.s, p.m); }
-      }
+      if (bull) { sar = Math.min(sar, c[i - 1].low, c[i - 2].low); if (c[i].low < sar) { bull = false; sar = ep; ep = c[i].low; af = p.s; } else if (c[i].high > ep) { ep = c[i].high; af = Math.min(af + p.s, p.m); } }
+      else { sar = Math.max(sar, c[i - 1].high, c[i - 2].high); if (c[i].high > sar) { bull = true; sar = ep; ep = c[i].high; af = p.s; } else if (c[i].low < ep) { ep = c[i].low; af = Math.min(af + p.s, p.m); } }
       o[i] = sar;
     }
     return { psar: o };
   });
-
-/* Volatility */
 def('bb', 'Bollinger Bands', 'Volatility', 'main', [{ k: 'p', l: 'Length', v: 20 }, { k: 'm', l: 'StdDev', v: 2 }],
   [{ k: 'mid', l: 'Basis', color: '#f0a020', width: 1.3 }, { k: 'up', l: 'Upper', color: '#5b8cff', width: 1.3 }, { k: 'lo', l: 'Lower', color: '#5b8cff', width: 1.3 }],
   (c, p) => {
     const a = closesOf(c), mid = smaClean(a, p.p), sd = stdev(a, p.p);
     return { mid, up: mid.map((v, i) => v != null ? v + p.m * sd[i] : null), lo: mid.map((v, i) => v != null ? v - p.m * sd[i] : null) };
   });
-
-def('keltner', 'Keltner Channels', 'Volatility', 'main', [{ k: 'p', l: 'EMA Length', v: 20 }, { k: 'a', l: 'ATR Length', v: 10 }, { k: 'm', l: 'Multiplier', v: 2 }],
+def('keltner', 'Keltner Channels', 'Volatility', 'main', [{ k: 'p', l: 'EMA', v: 20 }, { k: 'a', l: 'ATR', v: 10 }, { k: 'm', l: 'Mult', v: 2 }],
   [{ k: 'mid', l: 'Middle', color: '#f0a020', width: 1.3 }, { k: 'up', l: 'Upper', color: '#5b8cff', width: 1.3 }, { k: 'lo', l: 'Lower', color: '#5b8cff', width: 1.3 }],
   (c, p) => {
     const mid = emaClean(closesOf(c), p.p), atr = rma(trArr(c), p.a);
     return { mid, up: mid.map((v, i) => v != null && atr[i] != null ? v + p.m * atr[i] : null), lo: mid.map((v, i) => v != null && atr[i] != null ? v - p.m * atr[i] : null) };
   });
-
 def('donchian', 'Donchian Channels', 'Volatility', 'main', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'mid', l: 'Middle', color: '#f0a020', width: 1.3 }, { k: 'up', l: 'Upper', color: '#5b8cff', width: 1.3 }, { k: 'lo', l: 'Lower', color: '#5b8cff', width: 1.3 }],
   (c, p) => {
     const n = c.length, up = new Array(n).fill(null), lo = new Array(n).fill(null);
-    for (let i = p.p - 1; i < n; i++) {
-      let hh = -Infinity, ll = Infinity;
-      for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); }
-      up[i] = hh; lo[i] = ll;
-    }
+    for (let i = p.p - 1; i < n; i++) { let hh = -Infinity, ll = Infinity; for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); } up[i] = hh; lo[i] = ll; }
     return { up, lo, mid: up.map((v, i) => v != null ? (v + lo[i]) / 2 : null) };
   });
-
 def('atr', 'ATR', 'Volatility', 'new', [{ k: 'p', l: 'Length', v: 14 }],
   [{ k: 'atr', l: 'ATR', color: '#f0a020', width: 1.5 }],
   (c, p) => ({ atr: rma(trArr(c), p.p) }));
-
-/* Momentum / oscillators */
 def('rsi', 'RSI', 'Oscillators', 'new', [{ k: 'p', l: 'Length', v: 14 }],
   [{ k: 'rsi', l: 'RSI', color: '#ab47bc', width: 1.5 }],
   (c, p) => ({ rsi: rsiCalc(c, p.p) }), { levels: [30, 70], min: 0, max: 100 });
-
 def('macd', 'MACD', 'Momentum', 'new', [{ k: 'f', l: 'Fast', v: 12 }, { k: 's', l: 'Slow', v: 26 }, { k: 'g', l: 'Signal', v: 9 }],
   [{ k: 'macd', l: 'MACD', color: '#2f6bff', width: 1.5 }, { k: 'sig', l: 'Signal', color: '#f0a020', width: 1.3 },
    { k: 'hist', l: 'Histogram', type: 'histogram', colorUp: '#26a69a', colorDown: '#ef5350' }],
@@ -868,21 +790,15 @@ def('macd', 'MACD', 'Momentum', 'new', [{ k: 'f', l: 'Fast', v: 12 }, { k: 's', 
     const sig = emaNullable(macd, p.g);
     return { macd, sig, hist: macd.map((v, i) => v != null && sig[i] != null ? v - sig[i] : null) };
   });
-
-def('stoch', 'Stochastic', 'Oscillators', 'new', [{ k: 'p', l: '%K Length', v: 14 }, { k: 'k', l: '%K Smooth', v: 3 }, { k: 'd', l: '%D Smooth', v: 3 }],
+def('stoch', 'Stochastic', 'Oscillators', 'new', [{ k: 'p', l: '%K', v: 14 }, { k: 'k', l: 'K Smooth', v: 3 }, { k: 'd', l: 'D Smooth', v: 3 }],
   [{ k: 'k', l: '%K', color: '#2f6bff', width: 1.5 }, { k: 'd', l: '%D', color: '#f0a020', width: 1.3 }],
   (c, p) => {
     const n = c.length, raw = new Array(n).fill(null);
-    for (let i = p.p - 1; i < n; i++) {
-      let hh = -Infinity, ll = Infinity;
-      for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); }
-      raw[i] = hh === ll ? 50 : 100 * (c[i].close - ll) / (hh - ll);
-    }
+    for (let i = p.p - 1; i < n; i++) { let hh = -Infinity, ll = Infinity; for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); } raw[i] = hh === ll ? 50 : 100 * (c[i].close - ll) / (hh - ll); }
     const k = smaNullable(raw, p.k);
     return { k, d: smaNullable(k, p.d) };
   }, { levels: [20, 80], min: 0, max: 100 });
-
-def('stochrsi', 'Stochastic RSI', 'Oscillators', 'new', [{ k: 'r', l: 'RSI Length', v: 14 }, { k: 's', l: 'Stoch Length', v: 14 }, { k: 'k', l: '%K Smooth', v: 3 }, { k: 'd', l: '%D Smooth', v: 3 }],
+def('stochrsi', 'Stoch RSI', 'Oscillators', 'new', [{ k: 'r', l: 'RSI', v: 14 }, { k: 's', l: 'Stoch', v: 14 }, { k: 'k', l: '%K', v: 3 }, { k: 'd', l: '%D', v: 3 }],
   [{ k: 'k', l: '%K', color: '#2f6bff', width: 1.5 }, { k: 'd', l: '%D', color: '#f0a020', width: 1.3 }],
   (c, p) => {
     const r = rsiCalc(c, p.r), n = r.length, raw = new Array(n).fill(null);
@@ -894,38 +810,26 @@ def('stochrsi', 'Stochastic RSI', 'Oscillators', 'new', [{ k: 'r', l: 'RSI Lengt
     const k = smaNullable(raw, p.k);
     return { k, d: smaNullable(k, p.d) };
   }, { levels: [20, 80], min: 0, max: 100 });
-
 def('cci', 'CCI', 'Oscillators', 'new', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'cci', l: 'CCI', color: '#26c6da', width: 1.5 }],
   (c, p) => {
     const n = c.length, tp = c.map(x => (x.high + x.low + x.close) / 3), m = smaClean(tp, p.p), o = new Array(n).fill(null);
-    for (let i = p.p - 1; i < n; i++) {
-      let md = 0; for (let j = i - p.p + 1; j <= i; j++) md += Math.abs(tp[j] - m[i]); md /= p.p;
-      o[i] = md === 0 ? 0 : (tp[i] - m[i]) / (0.015 * md);
-    }
+    for (let i = p.p - 1; i < n; i++) { let md = 0; for (let j = i - p.p + 1; j <= i; j++) md += Math.abs(tp[j] - m[i]); md /= p.p; o[i] = md === 0 ? 0 : (tp[i] - m[i]) / (0.015 * md); }
     return { cci: o };
   }, { levels: [-100, 100] });
-
 def('wr', 'Williams %R', 'Oscillators', 'new', [{ k: 'p', l: 'Length', v: 14 }],
   [{ k: 'wr', l: '%R', color: '#ab47bc', width: 1.5 }],
   (c, p) => {
     const n = c.length, o = new Array(n).fill(null);
-    for (let i = p.p - 1; i < n; i++) {
-      let hh = -Infinity, ll = Infinity;
-      for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); }
-      o[i] = hh === ll ? -50 : -100 * (hh - c[i].close) / (hh - ll);
-    }
+    for (let i = p.p - 1; i < n; i++) { let hh = -Infinity, ll = Infinity; for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); } o[i] = hh === ll ? -50 : -100 * (hh - c[i].close) / (hh - ll); }
     return { wr: o };
   }, { levels: [-80, -20], min: -100, max: 0 });
-
 def('mom', 'Momentum', 'Momentum', 'new', [{ k: 'p', l: 'Length', v: 10 }],
   [{ k: 'mom', l: 'Momentum', color: '#2f6bff', width: 1.5 }],
   (c, p) => { const a = closesOf(c), o = new Array(a.length).fill(null); for (let i = p.p; i < a.length; i++) o[i] = a[i] - a[i - p.p]; return { mom: o }; }, { levels: [0] });
-
 def('roc', 'ROC', 'Momentum', 'new', [{ k: 'p', l: 'Length', v: 12 }],
   [{ k: 'roc', l: 'ROC %', color: '#f0a020', width: 1.5 }],
   (c, p) => { const a = closesOf(c), o = new Array(a.length).fill(null); for (let i = p.p; i < a.length; i++) o[i] = (a[i] - a[i - p.p]) / a[i - p.p] * 100; return { roc: o }; }, { levels: [0] });
-
 def('adx', 'ADX', 'Trend', 'new', [{ k: 'p', l: 'Length', v: 14 }],
   [{ k: 'adx', l: 'ADX', color: '#f0a020', width: 1.8 }, { k: 'pdi', l: '+DI', color: '#26a69a', width: 1.2 }, { k: 'mdi', l: '-DI', color: '#ef5350', width: 1.2 }],
   (c, p) => {
@@ -945,7 +849,6 @@ def('adx', 'ADX', 'Trend', 'new', [{ k: 'p', l: 'Length', v: 14 }],
     }
     return { adx: rma(dx, p.p), pdi, mdi };
   }, { levels: [25] });
-
 def('trix', 'TRIX', 'Momentum', 'new', [{ k: 'p', l: 'Length', v: 15 }, { k: 's', l: 'Signal', v: 9 }],
   [{ k: 'trix', l: 'TRIX', color: '#2f6bff', width: 1.5 }, { k: 'sig', l: 'Signal', color: '#f0a020', width: 1.3 }],
   (c, p) => {
@@ -953,9 +856,8 @@ def('trix', 'TRIX', 'Momentum', 'new', [{ k: 'p', l: 'Length', v: 15 }, { k: 's'
     const tr = e3.map((v, i) => v != null && e3[i - 1] != null ? (v - e3[i - 1]) / e3[i - 1] * 100 : null);
     return { trix: tr, sig: smaNullable(tr, p.s) };
   }, { levels: [0] });
-
 def('aroon', 'Aroon', 'Trend', 'new', [{ k: 'p', l: 'Length', v: 25 }],
-  [{ k: 'up', l: 'Aroon Up', color: '#26a69a', width: 1.5 }, { k: 'dn', l: 'Aroon Down', color: '#ef5350', width: 1.5 }],
+  [{ k: 'up', l: 'Up', color: '#26a69a', width: 1.5 }, { k: 'dn', l: 'Down', color: '#ef5350', width: 1.5 }],
   (c, p) => {
     const n = c.length, up = new Array(n).fill(null), dn = new Array(n).fill(null);
     for (let i = p.p; i < n; i++) {
@@ -965,153 +867,62 @@ def('aroon', 'Aroon', 'Trend', 'new', [{ k: 'p', l: 'Length', v: 25 }],
     }
     return { up, dn };
   }, { levels: [50], min: 0, max: 100 });
-
 def('uo', 'Ultimate Oscillator', 'Oscillators', 'new', [{ k: 'a', l: 'Fast', v: 7 }, { k: 'b', l: 'Mid', v: 14 }, { k: 'c', l: 'Slow', v: 28 }],
   [{ k: 'uo', l: 'UO', color: '#f0a020', width: 1.5 }],
   (c, p) => {
     const n = c.length, bp = new Array(n).fill(0), tr = new Array(n).fill(0), o = new Array(n).fill(null);
-    for (let i = 1; i < n; i++) {
-      bp[i] = c[i].close - Math.min(c[i].low, c[i - 1].close);
-      tr[i] = Math.max(c[i].high, c[i - 1].close) - Math.min(c[i].low, c[i - 1].close);
-    }
-    const avg = (m) => { const a = new Array(n).fill(null); for (let i = m; i < n; i++) { let sb = 0, st = 0; for (let j = i - m + 1; j <= i; j++) { sb += bp[j]; st += tr[j]; } a[i] = st === 0 ? 0 : sb / st; } return a; };
+    for (let i = 1; i < n; i++) { bp[i] = c[i].close - Math.min(c[i].low, c[i - 1].close); tr[i] = Math.max(c[i].high, c[i - 1].close) - Math.min(c[i].low, c[i - 1].close); }
+    const avg = m => { const a = new Array(n).fill(null); for (let i = m; i < n; i++) { let sb = 0, st = 0; for (let j = i - m + 1; j <= i; j++) { sb += bp[j]; st += tr[j]; } a[i] = st === 0 ? 0 : sb / st; } return a; };
     const a1 = avg(p.a), a2 = avg(p.b), a3 = avg(p.c);
     for (let i = 0; i < n; i++) if (a1[i] != null && a2[i] != null && a3[i] != null) o[i] = 100 * (4 * a1[i] + 2 * a2[i] + a3[i]) / 7;
     return { uo: o };
   }, { levels: [30, 70], min: 0, max: 100 });
-
-def('ao', 'Awesome Oscillator', 'Momentum', 'new', [{ k: 'a', l: 'Fast', v: 5 }, { k: 'b', l: 'Slow', v: 34 }],
+def('ao', 'Awesome Osc', 'Momentum', 'new', [{ k: 'a', l: 'Fast', v: 5 }, { k: 'b', l: 'Slow', v: 34 }],
   [{ k: 'ao', l: 'AO', type: 'histogram', colorUp: '#26a69a', colorDown: '#ef5350' }],
   (c, p) => {
     const med = c.map(x => (x.high + x.low) / 2), f = smaClean(med, p.a), s = smaClean(med, p.b);
     return { ao: f.map((v, i) => v != null && s[i] != null ? v - s[i] : null) };
   }, { levels: [0] });
-
-def('dpo', 'DPO', 'Oscillators', 'new', [{ k: 'p', l: 'Length', v: 20 }],
-  [{ k: 'dpo', l: 'DPO', color: '#26c6da', width: 1.5 }],
-  (c, p) => {
-    const a = closesOf(c), s = smaClean(a, p.p), shift = Math.floor(p.p / 2) + 1, o = new Array(a.length).fill(null);
-    for (let i = shift; i < a.length; i++) if (s[i - shift] != null) o[i] = a[i] - s[i - shift];
-    return { dpo: o };
-  }, { levels: [0] });
-
-def('kst', 'KST', 'Momentum', 'new', [{ k: 'r1', l: 'ROC 1', v: 10 }, { k: 'r2', l: 'ROC 2', v: 15 }, { k: 'r3', l: 'ROC 3', v: 20 }, { k: 'r4', l: 'ROC 4', v: 30 }, { k: 's', l: 'Signal', v: 9 }],
-  [{ k: 'kst', l: 'KST', color: '#2f6bff', width: 1.5 }, { k: 'sig', l: 'Signal', color: '#f0a020', width: 1.3 }],
-  (c, p) => {
-    const a = closesOf(c), roc = m => a.map((v, i) => i >= m && a[i - m] ? (v - a[i - m]) / a[i - m] * 100 : null);
-    const r1 = smaNullable(roc(p.r1), 10), r2 = smaNullable(roc(p.r2), 10), r3 = smaNullable(roc(p.r3), 10), r4 = smaNullable(roc(p.r4), 15);
-    const kst = r1.map((v, i) => v != null && r2[i] != null && r3[i] != null && r4[i] != null ? v + 2 * r2[i] + 3 * r3[i] + 4 * r4[i] : null);
-    return { kst, sig: smaNullable(kst, p.s) };
-  }, { levels: [0] });
-
-def('fisher', 'Fisher Transform', 'Oscillators', 'new', [{ k: 'p', l: 'Length', v: 10 }],
-  [{ k: 'f', l: 'Fisher', color: '#2f6bff', width: 1.5 }, { k: 'sig', l: 'Trigger', color: '#f0a020', width: 1.2 }],
-  (c, p) => {
-    const n = c.length, f = new Array(n).fill(null), s = new Array(n).fill(null);
-    let val = 0, prev = 0;
-    for (let i = p.p - 1; i < n; i++) {
-      let hh = -Infinity, ll = Infinity;
-      for (let j = i - p.p + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); }
-      const x = hh === ll ? 0 : 2 * ((c[i].close - ll) / (hh - ll) - 0.5);
-      val = 0.33 * x + 0.67 * prev;
-      val = clamp(val, -0.999, 0.999);
-      const fv = 0.5 * Math.log((1 + val) / (1 - val)) + 0.5 * prev;
-      f[i] = fv; s[i] = prev; prev = fv;
-    }
-    return { f, sig: s };
-  }, { levels: [0] });
-
-/* Volume */
 def('vol', 'Volume', 'Volume', 'new', [], [{ k: 'vol', l: 'Volume', type: 'histogram', colorUp: '#26a69a', colorDown: '#ef5350' }],
-  (c) => ({ vol: c.map(x => x.volume || 0) }), { isVolume: true });
-
-def('volsma', 'Volume SMA', 'Volume', 'new', [{ k: 'p', l: 'Length', v: 20 }],
-  [{ k: 'v', l: 'Vol', type: 'histogram', colorUp: 'rgba(38,166,154,.35)', colorDown: 'rgba(239,83,80,.35)' }, { k: 's', l: 'SMA', color: '#f0a020', width: 1.5 }],
-  (c, p) => { const v = c.map(x => x.volume || 0); return { v, s: smaClean(v, p.p) }; }, { isVolume: true });
-
+  c => ({ vol: c.map(x => x.volume || 0) }), { isVolume: true });
 def('obv', 'OBV', 'Volume', 'new', [], [{ k: 'obv', l: 'OBV', color: '#26c6da', width: 1.5 }],
-  (c) => {
-    const o = new Array(c.length).fill(0);
-    for (let i = 1; i < c.length; i++) o[i] = o[i - 1] + (c[i].close > c[i - 1].close ? c[i].volume : c[i].close < c[i - 1].close ? -c[i].volume : 0);
-    return { obv: o };
-  });
-
+  c => { const o = new Array(c.length).fill(0); for (let i = 1; i < c.length; i++) o[i] = o[i - 1] + (c[i].close > c[i - 1].close ? c[i].volume : c[i].close < c[i - 1].close ? -c[i].volume : 0); return { obv: o }; });
 def('mfi', 'MFI', 'Volume', 'new', [{ k: 'p', l: 'Length', v: 14 }],
   [{ k: 'mfi', l: 'MFI', color: '#ab47bc', width: 1.5 }],
   (c, p) => {
     const n = c.length, tp = c.map(x => (x.high + x.low + x.close) / 3), o = new Array(n).fill(null);
-    for (let i = p.p; i < n; i++) {
-      let pos = 0, neg = 0;
-      for (let j = i - p.p + 1; j <= i; j++) {
-        const mf = tp[j] * (c[j].volume || 0);
-        if (tp[j] > tp[j - 1]) pos += mf; else if (tp[j] < tp[j - 1]) neg += mf;
-      }
-      o[i] = neg === 0 ? 100 : 100 - 100 / (1 + pos / neg);
-    }
+    for (let i = p.p; i < n; i++) { let pos = 0, neg = 0; for (let j = i - p.p + 1; j <= i; j++) { const mf = tp[j] * (c[j].volume || 0); if (tp[j] > tp[j - 1]) pos += mf; else if (tp[j] < tp[j - 1]) neg += mf; } o[i] = neg === 0 ? 100 : 100 - 100 / (1 + pos / neg); }
     return { mfi: o };
   }, { levels: [20, 80], min: 0, max: 100 });
-
-def('cmf', 'Chaikin Money Flow', 'Volume', 'new', [{ k: 'p', l: 'Length', v: 20 }],
+def('cmf', 'Chaikin MF', 'Volume', 'new', [{ k: 'p', l: 'Length', v: 20 }],
   [{ k: 'cmf', l: 'CMF', color: '#26c6da', width: 1.5 }],
   (c, p) => {
     const n = c.length, mfv = c.map(x => x.high === x.low ? 0 : ((x.close - x.low) - (x.high - x.close)) / (x.high - x.low) * (x.volume || 0));
     const vol = c.map(x => x.volume || 0), o = new Array(n).fill(null);
-    for (let i = p.p - 1; i < n; i++) {
-      let a = 0, b = 0; for (let j = i - p.p + 1; j <= i; j++) { a += mfv[j]; b += vol[j]; }
-      o[i] = b === 0 ? 0 : a / b;
-    }
+    for (let i = p.p - 1; i < n; i++) { let a = 0, b = 0; for (let j = i - p.p + 1; j <= i; j++) { a += mfv[j]; b += vol[j]; } o[i] = b === 0 ? 0 : a / b; }
     return { cmf: o };
   }, { levels: [0] });
-
-def('cho', 'Chaikin Oscillator', 'Volume', 'new', [{ k: 'f', l: 'Fast', v: 3 }, { k: 's', l: 'Slow', v: 10 }],
-  [{ k: 'cho', l: 'Chaikin Osc', color: '#2f6bff', width: 1.5 }],
-  (c, p) => {
-    const ad = new Array(c.length).fill(0);
-    for (let i = 0; i < c.length; i++) {
-      const h = c[i].high, l = c[i].low, cl = c[i].close;
-      const mfv = h === l ? 0 : ((cl - l) - (h - cl)) / (h - l) * (c[i].volume || 0);
-      ad[i] = (i ? ad[i - 1] : 0) + mfv;
-    }
-    const f = emaClean(ad, p.f), s = emaClean(ad, p.s);
-    return { cho: ad.map((_, i) => f[i] != null && s[i] != null ? f[i] - s[i] : null) };
-  }, { levels: [0] });
-
-/* Market structure / statistical */
-def('vwap', 'VWAP (session)', 'Volume', 'main', [],
-  [{ k: 'vwap', l: 'VWAP', color: '#f0a020', width: 1.6 }],
-  (c) => {
-    const o = new Array(c.length).fill(null); let pv = 0, v = 0, day = null;
-    for (let i = 0; i < c.length; i++) {
-      const d = Math.floor(c[i].time / 86400);
-      if (d !== day) { day = d; pv = 0; v = 0; }
-      const tp = (c[i].high + c[i].low + c[i].close) / 3;
-      pv += tp * (c[i].volume || 1); v += (c[i].volume || 1);
-      o[i] = pv / v;
-    }
-    return { vwap: o };
-  });
-
-def('ichimoku', 'Ichimoku Cloud', 'Trend', 'main', [{ k: 'a', l: 'Tenkan', v: 9 }, { k: 'b', l: 'Kijun', v: 26 }, { k: 'c', l: 'Senkou B', v: 52 }],
+def('vwap', 'VWAP', 'Volume', 'main', [], [{ k: 'vwap', l: 'VWAP', color: '#f0a020', width: 1.6 }],
+  c => { const o = new Array(c.length).fill(null); let pv = 0, v = 0, day = null; for (let i = 0; i < c.length; i++) { const d = Math.floor(c[i].time / 86400); if (d !== day) { day = d; pv = 0; v = 0; } const tp = (c[i].high + c[i].low + c[i].close) / 3; pv += tp * (c[i].volume || 1); v += (c[i].volume || 1); o[i] = pv / v; } return { vwap: o }; });
+def('ichimoku', 'Ichimoku', 'Trend', 'main', [{ k: 'a', l: 'Tenkan', v: 9 }, { k: 'b', l: 'Kijun', v: 26 }, { k: 'c', l: 'Senkou B', v: 52 }],
   [{ k: 'tenkan', l: 'Tenkan', color: '#2f6bff', width: 1.3 }, { k: 'kijun', l: 'Kijun', color: '#f0a020', width: 1.3 },
    { k: 'sa', l: 'Senkou A', color: 'rgba(38,166,154,.9)', width: 1 }, { k: 'sb', l: 'Senkou B', color: 'rgba(239,83,80,.9)', width: 1 },
    { k: 'chikou', l: 'Chikou', color: '#ab47bc', width: 1 }],
   (c, p) => {
     const n = c.length;
-    const mid = (len) => { const o = new Array(n).fill(null);
-      for (let i = len - 1; i < n; i++) { let hh = -Infinity, ll = Infinity; for (let j = i - len + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); } o[i] = (hh + ll) / 2; } return o; };
-    const tenkan = mid(p.a), kijun = mid(p.b), sbRaw = mid(p.c);
-    const shift = p.b;
+    const mid = len => { const o = new Array(n).fill(null); for (let i = len - 1; i < n; i++) { let hh = -Infinity, ll = Infinity; for (let j = i - len + 1; j <= i; j++) { hh = Math.max(hh, c[j].high); ll = Math.min(ll, c[j].low); } o[i] = (hh + ll) / 2; } return o; };
+    const tenkan = mid(p.a), kijun = mid(p.b), sbRaw = mid(p.c), shift = p.b;
     const sa = new Array(n).fill(null), sb = new Array(n).fill(null), chikou = new Array(n).fill(null);
     for (let i = shift; i < n; i++) { if (tenkan[i - shift] != null && kijun[i - shift] != null) sa[i] = (tenkan[i - shift] + kijun[i - shift]) / 2; sb[i] = sbRaw[i - shift]; }
     for (let i = 0; i < n - shift; i++) chikou[i] = c[i + shift].close;
     return { tenkan, kijun, sa, sb, chikou };
   });
-
-def('pivots', 'Pivot Points (Classic)', 'Market Structure', 'main', [],
+def('pivots', 'Pivot Points', 'Market Structure', 'main', [],
   [{ k: 'pp', l: 'PP', color: '#f0a020', width: 1.4 }, { k: 'r1', l: 'R1', color: '#ef5350', width: 1 }, { k: 's1', l: 'S1', color: '#26a69a', width: 1 },
-   { k: 'r2', l: 'R2', color: '#ef5350', width: 1 }, { k: 's2', l: 'S2', color: '#26a69a', width: 1 }, { k: 'r3', l: 'R3', color: 'rgba(239,83,80,.6)', width: 1 }, { k: 's3', l: 'S3', color: 'rgba(38,166,154,.6)', width: 1 }],
-  (c) => {
-    const keys = ['pp', 'r1', 's1', 'r2', 's2', 'r3', 's3'], out = {}; keys.forEach(k => out[k] = new Array(c.length).fill(null));
+   { k: 'r2', l: 'R2', color: '#ef5350', width: 1 }, { k: 's2', l: 'S2', color: '#26a69a', width: 1 }],
+  c => {
+    const keys = ['pp', 'r1', 's1', 'r2', 's2', 'r3', 's3'], out = {};
+    keys.forEach(k => out[k] = new Array(c.length).fill(null));
     const byDay = new Map();
     for (let i = 0; i < c.length; i++) { const d = Math.floor(c[i].time / 86400); if (!byDay.has(d)) byDay.set(d, { h: c[i].high, l: c[i].low, c: c[i].close }); else { const x = byDay.get(d); x.h = Math.max(x.h, c[i].high); x.l = Math.min(x.l, c[i].low); x.c = c[i].close; } }
     const days = [...byDay.keys()].sort((a, b) => a - b);
@@ -1128,19 +939,8 @@ def('pivots', 'Pivot Points (Classic)', 'Market Structure', 'main', [],
     return out;
   });
 
-def('elderray', 'Elder Ray', 'Momentum', 'new', [{ k: 'p', l: 'EMA Length', v: 13 }],
-  [{ k: 'bull', l: 'Bull Power', type: 'histogram', colorUp: '#26a69a', colorDown: '#26a69a' }, { k: 'bear', l: 'Bear Power', type: 'histogram', colorUp: '#ef5350', colorDown: '#ef5350' }],
-  (c, p) => {
-    const e = emaClean(closesOf(c), p.p);
-    return { bull: c.map((x, i) => e[i] != null ? x.high - e[i] : null), bear: c.map((x, i) => e[i] != null ? x.low - e[i] : null) };
-  }, { levels: [0] });
-
-/* =========================== 5. INDICATOR ENGINE ===================== */
-function plotType(t) {
-  if (t === 'histogram') return LWC.HistogramSeries;
-  return LWC.LineSeries;
-}
-
+/* indicator engine */
+function plotType(t) { return t === 'histogram' ? LWC.HistogramSeries : LWC.LineSeries; }
 function toSeriesData(candles, arr, plot, res) {
   const out = [];
   for (let i = 0; i < arr.length && i < candles.length; i++) {
@@ -1152,10 +952,9 @@ function toSeriesData(candles, arr, plot, res) {
   }
   return out;
 }
-
 function rebuildIndicators() {
-  for (const s of indicatorSeries) { try { chart.removeSeries(s); } catch (e) {} }
-  indicatorSeries = [];
+  for (const s of indSeries) { try { chart.removeSeries(s); } catch (e) {} }
+  indSeries = [];
   if (!state.candles.length) return;
   let paneIdx = 1;
   for (const inst of state.indicators) {
@@ -1166,113 +965,125 @@ function rebuildIndicators() {
       const arr = res[plot.k]; if (!arr) continue;
       const pcfg = inst.plots[plot.k] || {};
       const type = plotType(pcfg.type || plot.type);
-      const opts = {
-        color: pcfg.color || plot.color || '#2f6bff',
-        lineWidth: pcfg.width || plot.width || 1.5,
-        priceLineVisible: false, lastValueVisible: false,
-        crosshairMarkerVisible: false,
-      };
+      const opts = { color: pcfg.color || plot.color || '#2f6bff', lineWidth: pcfg.width || plot.width || 1.5,
+        priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false };
       if (type === LWC.HistogramSeries) { opts.priceFormat = { type: 'volume' }; delete opts.color; }
       if (plot.type === 'dots') { opts.pointMarkersVisible = true; opts.pointMarkersRadius = 2; opts.lineVisible = false; }
       const s = chart.addSeries(type, opts, pane);
       s.setData(toSeriesData(state.candles, arr, { ...plot, ...pcfg }, res));
       if (inst.visible === false) s.applyOptions({ visible: false });
-      indicatorSeries.push(s);
-      if (defn.levels && !plot.type) {
-        for (const lv of defn.levels) s.createPriceLine({ price: lv, color: cssVar('--muted'), lineWidth: 1, lineStyle: LWC.LineStyle.Dotted, axisLabelVisible: false, title: '' });
-      }
+      indSeries.push(s);
+      if (defn.levels && !plot.type) for (const lv of defn.levels) s.createPriceLine({ price: lv, color: cssVar('--muted'), lineWidth: 1, lineStyle: LWC.LineStyle.Dotted, axisLabelVisible: false, title: '' });
     }
   }
   const panes = chart.panes();
-  for (let i = 1; i < panes.length; i++) { try { panes[i].setHeight(126); } catch (e) {} }
+  for (let i = 1; i < panes.length; i++) { try { panes[i].setHeight(120); } catch (e) {} }
   Draw.redraw();
 }
-
 function addIndicator(id) {
   const defn = IND[id]; if (!defn) return;
   const params = {}; defn.inputs.forEach(i => params[i.k] = i.v);
   const plots = {}; defn.plots.forEach(p => plots[p.k] = { color: p.color, width: p.width, type: p.type });
   state.indicators.push({ uid: uid(), id, params, plots, visible: true });
-  rebuildIndicators(); renderIndicatorPanel(); renderObjects(); saveChartState();
+  rebuildIndicators(); renderIndicatorFlyout(); App.saveChartState();
+  toast(`Added ${defn.name}`, 1500);
 }
-
 function removeIndicator(uidStr) {
   state.indicators = state.indicators.filter(i => i.uid !== uidStr);
-  rebuildIndicators(); renderIndicatorPanel(); renderObjects(); saveChartState();
+  rebuildIndicators(); renderIndicatorFlyout(); App.saveChartState();
 }
-
 function setIndicatorVisible(uidStr, vis) {
   const i = state.indicators.find(x => x.uid === uidStr); if (!i) return;
-  i.visible = vis; rebuildIndicators(); saveChartState();
+  i.visible = vis; rebuildIndicators(); App.saveChartState();
 }
 
-/* ---- indicator UI ---- */
-function renderIndicatorPanel() {
-  const q = ($('#indSearch').value || '').toLowerCase().trim();
-  const panel = $('#indPanel');
-  let html = '';
+/* =========================== TOOL DEFINITIONS =========================== */
+const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618];
 
-  if (state.indicators.length) {
-    html += `<div class="sect">Active · ${state.indicators.length}</div>`;
-    for (const inst of state.indicators) {
-      const defn = IND[inst.id];
-      html += `<div class="ind-row">
-        <button class="ibtn ${inst.visible !== false ? 'on' : ''}" data-act="vis" data-uid="${inst.uid}" title="Show / hide">${inst.visible !== false ? '👁' : '🚫'}</button>
-        <div class="iname">${defn.name}<div class="icat">${defn.cat}</div></div>
-        <button class="ibtn" data-act="set" data-uid="${inst.uid}" title="Settings">⚙</button>
-        <button class="ibtn" data-act="del" data-uid="${inst.uid}" title="Remove">✕</button>
-      </div>`;
-    }
-  }
+const TOOL_DEFS = {
+  cursor: { n: 0, name: 'Cursor / Select', icon: '↖', primary: true },
+  trend: { n: 2, name: 'Trend Line', icon: '╱',
+    seg: p => [[p[0], p[1]]] },
+  ray: { n: 2, name: 'Ray', icon: '⇢',
+    seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y;
+      if (dx === 0 && dy === 0) return [[p[0], p[1]]];
+      const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy);
+      return [[p[0], { x: p[0].x + dx * t, y: p[0].y + dy * t }]]; } },
+  extended: { n: 2, name: 'Extended Line', icon: '↔',
+    seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y;
+      if (dx === 0 && dy === 0) return [[p[0], p[1]]];
+      const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy);
+      return [[{ x: p[0].x - dx * t, y: p[0].y - dy * t }, { x: p[1].x + dx * t, y: p[1].y + dy * t }]]; } },
+  channel: { n: 3, name: 'Parallel Channel', icon: '▱',
+    seg: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y };
+      return [[p[0], p[1]], [p[2], { x: p[1].x + off.x, y: p[1].y + off.y }]]; },
+    fillQuad: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y };
+      return [p[0], p[1], { x: p[1].x + off.x, y: p[1].y + off.y }, p[2]]; } },
+  pitchfork: { n: 3, name: 'Pitchfork', icon: '⑂',
+    seg: p => { const mid = { x: (p[0].x + p[2].x) / 2, y: (p[0].y + p[2].y) / 2 };
+      const dx = mid.x - p[1].x, dy = mid.y - p[1].y;
+      return [[p[1], { x: p[1].x + dx * 2.5, y: p[1].y + dy * 2.5 }],
+        [p[0], { x: p[0].x + dx * 2.5, y: p[0].y + dy * 2.5 }],
+        [p[2], { x: p[2].x + dx * 2.5, y: p[2].y + dy * 2.5 }]]; },
+    extraSeg: p => [[p[0], p[2]]], dashExtra: true },
+  gannfan: { n: 2, name: 'Gann Fan', icon: '⌒',
+    seg: (p) => {
+      const angles = [82.5, 75, 71.25, 63.4, 45, 26.6, 18.4, 14, 7.1].map(a => a * Math.PI / 180);
+      const isLeft = p[1].x < p[0].x, len = 4000;
+      return angles.map(a => [p[0], { x: p[0].x + (isLeft ? -1 : 1) * Math.cos(a) * len, y: p[0].y - Math.sin(a) * len }]);
+    } },
+  gannbox: { n: 2, name: 'Gann Box', icon: '⊡',
+    seg: (p, pr) => {
+      const a = p[0], b = p[1];
+      return [[a, { x: b.x, y: a.y }], [{ x: b.x, y: a.y }, b], [b, { x: a.x, y: b.y }], [{ x: a.x, y: b.y }, a],
+        [a, b], [{ x: a.x, y: b.y }, { x: b.x, y: a.y }],
+        [{ x: a.x, y: (a.y + b.y) / 2 }, { x: b.x, y: (a.y + b.y) / 2 }],
+        [{ x: (a.x + b.x) / 2, y: a.y }, { x: (a.x + b.x) / 2, y: b.y }]];
+    } },
+  hline: { n: 1, name: 'Horizontal Line', icon: '─', hline: true },
+  vline: { n: 1, name: 'Vertical Line', icon: '│', vline: true },
+  fib: { n: 2, name: 'Fib Retracement', icon: '𝐹', fib: 'retrace' },
+  fibext: { n: 3, name: 'Fib Extension', icon: '↗', fib: 'ext' },
+  fibchannel: { n: 3, name: 'Fib Channel', icon: '⫿', fib: 'channel' },
+  fibfan: { n: 2, name: 'Fib Fan', icon: '⌒', fib: 'fan' },
+  fibtime: { n: 2, name: 'Fib Time Zones', icon: '⏱', fib: 'time' },
+  rect: { n: 2, name: 'Rectangle', icon: '▭', box: true, drawKind: 'rect' },
+  ellipse: { n: 2, name: 'Ellipse', icon: '◯', box: true, drawKind: 'ellipse' },
+  triangle: { n: 3, name: 'Triangle', icon: '△', drawKind: 'poly', polyPts: 3 },
+  polygon: { n: 0, name: 'Polygon', icon: '⬠', drawKind: 'poly', variable: true, closeOnDbl: true },
+  text: { n: 1, name: 'Text Note', icon: 'T', textPrompt: 'Note text', drawKind: 'text' },
+  note: { n: 1, name: 'Sticky Note', icon: '📌', textPrompt: 'Note text', drawKind: 'note' },
+  marker: { n: 1, name: 'Marker', icon: '◆', drawKind: 'marker', markerPrompt: 'Marker glyph (e.g. ● ▲ ▼ ★ ⚡)' },
+  arrow: { n: 2, name: 'Arrow', icon: '→', drawKind: 'arrow' },
+  pencil: { n: 0, name: 'Pencil', icon: '✎', freehand: true, freehandStyle: { width: 1.8 } },
+  brush: { n: 0, name: 'Brush', icon: '🖌', freehand: true, freehandStyle: { width: 3 } },
+  highlighter: { n: 0, name: 'Highlighter', icon: '🖍', freehand: true, freehandStyle: { width: 14, alpha: 0.35, blend: 'multiply' } },
+  eraser: { n: 0, name: 'Eraser', icon: '⌫', erase: true },
+  abcd: { n: 4, name: 'ABCD Pattern', icon: 'A', drawKind: 'poly', polyPts: 4, labels: ['A', 'B', 'C', 'D'] },
+  xabcd: { n: 5, name: 'XABCD Harmonic', icon: 'X', drawKind: 'poly', polyPts: 5, labels: ['X', 'A', 'B', 'C', 'D'] },
+  elliott: { n: 5, name: 'Elliott Impulse', icon: '⑤', drawKind: 'poly', polyPts: 5, labels: ['1', '2', '3', '4', '5'] },
+  long: { n: 3, name: 'Long Position', icon: '▲', drawKind: 'position', dir: 'long' },
+  short: { n: 3, name: 'Short Position', icon: '▼', drawKind: 'position', dir: 'short' },
+  measure: { n: 2, name: 'Measure Range', icon: '⇕', drawKind: 'measure' },
+};
 
-  const cats = [...new Set(Object.values(IND).map(d => d.cat))];
-  html += `<div class="sect">Library · ${Object.keys(IND).length}</div>`;
-  for (const cat of cats) {
-    const items = Object.values(IND).filter(d => d.cat === cat && (!q || d.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q)));
-    if (!items.length) continue;
-    html += `<div class="sect" style="padding-top:6px;color:var(--accent2)">${cat}</div>`;
-    for (const d of items) {
-      html += `<button class="lib-row" data-add="${d.id}"><span>${d.name}</span><span class="add">＋</span></button>`;
-    }
-  }
-  if (!Object.values(IND).some(d => !q || d.name.toLowerCase().includes(q))) html += `<div class="empty">No indicator matches “${q}”.</div>`;
-  panel.innerHTML = html;
+const TOOL_GROUPS = [
+  { id: 'cursor', primary: 'cursor' },
+  { id: 'trend', primary: 'trend', sub: ['trend', 'ray', 'extended'] },
+  { id: 'hline' },
+  { id: 'vline' },
+  { id: 'channels', primary: 'channel', sub: ['channel', 'pitchfork', 'gannfan', 'gannbox'], sep: true },
+  { id: 'fib', primary: 'fib', sub: ['fib', 'fibext', 'fibchannel', 'fibfan', 'fibtime'] },
+  { id: 'shapes', primary: 'rect', sub: ['rect', 'ellipse', 'triangle', 'polygon'], sep: true },
+  { id: 'annotate', primary: 'text', sub: ['text', 'note', 'marker'] },
+  { id: 'arrow' },
+  { id: 'freehand', primary: 'pencil', sub: ['pencil', 'brush', 'highlighter'], sep: true },
+  { id: 'eraser' },
+  { id: 'patterns', primary: 'abcd', sub: ['abcd', 'xabcd', 'elliott'], sep: true },
+  { id: 'position', primary: 'long', sub: ['long', 'short', 'measure'] },
+];
 
-  panel.onclick = e => {
-    const add = e.target.closest('[data-add]'); if (add) { addIndicator(add.dataset.add); return; }
-    const btn = e.target.closest('[data-act]'); if (!btn) return;
-    const u = btn.dataset.uid;
-    if (btn.dataset.act === 'vis') { const i = state.indicators.find(x => x.uid === u); setIndicatorVisible(u, !(i.visible !== false)); }
-    if (btn.dataset.act === 'del') removeIndicator(u);
-    if (btn.dataset.act === 'set') openIndicatorSettings(u);
-  };
-}
-
-function openIndicatorSettings(uidStr) {
-  const inst = state.indicators.find(i => i.uid === uidStr); if (!inst) return;
-  const defn = IND[inst.id];
-  let body = '';
-  for (const inp of defn.inputs) {
-    body += `<div class="field"><label>${inp.l}</label><input type="number" data-p="${inp.k}" value="${inst.params[inp.k]}" min="${inp.min || 1}" max="${inp.max || 500}" step="${inp.step || 1}"></div>`;
-  }
-  for (const plot of defn.plots) {
-    const pc = inst.plots[plot.k] || {};
-    body += `<div class="field"><label>${plot.l} colour</label><input type="color" data-c="${plot.k}" value="${toHex(pc.color || plot.color || '#2f6bff')}"></div>`;
-    if (!plot.type) body += `<div class="field"><label>${plot.l} width</label><input type="number" data-w="${plot.k}" value="${pc.width || plot.width || 1.5}" min="0.5" max="5" step="0.5"></div>`;
-  }
-  openModal(defn.name, body, [
-    { label: 'Cancel', cls: '', fn: closeModal },
-    { label: 'Apply', cls: 'primary', fn: () => {
-        $$('#modalBody [data-p]').forEach(el => inst.params[el.dataset.p] = parseFloat(el.value) || 1);
-        $$('#modalBody [data-c]').forEach(el => { const k = el.dataset.c; inst.plots[k] = { ...(inst.plots[k] || {}), color: el.value }; });
-        $$('#modalBody [data-w]').forEach(el => { const k = el.dataset.w; inst.plots[k] = { ...(inst.plots[k] || {}), width: parseFloat(el.value) || 1.5 }; });
-        closeModal(); rebuildIndicators(); saveChartState();
-      } },
-  ]);
-}
-function toHex(c) { if (!c) return '#2f6bff'; if (c[0] === '#') return c.length === 7 ? c : '#2f6bff'; return '#2f6bff'; }
-
-/* =========================== 6. DRAWING ENGINE ======================= */
+/* =========================== DRAWING ENGINE =========================== */
 const Draw = (() => {
   let cv, ctx, series, dpr = 1;
   let drawings = state.drawings;
@@ -1280,9 +1091,8 @@ const Draw = (() => {
   let undoStack = [], redoStack = [];
   let pane = { x: 0, y: 0, w: 0, h: 0 };
 
-  /* ---------- coordinate helpers ---------- */
   function paneRect() {
-    const w = wrapEl.clientWidth, h = wrapEl.clientHeight;
+    const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight;
     let psW = 0, tsH = 0;
     try { psW = chart.priceScale('right').width(); } catch (e) {}
     try { tsH = chart.timeScale().height(); } catch (e) {}
@@ -1298,24 +1108,21 @@ const Draw = (() => {
   }
   function xy(pt) {
     if (!pt || !series) return null;
-    const t = snapTime(pt.time);
-    const x = chart.timeScale().timeToCoordinate(t);
+    const x = chart.timeScale().timeToCoordinate(snapTime(pt.time));
     const y = series.priceToCoordinate(pt.price);
     if (x == null || y == null) return null;
     return { x, y };
   }
   function xyToData(x, y) {
-    const pr = paneRect();
-    x = clamp(x, 0, pr.w); y = clamp(y, 0, pr.h);
+    const pr = paneRect(); x = clamp(x, 0, pr.w); y = clamp(y, 0, pr.h);
     let t = chart.timeScale().coordinateToTime(x);
     if (t == null) t = state.candles.length ? state.candles[state.candles.length - 1].time : Math.floor(Date.now() / 1000);
     if (typeof t !== 'number') t = t && t.year ? Date.UTC(t.year, t.month - 1, t.day) / 1000 : Math.floor(Date.now() / 1000);
     const p = series.coordinateToPrice(y);
     return { time: t, price: p == null ? 0 : p };
   }
-  function evPos(e) { const r = wrapEl.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+  function evPos(e) { const r = $('#chartArea').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
 
-  /* ---------- geometry ---------- */
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   function distSeg(p, a, b) {
     const dx = b.x - a.x, dy = b.y - a.y;
@@ -1328,231 +1135,253 @@ const Draw = (() => {
     const x1 = Math.min(a.x, b.x), x2 = Math.max(a.x, b.x), y1 = Math.min(a.y, b.y), y2 = Math.max(a.y, b.y);
     return p.x >= x1 && p.x <= x2 && p.y >= y1 && p.y <= y2;
   }
-  function lineEnds(a, b, extendBoth) {
-    const pr = paneRect();
-    const dx = b.x - a.x, dy = b.y - a.y;
-    if (dx === 0 && dy === 0) return [a, b];
-    const pts = [];
-    // intersection with pane borders for ray/extended
-    const ts = [];
-    if (dx !== 0) { ts.push((0 - a.x) / dx); ts.push((pr.w - a.x) / dx); }
-    if (dy !== 0) { ts.push((0 - a.y) / dy); ts.push((pr.h - a.y) / dy); }
-    for (const t of ts) {
-      const x = a.x + t * dx, y = a.y + t * dy;
-      if (x >= -0.5 && x <= pr.w + 0.5 && y >= -0.5 && y <= pr.h + 0.5) pts.push({ x, y, t });
-    }
-    pts.sort((p, q) => p.t - q.t);
-    return pts.length ? [pts[0], pts[pts.length - 1]] : [a, b];
+
+  function defaultStyle(kind) {
+    if (kind === 'highlighter') return { color: '#ffff00', width: 14, alpha: 0.35, blend: 'multiply' };
+    if (kind === 'brush') return { color: cssVar('--accent2') || '#5b8cff', width: 3 };
+    if (kind === 'pencil') return { color: cssVar('--accent2') || '#5b8cff', width: 1.8 };
+    if (kind && kind.startsWith('fib')) return { color: '#f0a020', width: 1.5, fill: 'rgba(240,160,32,.10)' };
+    if (kind === 'long') return { color: '#26a69a', width: 1.6, fill: 'rgba(38,166,154,.16)', fill2: 'rgba(239,83,80,.14)' };
+    if (kind === 'short') return { color: '#ef5350', width: 1.6, fill: 'rgba(239,83,80,.16)', fill2: 'rgba(38,166,154,.14)' };
+    if (kind === 'measure') return { color: '#ab47bc', width: 1.6, fill: 'rgba(171,71,188,.10)' };
+    return { color: cssVar('--accent2') || '#5b8cff', width: 1.6, fill: 'rgba(91,140,255,.14)' };
   }
 
-  /* ---------- style / palette ---------- */
-  function defaultStyle() {
-    return { color: cssVar('--accent2') || '#5b8cff', width: 1.6, fill: 'rgba(91,140,255,.14)', text: '' };
-  }
-  function colorsFor(kind) {
-    if (kind.startsWith('fib')) return { color: '#f0a020', fill: 'rgba(240,160,32,.10)' };
-    if (kind === 'long') return { color: '#26a69a', fill: 'rgba(38,166,154,.16)', fill2: 'rgba(239,83,80,.14)' };
-    if (kind === 'short') return { color: '#ef5350', fill: 'rgba(239,83,80,.16)', fill2: 'rgba(38,166,154,.14)' };
-    if (kind === 'measure') return { color: '#ab47bc', fill: 'rgba(171,71,188,.10)' };
-    return defaultStyle();
-  }
+  function styleOf(d) { return Object.assign(defaultStyle(d.type), d.style || {}); }
 
-  /* ---------- tool definitions ---------- */
-  const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618];
-  const T = {
-    trend: { n: 2, name: 'Trend Line', icon: '╱', seg: p => [[p[0], p[1]]] },
-    hline: { n: 1, name: 'Horizontal Line', icon: '─', seg: (p, pr) => [[{ x: 0, y: p[0].y }, { x: pr.w, y: p[0].y }]] },
-    vline: { n: 1, name: 'Vertical Line', icon: '│', seg: (p, pr) => [[{ x: p[0].x, y: 0 }, { x: p[0].x, y: pr.h }]] },
-    ray: { n: 2, name: 'Ray', icon: '⇢', seg: (p, pr) => { const e = lineEnds(p[0], p[1], false); return [[p[0], e[1]]]; } },
-    extended: { n: 2, name: 'Extended Line', icon: '↔', seg: (p, pr) => { const e = lineEnds(p[0], p[1], true); return [[e[0], e[1]]]; } },
-    channel: { n: 3, name: 'Parallel Channel', icon: '▱', seg: (p) => [[p[0], p[1]], [p[2], { x: p[2].x + (p[1].x - p[0].x), y: p[2].y + (p[1].y - p[0].y) }]] },
-    fib: { n: 2, name: 'Fib Retracement', icon: '𝐹', seg: (p) => FIB_LEVELS.map(l => [{ x: Math.min(p[0].x, p[1].x), y: p[1].y + (p[0].y - p[1].y) * l }, { x: Math.max(p[0].x, p[1].x), y: p[1].y + (p[0].y - p[1].y) * l }]) },
-    fibext: { n: 3, name: 'Fib Extension', icon: '↗', seg: (p) => FIB_LEVELS.map(l => { const y = p[1].y + (p[1].y - p[0].y) * l; return [{ x: p[1].x, y }, { x: p[2].x, y }]; }) },
-    fibfan: { n: 2, name: 'Fib Fan', icon: '⌒', seg: (p) => FIB_LEVELS.map(l => { const a = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); const ang = a * l; const len = 3000; return [p[0], { x: p[0].x + Math.cos(ang) * len, y: p[0].y + Math.sin(ang) * len }]; }) },
-    fibtime: { n: 2, name: 'Fib Time Zones', icon: '⏱', seg: (p, pr) => { const base = p[1].x - p[0].x; return FIB_LEVELS.slice(1).map(l => [{ x: p[0].x + base * l, y: 0 }, { x: p[0].x + base * l, y: pr.h }]); } },
-    rect: { n: 2, name: 'Rectangle', icon: '▭', seg: p => [[p[0], { x: p[1].x, y: p[0].y }], [{ x: p[1].x, y: p[0].y }, p[1]], [p[1], { x: p[0].x, y: p[1].y }], [{ x: p[0].x, y: p[1].y }, p[0]]], box: p => [p[0], p[1]] },
-    triangle: { n: 3, name: 'Triangle', icon: '△', seg: p => [[p[0], p[1]], [p[1], p[2]], [p[2], p[0]]], poly: p => p },
-    ellipse: { n: 2, name: 'Ellipse', icon: '◯', seg: p => [], box: p => [p[0], p[1]], ellipse: true },
-    arrow: { n: 2, name: 'Arrow', icon: '→', seg: p => [[p[0], p[1]]], arrow: true },
-    long: { n: 3, name: 'Long Position', icon: '▲', seg: (p, pr) => { const x2 = Math.min(pr.w, p[0].x + 90); return [[{ x: p[0].x, y: p[0].y }, { x: x2, y: p[0].y }], [{ x: p[0].x, y: p[1].y }, { x: x2, y: p[1].y }], [{ x: p[0].x, y: p[2].y }, { x: x2, y: p[2].y }]]; }, box: (p, pr) => [{ x: p[0].x, y: Math.min(p[1].y, p[2].y) }, { x: Math.min(pr.w, p[0].x + 90), y: Math.max(p[1].y, p[2].y) }] },
-    short: { n: 3, name: 'Short Position', icon: '▼', seg: (p, pr) => { const x2 = Math.min(pr.w, p[0].x + 90); return [[{ x: p[0].x, y: p[0].y }, { x: x2, y: p[0].y }], [{ x: p[0].x, y: p[1].y }, { x: x2, y: p[1].y }], [{ x: p[0].x, y: p[2].y }, { x: x2, y: p[2].y }]]; }, box: (p, pr) => [{ x: p[0].x, y: Math.min(p[1].y, p[2].y) }, { x: Math.min(pr.w, p[0].x + 90), y: Math.max(p[1].y, p[2].y) }] },
-    measure: { n: 2, name: 'Measure / Range', icon: '⇕', seg: p => [[p[0], p[1]]] },
-    text: { n: 1, name: 'Text Note', icon: 'T', seg: (p) => [], box: p => [{ x: p[0].x - 4, y: p[0].y - 18 }, { x: p[0].x + 140, y: p[0].y + 8 }] },
-    freehand: { n: 0, name: 'Freehand', icon: '✎', seg: p => p.slice(1).map((q, i) => [p[i], q]) },
-    pitchfork: { n: 3, name: 'Pitchfork', icon: '⑂', seg: p => { const mid = { x: (p[0].x + p[2].x) / 2, y: (p[0].y + p[2].y) / 2 }; return [[p[1], mid], [p[0], { x: p[0].x + (mid.x - p[1].x), y: p[0].y + (mid.y - p[1].y) }], [p[2], { x: p[2].x + (mid.x - p[1].x), y: p[2].y + (mid.y - p[1].y) }]]; } },
-    abcd: { n: 4, name: 'ABCD Pattern', icon: 'A', seg: p => [[p[0], p[1]], [p[1], p[2]], [p[2], p[3]]], labels: ['A', 'B', 'C', 'D'] },
-    xabcd: { n: 5, name: 'XABCD Harmonic', icon: 'X', seg: p => [[p[0], p[1]], [p[1], p[2]], [p[2], p[3]], [p[3], p[4]]], labels: ['X', 'A', 'B', 'C', 'D'] },
-    elliott: { n: 5, name: 'Elliott Impulse', icon: '⑤', seg: p => [[p[0], p[1]], [p[1], p[2]], [p[2], p[3]], [p[3], p[4]]], labels: ['1', '2', '3', '4', '5'] },
-  };
-
-  /* ---------- rendering ---------- */
-  function styleOf(d) { return { ...defaultStyle(), ...(d.style || {}) }; }
-
-  function drawLabel(text, x, y, color, align = 'left') {
+  function drawLabel(text, x, y, color, align) {
     ctx.font = '11px -apple-system,Segoe UI,Roboto,sans-serif';
     const w = ctx.measureText(text).width + 10;
     let lx = align === 'right' ? x - w : x;
     lx = clamp(lx, 2, pane.w - w - 2);
-    ctx.fillStyle = 'rgba(10,14,22,.82)';
-    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(lx, y - 15, w, 17, 4) : ctx.rect(lx, y - 15, w, 17); ctx.fill();
+    ctx.fillStyle = 'rgba(10,14,22,.85)';
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(lx, y - 14, w, 16, 3); ctx.fill(); }
+    else ctx.fillRect(lx, y - 14, w, 16);
     ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     ctx.fillText(text, lx + 5, y - 6);
   }
 
-  function renderOne(d, pts) {
-    const st = styleOf(d), kind = d.type;
-    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-    ctx.strokeStyle = st.color; ctx.lineWidth = st.width;
+  function drawSmooth(ctx, pts) {
+    if (pts.length < 2) { if (pts.length === 1) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, 1.5, 0, Math.PI * 2); ctx.fill(); } return; }
+    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+    for (let i = 1; i < pts.length - 1; i++) {
+      const xc = (pts[i].x + pts[i + 1].x) / 2, yc = (pts[i].y + pts[i + 1].y) / 2;
+      ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc);
+    }
+    const last = pts[pts.length - 1], prev = pts[pts.length - 2];
+    ctx.lineTo(last.x, last.y);
+    ctx.stroke();
+  }
 
-    if (kind === 'hline' || kind === 'vline') {
-      const pr = paneRect();
-      ctx.beginPath();
-      if (kind === 'hline') { ctx.moveTo(0, pts[0].y); ctx.lineTo(pr.w, pts[0].y); }
-      else { ctx.moveTo(pts[0].x, 0); ctx.lineTo(pts[0].x, pr.h); }
-      ctx.stroke();
-      const label = kind === 'hline' ? d.points[0].price.toFixed(pricePrecision) : new Date(d.points[0].time * 1000).toLocaleString();
-      if (kind === 'hline') drawLabel(label, pr.w - 6, pts[0].y - 2, st.color, 'right');
-      return;
+  function renderOne(d, pts) {
+    const st = styleOf(d), kind = d.type, tdef = TOOL_DEFS[kind];
+    if (!tdef) return;
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.strokeStyle = st.color;
+    ctx.lineWidth = st.width;
+    ctx.globalAlpha = st.alpha != null ? st.alpha : 1;
+    if (st.blend) ctx.globalCompositeOperation = st.blend;
+
+    // hline / vline
+    if (tdef.hline) {
+      const pr = paneRect(); ctx.beginPath(); ctx.moveTo(0, pts[0].y); ctx.lineTo(pr.w, pts[0].y); ctx.stroke();
+      drawLabel(d.points[0].price.toFixed(state.pricePrecision), pr.w - 4, pts[0].y - 1, st.color, 'right');
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind === 'rect' || kind === 'ellipse' || kind === 'triangle') {
+    if (tdef.vline) {
+      const pr = paneRect(); ctx.beginPath(); ctx.moveTo(pts[0].x, 0); ctx.lineTo(pts[0].x, pr.h); ctx.stroke();
+      const dt = new Date(d.points[0].time * 1000);
+      drawLabel(dt.toLocaleDateString() + ' ' + dt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }), pts[0].x + 2, 14, st.color);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
+    }
+
+    // box shapes
+    if (tdef.box) {
       const a = pts[0], b = pts[1];
-      ctx.fillStyle = st.fill; ctx.beginPath();
-      if (kind === 'rect') ctx.rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
-      else if (kind === 'ellipse') ctx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, Math.PI * 2);
-      else { ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.lineTo(pts[2].x, pts[2].y); ctx.closePath(); }
-      ctx.fill(); ctx.stroke(); return;
+      ctx.fillStyle = st.fill || 'transparent';
+      if (tdef.drawKind === 'rect') ctx.beginPath(), ctx.rect(Math.min(a.x, b.x), Math.min(a.y, b.y), Math.abs(b.x - a.x), Math.abs(b.y - a.y));
+      else if (tdef.drawKind === 'ellipse') ctx.beginPath(), ctx.ellipse((a.x + b.x) / 2, (a.y + b.y) / 2, Math.abs(b.x - a.x) / 2, Math.abs(b.y - a.y) / 2, 0, 0, Math.PI * 2);
+      ctx.fill(); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind === 'channel') {
-      const off = { x: pts[2].x - pts[0].x, y: pts[2].y - pts[0].y };
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y);
-      ctx.moveTo(pts[2].x, pts[2].y); ctx.lineTo(pts[1].x + off.x, pts[1].y + off.y); ctx.stroke();
-      ctx.fillStyle = st.fill; ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y);
-      ctx.lineTo(pts[1].x + off.x, pts[1].y + off.y); ctx.lineTo(pts[2].x, pts[2].y);
-      ctx.closePath(); ctx.fill(); return;
+
+    // freehand
+    if (tdef.freehand) {
+      drawSmooth(ctx, pts);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind === 'pitchfork') {
-      const mid = { x: (pts[0].x + pts[2].x) / 2, y: (pts[0].y + pts[2].y) / 2 };
-      const dx = mid.x - pts[1].x, dy = mid.y - pts[1].y;
-      for (const from of [pts[1], pts[0], pts[2]]) {
-        ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(from.x + dx * 2, from.y + dy * 2); ctx.stroke();
-      }
-      ctx.setLineDash([4, 4]); ctx.strokeStyle = st.color + '88';
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[2].x, pts[2].y); ctx.stroke();
-      ctx.setLineDash([]); return;
+
+    // poly (triangle, polygon, abcd, xabcd, elliott)
+    if (tdef.drawKind === 'poly') {
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      if (kind === 'polygon' || kind === 'triangle') ctx.closePath();
+      ctx.stroke();
+      if (kind === 'triangle' && st.fill) { ctx.fillStyle = st.fill; ctx.fill(); }
+      if (tdef.labels) tdef.labels.forEach((lb, i) => { if (pts[i]) drawLabel(lb, pts[i].x + 4, pts[i].y - 4, st.color); });
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind.startsWith('fib')) {
-      const lv = FIB_LEVELS;
-      ctx.font = '10.5px -apple-system,Segoe UI,Roboto,sans-serif';
-      if (kind === 'fib') {
-        const x1 = Math.min(pts[0].x, pts[1].x), x2 = Math.max(pts[0].x, pts[1].x);
-        for (const l of lv) {
-          const y = pts[1].y + (pts[0].y - pts[1].y) * l;
-          ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa';
-          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
-          if (x2 - x1 > 46) drawLabel(`${(l * 100).toFixed(1)}%  ${(d.points[1].price + (d.points[0].price - d.points[1].price) * l).toFixed(pricePrecision)}`, x2 - 4, y - 1, st.color, 'right');
-        }
-      } else if (kind === 'fibext') {
-        for (const l of lv) {
-          const y = pts[1].y + (pts[1].y - pts[0].y) * l;
-          ctx.beginPath(); ctx.moveTo(pts[1].x, y); ctx.lineTo(pts[2].x, y); ctx.stroke();
-          drawLabel(`${(l * 100).toFixed(1)}%`, pts[2].x - 4, y - 1, st.color, 'right');
-        }
-      } else if (kind === 'fibfan') {
-        const a = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), len = 3000;
-        for (const l of lv) {
-          const ang = a * l;
-          ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-          ctx.lineTo(pts[0].x + Math.cos(ang) * len, pts[0].y + Math.sin(ang) * len); ctx.stroke();
-        }
-      } else if (kind === 'fibtime') {
-        const base = pts[1].x - pts[0].x;
-        for (const l of lv.slice(1)) {
-          const x = pts[0].x + base * l;
-          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, pane.h); ctx.stroke();
-          if (x > 0 && x < pane.w) drawLabel(String(l), x + 2, 14, st.color);
-        }
-      }
-      return;
-    }
-    if (kind === 'long' || kind === 'short') {
-      const pr = paneRect(); const x1 = pts[0].x, x2 = Math.min(pr.w, x1 + 90);
-      const entry = pts[0].y, stop = pts[1].y, target = pts[2].y;
-      const upC = st.fill, dnC = st.fill2 || 'rgba(239,83,80,.14)';
-      ctx.fillStyle = kind === 'long' ? upC : dnC;
-      ctx.fillRect(x1, Math.min(entry, target), x2 - x1, Math.abs(target - entry));
-      ctx.fillStyle = kind === 'long' ? dnC : upC;
-      ctx.fillRect(x1, Math.min(entry, stop), x2 - x1, Math.abs(stop - entry));
-      ctx.strokeStyle = st.color; ctx.lineWidth = 1;
-      for (const y of [entry, stop, target]) { ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
-      const risk = Math.abs(d.points[0].price - d.points[1].price), reward = Math.abs(d.points[2].price - d.points[0].price);
-      drawLabel(`R:R ${risk ? (reward / risk).toFixed(2) : '—'}`, x2 - 4, entry - 2, st.color, 'right');
-      return;
-    }
-    if (kind === 'measure') {
-      ctx.strokeStyle = st.color; ctx.setLineDash([5, 4]);
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = st.fill;
-      ctx.fillRect(Math.min(pts[0].x, pts[1].x), Math.min(pts[0].y, pts[1].y), Math.abs(pts[1].x - pts[0].x), Math.abs(pts[1].y - pts[0].y));
-      const dp = d.points[1].price - d.points[0].price, pct = d.points[0].price ? dp / d.points[0].price * 100 : 0;
-      drawLabel(`${dp >= 0 ? '+' : ''}${dp.toFixed(pricePrecision)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`, (pts[0].x + pts[1].x) / 2, Math.min(pts[0].y, pts[1].y) - 4, st.color, 'left');
-      return;
-    }
-    if (kind === 'text') {
+
+    // text / note
+    if (tdef.drawKind === 'text' || tdef.drawKind === 'note') {
       const txt = (d.style && d.style.text) || 'Note';
-      ctx.font = '600 12px -apple-system,Segoe UI,Roboto,sans-serif';
+      const fontSize = (d.style && d.style.fontSize) || 13;
+      ctx.font = `600 ${fontSize}px -apple-system,Segoe UI,Roboto,sans-serif`;
       const w = ctx.measureText(txt).width + 14;
-      ctx.fillStyle = 'rgba(10,14,22,.82)';
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(pts[0].x, pts[0].y - 16, w, 22, 5) : ctx.rect(pts[0].x, pts[0].y - 16, w, 22); ctx.fill();
-      ctx.strokeStyle = st.color; ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = st.color; ctx.textBaseline = 'middle'; ctx.fillText(txt, pts[0].x + 7, pts[0].y - 5);
-      return;
+      const bg = kind === 'note' ? 'rgba(240,160,32,.92)' : 'rgba(10,14,22,.85)';
+      const fg = kind === 'note' ? '#1c2430' : st.color;
+      ctx.fillStyle = bg;
+      if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(pts[0].x - 4, pts[0].y - fontSize - 4, w, fontSize + 10, 4); ctx.fill(); }
+      else ctx.fillRect(pts[0].x - 4, pts[0].y - fontSize - 4, w, fontSize + 10);
+      if (kind === 'text') { ctx.strokeStyle = st.color; ctx.lineWidth = 1; ctx.stroke(); }
+      ctx.fillStyle = fg; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.fillText(txt, pts[0].x + 3, pts[0].y - fontSize / 2);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind === 'arrow') {
+
+    // marker
+    if (tdef.drawKind === 'marker') {
+      const glyph = (d.style && d.style.glyph) || '◆';
+      ctx.font = '18px -apple-system,Segoe UI,Roboto,sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = st.color;
+      ctx.fillText(glyph, pts[0].x, pts[0].y);
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
+    }
+
+    // arrow
+    if (tdef.drawKind === 'arrow') {
       ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke();
       const ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), h = 10;
       ctx.beginPath(); ctx.moveTo(pts[1].x, pts[1].y);
       ctx.lineTo(pts[1].x - h * Math.cos(ang - 0.45), pts[1].y - h * Math.sin(ang - 0.45));
       ctx.lineTo(pts[1].x - h * Math.cos(ang + 0.45), pts[1].y - h * Math.sin(ang + 0.45));
-      ctx.closePath(); ctx.fillStyle = st.color; ctx.fill(); return;
+      ctx.closePath(); ctx.fillStyle = st.color; ctx.fill();
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
     }
-    if (kind === 'freehand') {
-      if (pts.length < 2) return;
-      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.stroke(); return;
-    }
-    // polyline tools (trend, ray, extended, abcd, xabcd, elliott)
-    let segs = T[kind].seg ? T[kind].seg(pts, paneRect()) : [[pts[0], pts[1]]];
-    for (const [a, b] of segs) { if (!a || !b) continue; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-    if (T[kind].labels) {
-      T[kind].labels.forEach((lb, i) => { if (pts[i]) drawLabel(lb, pts[i].x + 5, pts[i].y - 4, st.color); });
-    }
-  }
 
+    // position (long/short)
+    if (tdef.drawKind === 'position') {
+      const pr = paneRect(); const x1 = pts[0].x, x2 = Math.min(pr.w, x1 + 90);
+      const entry = pts[0].y, stop = pts[1].y, target = pts[2].y;
+      const upC = st.fill || 'rgba(38,166,154,.16)', dnC = st.fill2 || 'rgba(239,83,80,.14)';
+      ctx.fillStyle = tdef.dir === 'long' ? upC : dnC;
+      ctx.fillRect(x1, Math.min(entry, target), x2 - x1, Math.abs(target - entry));
+      ctx.fillStyle = tdef.dir === 'long' ? dnC : upC;
+      ctx.fillRect(x1, Math.min(entry, stop), x2 - x1, Math.abs(stop - entry));
+      ctx.strokeStyle = st.color; ctx.lineWidth = 1;
+      for (const y of [entry, stop, target]) { ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); }
+      const risk = Math.abs(d.points[0].price - d.points[1].price), reward = Math.abs(d.points[2].price - d.points[0].price);
+      drawLabel(`R:R ${risk ? (reward / risk).toFixed(2) : '—'}`, x2 - 4, entry - 2, st.color, 'right');
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
+    }
+
+    // measure
+    if (tdef.drawKind === 'measure') {
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = st.fill; ctx.fillRect(Math.min(pts[0].x, pts[1].x), Math.min(pts[0].y, pts[1].y), Math.abs(pts[1].x - pts[0].x), Math.abs(pts[1].y - pts[0].y));
+      const dp = d.points[1].price - d.points[0].price, pct = d.points[0].price ? dp / d.points[0].price * 100 : 0;
+      drawLabel(`${dp >= 0 ? '+' : ''}${dp.toFixed(state.pricePrecision)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`, (pts[0].x + pts[1].x) / 2, Math.min(pts[0].y, pts[1].y) - 6, st.color);
+      // count bars
+      const cs = state.candles;
+      const idx0 = cs.findIndex(c => c.time >= d.points[0].time), idx1 = cs.findIndex(c => c.time >= d.points[1].time);
+      if (idx0 >= 0 && idx1 >= 0) {
+        const bars = Math.abs(idx1 - idx0);
+        const dt = Math.abs(d.points[1].time - d.points[0].time);
+        drawLabel(`${bars} bars · ${durFmt(dt)}`, (pts[0].x + pts[1].x) / 2, Math.max(pts[0].y, pts[1].y) + 14, st.color);
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
+    }
+
+    // fib tools
+    if (tdef.fib) {
+      ctx.font = '10.5px -apple-system,Segoe UI,Roboto,sans-serif';
+      if (tdef.fib === 'retrace') {
+        const x1 = Math.min(pts[0].x, pts[1].x), x2 = Math.max(pts[0].x, pts[1].x);
+        for (const l of FIB_LEVELS) {
+          const y = pts[1].y + (pts[0].y - pts[1].y) * l;
+          ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa';
+          ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke();
+          if (x2 - x1 > 60) {
+            const price = d.points[1].price + (d.points[0].price - d.points[1].price) * l;
+            drawLabel(`${(l * 100).toFixed(1)}% · ${price.toFixed(state.pricePrecision)}`, x2 - 4, y - 1, st.color, 'right');
+          }
+        }
+      } else if (tdef.fib === 'ext') {
+        for (const l of FIB_LEVELS) {
+          const y = pts[1].y + (pts[1].y - pts[0].y) * l;
+          ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa';
+          ctx.beginPath(); ctx.moveTo(pts[1].x, y); ctx.lineTo(pts[2].x, y); ctx.stroke();
+          drawLabel(`${(l * 100).toFixed(1)}%`, pts[2].x - 4, y - 1, st.color, 'right');
+        }
+      } else if (tdef.fib === 'channel') {
+        const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y;
+        const offX = pts[2].x - pts[0].x, offY = pts[2].y - pts[0].y;
+        for (const l of FIB_LEVELS) {
+          const sx = pts[0].x + offX * l, sy = pts[0].y + offY * l;
+          ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa';
+          ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + dx, sy + dy); ctx.stroke();
+          drawLabel(`${(l * 100).toFixed(0)}%`, sx + dx, sy + dy, st.color);
+        }
+      } else if (tdef.fib === 'fan') {
+        const a = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), len = 4000;
+        for (const l of FIB_LEVELS) {
+          const ang = a * l;
+          ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa';
+          ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+          ctx.lineTo(pts[0].x + Math.cos(ang) * len, pts[0].y + Math.sin(ang) * len); ctx.stroke();
+        }
+      } else if (tdef.fib === 'time') {
+        const base = pts[1].x - pts[0].x;
+        for (const l of FIB_LEVELS.slice(1)) {
+          const x = pts[0].x + base * l;
+          ctx.strokeStyle = st.color + 'aa';
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, pane.h); ctx.stroke();
+          if (x > 0 && x < pane.w) drawLabel(String(l), x + 2, 14, st.color);
+        }
+      }
+      ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return;
+    }
+
+    // segment-based (trend, ray, extended, channel, pitchfork, gannfan, gannbox, etc)
+    if (tdef.seg) {
+      const segs = tdef.seg(pts, paneRect());
+      if (tdef.fillQuad && st.fill) {
+        const q = tdef.fillQuad(pts);
+        ctx.fillStyle = st.fill; ctx.beginPath(); ctx.moveTo(q[0].x, q[0].y);
+        for (let i = 1; i < q.length; i++) ctx.lineTo(q[i].x, q[i].y);
+        ctx.closePath(); ctx.fill();
+      }
+      for (const [a, b] of segs) { if (!a || !b) continue; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+      if (tdef.extraSeg) { if (tdef.dashExtra) ctx.setLineDash([4, 4]); for (const [a, b] of tdef.extraSeg(pts)) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } ctx.setLineDash([]); }
+    }
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  }
+  function durFmt(sec) {
+    if (sec < 3600) return Math.round(sec / 60) + 'm';
+    if (sec < 86400) return (sec / 3600).toFixed(1) + 'h';
+    if (sec < 86400 * 30) return (sec / 86400).toFixed(1) + 'd';
+    return (sec / 86400 / 30).toFixed(1) + 'mo';
+  }
   function renderPreview(pts) {
     ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]);
-    if (pts.length > 1) {
-      for (let i = 1; i < pts.length; i++) { ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
-    }
+    if (pts.length > 1) for (let i = 1; i < pts.length; i++) { ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); }
     if (hover && pts.length) { ctx.beginPath(); ctx.moveTo(pts[pts.length - 1].x, pts[pts.length - 1].y); ctx.lineTo(hover.x, hover.y); ctx.stroke(); }
     ctx.setLineDash([]);
     for (const p of pts) { ctx.fillStyle = cssVar('--accent2'); ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill(); }
   }
-
   function renderHandles(pts) {
-    for (const p of pts) {
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.rect(p.x - 4, p.y - 4, 8, 8); ctx.fill(); ctx.stroke();
-    }
+    for (const p of pts) { ctx.fillStyle = '#fff'; ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.rect(p.x - 4, p.y - 4, 8, 8); ctx.fill(); ctx.stroke(); }
   }
 
   function redraw() {
     if (!ctx || !cv) return;
     dpr = cv._dpr || window.devicePixelRatio || 1;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, wrapEl.clientWidth, wrapEl.clientHeight);
+    ctx.clearRect(0, 0, $('#chartArea').clientWidth, $('#chartArea').clientHeight);
     pane = paneRect();
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, pane.w, pane.h); ctx.clip();
     for (const d of drawings) {
@@ -1566,16 +1395,32 @@ const Draw = (() => {
     ctx.restore();
   }
 
-  /* ---------- hit testing ---------- */
   function hitTest(x, y) {
     const pt = { x, y };
     for (let i = drawings.length - 1; i >= 0; i--) {
       const d = drawings[i]; if (d.visible === false) continue;
       const pts = d.points.map(xy); if (pts.some(p => !p)) continue;
-      const def = T[d.type]; if (!def) continue;
-      if (def.box) { const [a, b] = def.box(pts, pane); if (a && b && insideBox(pt, a, b)) return { id: d.id, handle: null }; }
-      const segs = def.seg ? def.seg(pts, pane) : [[pts[0], pts[1]]];
-      for (const [a, b] of segs) if (a && b && distSeg(pt, a, b) <= 7) return { id: d.id, handle: null };
+      const tdef = TOOL_DEFS[d.type]; if (!tdef) continue;
+      if (tdef.box) {
+        const a = pts[0], b = pts[1]; if (insideBox(pt, a, b)) return { id: d.id };
+      }
+      if (tdef.freehand) {
+        for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k - 1], pts[k]) <= 8) return { id: d.id };
+      }
+      if (tdef.hline) { if (Math.abs(pt.y - pts[0].y) <= 6) return { id: d.id }; }
+      if (tdef.vline) { if (Math.abs(pt.x - pts[0].x) <= 6) return { id: d.id }; }
+      if (tdef.seg) {
+        for (const [a, b] of tdef.seg(pts, pane)) if (a && b && distSeg(pt, a, b) <= 7) return { id: d.id };
+      }
+      if (tdef.drawKind === 'poly') {
+        for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k - 1], pts[k]) <= 7) return { id: d.id };
+      }
+      if (tdef.drawKind === 'text' || tdef.drawKind === 'note' || tdef.drawKind === 'marker') {
+        if (dist(pt, pts[0]) <= 18) return { id: d.id };
+      }
+      if (tdef.drawKind === 'measure' || tdef.drawKind === 'arrow') {
+        if (distSeg(pt, pts[0], pts[1]) <= 8) return { id: d.id };
+      }
     }
     return null;
   }
@@ -1586,60 +1431,66 @@ const Draw = (() => {
     return null;
   }
 
-  /* ---------- undo ---------- */
   const snapshot = () => JSON.stringify(drawings);
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 60) undoStack.shift(); redoStack = []; }
-  function undo() { if (!undoStack.length) return; redoStack.push(snapshot()); drawings = JSON.parse(undoStack.pop()); state.drawings = drawings; sync(); }
-  function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); drawings = JSON.parse(redoStack.pop()); state.drawings = drawings; sync(); }
+  function undo() { if (!undoStack.length) return; redoStack.push(snapshot()); state.drawings = drawings = JSON.parse(undoStack.pop()); sync(); }
+  function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); state.drawings = drawings = JSON.parse(redoStack.pop()); sync(); }
   function sync() { updateSelBar(); redraw(); save(); }
+  const save = debounce(() => App.persistDrawings(), 350);
 
-  /* ---------- persistence ---------- */
-  const save = debounce(() => { App.persistDrawings(); }, 350);
-
-  /* ---------- placement / interaction ---------- */
-  let lastPoint = null;
   function setTool(kind) {
-    state.tool = kind; pending = []; hover = null; lastPoint = null;
-    $$('#toolPalette .tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === kind));
+    state.tool = kind; pending = []; hover = null;
+    $$('#toolRail .tool-btn').forEach(b => {
+      const primary = b.dataset.tool;
+      const hasSub = b.dataset.sub === '1';
+      b.classList.toggle('active', primary === kind || (hasSub && b.dataset.primary === kind));
+    });
     cv.classList.toggle('active', !!kind || !!state.selectedId);
-    cv.style.cursor = kind ? 'crosshair' : 'default';
+    cv.classList.toggle('tool', !!kind && kind !== 'cursor' && kind !== 'eraser');
+    cv.classList.toggle('eraser', kind === 'eraser');
+    cv.style.cursor = kind === 'eraser' ? 'cell' : (kind && kind !== 'cursor' ? 'crosshair' : 'default');
+    if (kind === 'cursor') { state.tool = null; }
     redraw();
   }
 
   function finishDrawing() {
     const kind = state.tool; if (!kind) return;
     if (!pending.length) return;
-    const def = T[kind];
-    const pts = pending.slice(0, def.n || pending.length);
-    if (def.n && pts.length < def.n) { pending = []; redraw(); return; }
-    const d = { id: uid(), type: kind, points: pts, style: colorsFor(kind), visible: true };
-    if (kind === 'text') {
-      const txt = prompt('Note text:', '');
-      if (txt === null) { pending = []; redraw(); return; }
-      d.style.text = txt || 'Note';
-    }
-    pushUndo();
-    drawings.push(d);
-    state.selectedId = d.id;
+    const tdef = TOOL_DEFS[kind];
+    if (!tdef) return;
+    const pts = tdef.n ? pending.slice(0, tdef.n) : pending.slice();
+    if (tdef.n && pts.length < tdef.n) { pending = []; redraw(); return; }
+    const d = { id: uid(), type: kind, points: pts, style: defaultStyle(kind), visible: true };
+    if (tdef.textPrompt) { const txt = prompt(tdef.textPrompt, ''); if (txt === null) { pending = []; redraw(); return; } d.style.text = txt || 'Note'; }
+    if (tdef.markerPrompt) { const g = prompt(tdef.markerPrompt, '◆'); if (g === null) { pending = []; redraw(); return; } d.style.glyph = g || '◆'; }
+    pushUndo(); drawings.push(d); state.selectedId = d.id;
     pending = []; hover = null;
-    if (!eShiftStay) { setTool(null); cv.classList.toggle('active', true); }
-    sync(); renderObjects();
+    sync(); renderObjectList();
   }
-  let eShiftStay = false;
 
   function onDown(e) {
     if (e.button !== 0) return;
     const p = evPos(e);
-    // finish polyline / freehand
-    if (state.tool === 'freehand') {
+    // ERASER
+    if (state.tool === 'eraser') {
+      const hit = hitTest(p.x, p.y);
+      if (hit) {
+        pushUndo();
+        state.drawings = drawings = drawings.filter(d => d.id !== hit.id);
+        state.selectedId = null;
+        sync(); renderObjectList();
+      }
+      return;
+    }
+    // FREEHAND
+    if (state.tool && TOOL_DEFS[state.tool] && TOOL_DEFS[state.tool].freehand) {
       pushUndo();
-      const d = { id: uid(), type: 'freehand', points: [xyToData(p.x, p.y)], style: colorsFor('freehand'), visible: true };
-      drawings.push(d); state.selectedId = d.id; drag = { id: d.id, drawing: true, freehand: true };
+      const d = { id: uid(), type: state.tool, points: [xyToData(p.x, p.y)], style: defaultStyle(state.tool), visible: true };
+      drawings.push(d); state.selectedId = d.id;
+      drag = { id: d.id, freehand: true, lastX: p.x, lastY: p.y };
       cv.setPointerCapture(e.pointerId); redraw(); return;
     }
-    const toolDef = state.tool ? T[state.tool] : null;
-
-    // handle drag on selected
+    // handle drag
     if (state.selectedId) {
       const h = hitHandle(p.x, p.y, state.selectedId);
       if (h != null) {
@@ -1648,8 +1499,8 @@ const Draw = (() => {
         cv.setPointerCapture(e.pointerId); return;
       }
     }
-    // select / move existing
-    if (!toolDef) {
+    // cursor (no tool)
+    if (!state.tool) {
       const hit = hitTest(p.x, p.y);
       if (hit) {
         state.selectedId = hit.id; pushUndo();
@@ -1659,10 +1510,12 @@ const Draw = (() => {
       }
       state.selectedId = null; cv.classList.remove('active'); updateSelBar(); redraw(); return;
     }
-    // placing with an armed tool
+    // placing tool
     const pt = xyToData(p.x, p.y);
-    pending.push(pt); lastPoint = p;
-    if (toolDef.n && pending.length >= toolDef.n) finishDrawing();
+    pending.push(pt);
+    const tdef = TOOL_DEFS[state.tool];
+    if (tdef.variable) { redraw(); return; }
+    if (tdef.n && pending.length >= tdef.n) finishDrawing();
     redraw();
   }
 
@@ -1670,8 +1523,14 @@ const Draw = (() => {
     const p = evPos(e);
     if (drag) {
       const d = drawings.find(z => z.id === drag.id); if (!d) return;
-      if (drag.freehand) { d.points.push(xyToData(p.x, p.y)); redraw(); return; }
-      if (drag.handle != null) { d.points[drag.handle] = xyToData(p.x, p.y); }
+      if (drag.freehand) {
+        if (Math.hypot(p.x - drag.lastX, p.y - drag.lastY) > 3) {
+          d.points.push(xyToData(p.x, p.y));
+          drag.lastX = p.x; drag.lastY = p.y;
+        }
+        redraw(); return;
+      }
+      if (drag.handle != null) d.points[drag.handle] = xyToData(p.x, p.y);
       else {
         const cur = xyToData(p.x, p.y);
         const dt = cur.time - drag.start.time, dp = cur.price - drag.start.price;
@@ -1683,61 +1542,43 @@ const Draw = (() => {
   }
 
   function onUp(e) {
-    if (drag) {
-      drag = null; try { cv.releasePointerCapture(e.pointerId); } catch (err) {}
-      sync();
-    }
+    if (drag) { drag = null; try { cv.releasePointerCapture(e.pointerId); } catch (err) {} sync(); }
   }
 
   function onDbl(e) {
-    if (state.tool === 'freehand') return;
-    if (pending.length && state.tool) { finishDrawing(); }
-  }
-
-  function onKey(e) {
-    if (e.key === 'Escape') {
-      if (state.tool) { setTool(null); state.selectedId = null; cv.classList.remove('active'); updateSelBar(); redraw(); }
-      else if (state.selectedId) { state.selectedId = null; cv.classList.remove('active'); updateSelBar(); redraw(); }
-      return;
-    }
-    if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
-      e.preventDefault(); deleteSelected(); return;
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
-      e.preventDefault(); e.shiftKey ? redo() : undo(); return;
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && state.selectedId) {
-      e.preventDefault(); duplicateSelected();
-    }
+    if (state.tool && TOOL_DEFS[state.tool] && TOOL_DEFS[state.tool].closeOnDbl && pending.length >= 3) finishDrawing();
+    else if (state.tool && pending.length) finishDrawing();
   }
 
   function deleteSelected() {
     if (!state.selectedId) return;
     pushUndo();
-    drawings = drawings.filter(d => d.id !== state.selectedId);
-    state.drawings = drawings; state.selectedId = null;
-    cv.classList.remove('active'); updateSelBar(); sync(); renderObjects();
+    state.drawings = drawings = drawings.filter(d => d.id !== state.selectedId);
+    state.selectedId = null;
+    cv.classList.remove('active'); updateSelBar(); sync(); renderObjectList();
   }
   function duplicateSelected() {
     const d = drawings.find(z => z.id === state.selectedId); if (!d) return;
     pushUndo();
     const n = JSON.parse(JSON.stringify(d)); n.id = uid();
-    n.points = n.points.map(p => ({ time: p.time + (state.candles[1] ? state.candles[1].time - state.candles[0].time : 0) * 3, price: p.price }));
-    drawings.push(n); state.selectedId = n.id; sync(); renderObjects();
+    const dt = state.candles[1] ? state.candles[1].time - state.candles[0].time : 60;
+    n.points = n.points.map(p => ({ time: p.time + dt * 3, price: p.price }));
+    drawings.push(n); state.selectedId = n.id; sync(); renderObjectList();
   }
 
   function updateSelBar() {
     const bar = $('#selBar'); const d = drawings.find(z => z.id === state.selectedId);
     if (!d) { bar.classList.remove('show'); return; }
     bar.classList.add('show');
-    $('#selColor').value = toHex(d.style && d.style.color);
+    $('#selColor').value = toHex((d.style && d.style.color) || '#5b8cff');
     $('#selWidth').value = String((d.style && d.style.width) || 1.6);
     const pr = paneRect();
     const pts = d.points.map(xy).filter(Boolean);
     const anchor = pts[0] || { x: 60, y: 60 };
-    bar.style.left = clamp(anchor.x + 12, 8, pr.w - 190) + 'px';
+    bar.style.left = clamp(anchor.x + 12, 8, pr.w - 200) + 'px';
     bar.style.top = clamp(anchor.y + 12, 8, pr.h - 46) + 'px';
   }
+  function toHex(c) { if (!c) return '#5b8cff'; if (c[0] === '#') return c.length === 7 ? c : '#5b8cff'; return '#5b8cff'; }
 
   function boot(cvEl) {
     cv = cvEl; ctx = cv.getContext('2d');
@@ -1746,314 +1587,240 @@ const Draw = (() => {
     cv.addEventListener('pointerup', onUp);
     cv.addEventListener('pointercancel', onUp);
     cv.addEventListener('dblclick', onDbl);
-    window.addEventListener('keydown', onKey);
+
     $('#selColor').addEventListener('input', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.color = e.target.value; redraw(); save(); } });
     $('#selWidth').addEventListener('change', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.width = parseFloat(e.target.value); redraw(); save(); } });
     $('#selDel').addEventListener('click', deleteSelected);
     $('#selDup').addEventListener('click', duplicateSelected);
-    renderPalette();
-  }
-
-  function renderPalette() {
-    const order = ['trend','hline','vline','ray','extended','channel','fib','fibext','fibfan','fibtime','rect','triangle','ellipse','arrow','long','short','measure','text','freehand','pitchfork','abcd','xabcd','elliott'];
-    $('#toolPalette').innerHTML = order.map(k => `<button class="tool-btn" data-tool="${k}" title="${T[k].name}">${T[k].icon}</button>`).join('') +
-      `<button class="tool-btn" data-tool="" title="Select / move (Esc)">↖</button>`;
-    $('#toolPalette').onclick = e => {
-      const b = e.target.closest('[data-tool]'); if (!b) return;
-      setTool(b.dataset.tool || null);
-      if (!b.dataset.tool) { state.selectedId = null; cv.classList.remove('active'); updateSelBar(); }
-    };
   }
 
   return {
     boot, redraw, setSeries: s => { series = s; redraw(); },
-    setDrawings(list) { drawings = list || []; state.drawings = drawings; state.selectedId = null; updateSelBar(); redraw(); },
-    getDrawings: () => drawings,
     loadForSymbol(list) { drawings = list || []; state.drawings = drawings; state.selectedId = null; pending = []; undoStack = []; redoStack = []; updateSelBar(); redraw(); },
+    getDrawings: () => drawings,
     setTool, deleteSelected, duplicateSelected,
     toggleVisible(id) { const d = drawings.find(z => z.id === id); if (d) { d.visible = d.visible === false; save(); redraw(); } },
-    clear() { pushUndo(); drawings = []; state.drawings = drawings; state.selectedId = null; updateSelBar(); sync(); },
+    clearAll() { pushUndo(); state.drawings = drawings = []; state.selectedId = null; updateSelBar(); sync(); },
     undo, redo,
   };
 })();
 
-/* =========================== 7. OBJECTS PANEL ======================== */
-function renderObjects() {
-  const panel = $('#rtabObj');
-  let html = `<div class="sect">Drawings · ${state.drawings.length}</div>`;
-  if (!state.drawings.length) html += `<div class="empty">No drawings yet. Arm a tool from the Draw palette and click on the chart.</div>`;
-  for (let i = state.drawings.length - 1; i >= 0; i--) {
-    const d = state.drawings[i];
-    html += `<div class="ind-row">
-      <button class="ibtn ${d.visible !== false ? 'on' : ''}" data-dvis="${d.id}" title="Show / hide">${d.visible !== false ? '👁' : '🚫'}</button>
-      <div class="iname">${(IND[d.type] ? IND[d.type].name : d.type)}<div class="icat">${d.points.length} anchor${d.points.length > 1 ? 's' : ''}</div></div>
-      <button class="ibtn" data-ddel="${d.id}" title="Delete">✕</button>
-    </div>`;
+/* =========================== TOOL RAIL =========================== */
+function renderToolRail() {
+  const rail = $('#toolRail');
+  let html = '';
+  for (const g of TOOL_GROUPS) {
+    const defn = TOOL_DEFS[g.primary || g.id];
+    if (!defn) continue;
+    if (g.sep) html += '<div class="tool-sep"></div>';
+    const hasSub = g.sub && g.sub.length > 1;
+    html += `<button class="tool-btn" data-tool="${g.primary || g.id}" data-sub="${hasSub ? '1' : '0'}" data-primary="${g.primary || g.id}" title="${defn.name}">
+      <span>${defn.icon}</span>
+      ${hasSub ? '<span class="chev" data-chev="1">▾</span>' : ''}
+    </button>`;
   }
-  panel.innerHTML = html;
-  panel.onclick = e => {
-    const v = e.target.closest('[data-dvis]'); if (v) { Draw.toggleVisible(v.dataset.dvis); renderObjects(); return; }
-    const x = e.target.closest('[data-ddel]'); if (x) { state.selectedId = x.dataset.ddel; Draw.deleteSelected(); renderObjects(); }
-  };
-}
+  rail.innerHTML = html;
 
-/* =========================== 8. PERSISTENCE ========================== */
-let dbPromise = null;
-function openDB() {
-  if (dbPromise) return dbPromise;
-  dbPromise = new Promise((res, rej) => {
-    const r = indexedDB.open('tradedesk', 1);
-    r.onupgradeneeded = () => {
-      const db = r.result;
-      if (!db.objectStoreNames.contains('layouts')) db.createObjectStore('layouts', { keyPath: 'name' });
-      if (!db.objectStoreNames.contains('charts')) db.createObjectStore('charts', { keyPath: 'symbol' });
-    };
-    r.onsuccess = () => res(r.result);
-    r.onerror = () => rej(r.error);
-  });
-  return dbPromise;
-}
-async function idbPut(store, val) { try { const db = await openDB(); return await new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).put(val); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) { localStorage.setItem('td_' + store + '_' + (val.symbol || val.name), JSON.stringify(val)); } }
-async function idbGet(store, key) { try { const db = await openDB(); return await new Promise((res, rej) => { const rq = db.transaction(store).objectStore(store).get(key); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); } catch (e) { const s = localStorage.getItem('td_' + store + '_' + key); return s ? JSON.parse(s) : null; } }
-async function idbAll(store) { try { const db = await openDB(); return await new Promise((res, rej) => { const rq = db.transaction(store).objectStore(store).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); } catch (e) { return []; } }
-async function idbDel(store, key) { try { const db = await openDB(); return await new Promise((res) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = res; tx.onerror = res; }); } catch (e) {} }
-
-const App = {
-  async persistDrawings() {
-    if (!state.symbol) return;
-    const rec = { symbol: state.symbol.id, drawings: state.drawings };
-    await idbPut('drawings', rec);
-  },
-  async saveChartState() {
-    if (!state.symbol) return;
-    await idbPut('charts', {
-      symbol: state.symbol.id, indicators: state.indicators,
-      drawings: state.drawings, timeframe: state.timeframe, chartType: state.chartType,
-    });
-  },
-  async loadChartState(symbolId) {
-    const s = await idbGet('charts', symbolId); return s || null;
-  },
-};
-
-/* layouts */
-async function listLayouts() { return (await idbAll('layouts')).sort((a, b) => (b.ts || 0) - (a.ts || 0)); }
-
-function currentSnapshot(name) {
-  return {
-    name, ts: Date.now(), symbol: state.symbol.id, timeframe: state.timeframe,
-    chartType: state.chartType, indicators: JSON.parse(JSON.stringify(state.indicators)),
-    drawings: JSON.parse(JSON.stringify(state.drawings)),
-    symbols: state.symbol,
-  };
-}
-
-async function saveLayout(name) {
-  const snap = currentSnapshot(name);
-  await idbPut('layouts', snap);
-  toast(`Layout “${name}” saved`);
-}
-
-async function openLayoutsModal() {
-  const layouts = await listLayouts();
-  let body = `<div style="display:flex;gap:8px;margin-bottom:12px">
-      <input id="newLayoutName" type="text" placeholder="New layout name…" style="flex:1;height:32px;background:var(--panel2);border:1px solid var(--border);border-radius:7px;padding:0 9px">
-      <button class="btn primary" id="saveLayoutBtn">Save current</button>
-      <button class="btn" id="importLayoutBtn">Import</button>
-    </div>`;
-  if (!layouts.length) body += `<div class="empty">No saved layouts yet.</div>`;
-  for (const l of layouts) {
-    body += `<div class="layout-row">
-      <div><div class="lname">${escapeHtml(l.name)}</div><div class="lmeta">${escapeHtml(l.symbol || '')} · ${TF_LABEL[l.timeframe] || l.timeframe} · ${(l.drawings || []).length} drawings · ${(l.indicators || []).length} indicators</div></div>
-      <button class="btn" data-load="${escapeHtml(l.name)}">Load</button>
-      <button class="btn" data-exp="${escapeHtml(l.name)}">Export</button>
-      <button class="ibtn" data-del="${escapeHtml(l.name)}" title="Delete">✕</button>
-    </div>`;
-  }
-  openModal('Layouts', body, [{ label: 'Close', cls: '', fn: closeModal }]);
-  $('#saveLayoutBtn').onclick = async () => {
-    const nm = ($('#newLayoutName').value || '').trim() || `${state.symbol.name} ${TF_LABEL[state.timeframe]}`;
-    await saveLayout(nm); closeModal(); openLayoutsModal();
-  };
-  $('#importLayoutBtn').onclick = () => {
-    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json';
-    inp.onchange = async () => {
-      const f = inp.files[0]; if (!f) return;
-      try {
-        const obj = JSON.parse(await f.text());
-        if (!obj.symbol || !obj.name) throw new Error('Invalid layout file');
-        await idbPut('layouts', obj); closeModal(); openLayoutsModal(); toast('Layout imported');
-      } catch (e) { toast('Import failed: ' + e.message); }
-    };
-    inp.click();
-  };
-  $$('#modalBody [data-load]').forEach(b => b.onclick = async () => { closeModal(); await loadLayoutByName(b.dataset.load); });
-  $$('#modalBody [data-exp]').forEach(b => b.onclick = async () => {
-    const l = (await listLayouts()).find(x => x.name === b.dataset.exp); if (!l) return;
-    const blob = new Blob([JSON.stringify(l, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-    a.download = `tradedesk-${l.name.replace(/[^\w-]+/g, '_')}.json`; a.click(); URL.revokeObjectURL(a.href);
-  });
-  $$('#modalBody [data-del]').forEach(b => b.onclick = async () => { await idbDel('layouts', b.dataset.del); closeModal(); openLayoutsModal(); });
-}
-function escapeHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m])); }
-
-async function loadLayoutByName(name) {
-  const l = (await listLayouts()).find(x => x.name === name); if (!l) return;
-  if (l.timeframe && TF_ALL.includes(l.timeframe)) state.timeframe = l.timeframe;
-  if (l.chartType) state.chartType = l.chartType;
-  state.indicators = JSON.parse(JSON.stringify(l.indicators || []));
-  state.drawings = JSON.parse(JSON.stringify(l.drawings || []));
-  await loadSymbol(l.symbol, l.timeframe || state.timeframe, { restore: false });
-  Draw.loadForSymbol(state.drawings);
-  rebuildIndicators(); renderIndicatorPanel(); renderObjects(); buildTimeframeUI(); renderTimeframeButtons();
-  toast(`Loaded “${name}”`);
-}
-
-/* =========================== 9. SYMBOL LOADING ======================= */
-function precisionFor(sym, candles) {
-  if (sym.tickSize > 0) return clamp(Math.round(-Math.log10(sym.tickSize)), 0, 8);
-  const c = candles[candles.length - 1];
-  if (!c) return 2;
-  const p = Math.abs(c.close);
-  if (p >= 1000) return 2; if (p >= 100) return 2; if (p >= 10) return 3;
-  if (p >= 1) return 4; if (p >= 0.1) return 4; if (p >= 0.01) return 5;
-  return 6;
-}
-
-function setStatus(text, cls) {
-  $('#statusText').textContent = text;
-  const el = $('#statusPill'); el.className = cls || '';
-}
-
-async function loadSymbol(sym, tf, { restore = true } = {}) {
-  if (!sym) return;
-  state.loading = true;
-  state.symbol = sym; state.timeframe = tf || state.timeframe;
-  setStatus('Loading ' + sym.name + '…');
-  $('#symbolLabel').textContent = sym.name; $('#symbolEx').textContent = sym.exchange;
-  $('#lgSym').textContent = sym.name; $('#lgTf').textContent = TF_LABEL[state.timeframe] || state.timeframe;
-  try {
-    const { candles, note } = await fetchCandles(sym, state.timeframe);
-    if (!candles.length) throw new Error('No candles returned');
-    state.candles = candles;
-    state.meta = { note };
-    pricePrecision = precisionFor(sym, candles);
-    buildMainSeries();
-    setMainData();
-    if (restore) {
-      const saved = await App.loadChartState(sym.id);
-      if (saved) {
-        state.indicators = saved.indicators || [];
-        state.drawings = saved.drawings || [];
-        if (saved.chartType && saved.chartType !== state.chartType) { state.chartType = saved.chartType; $('#chartTypeSel').value = saved.chartType; buildMainSeries(); setMainData(); }
-      } else { state.indicators = []; state.drawings = []; }
+  rail.onclick = e => {
+    const chev = e.target.closest('[data-chev]');
+    const btn = e.target.closest('.tool-btn');
+    if (!btn) return;
+    const group = TOOL_GROUPS.find(g => (g.primary || g.id) === btn.dataset.primary);
+    if (chev && group && group.sub) { openToolFlyout(group, btn); return; }
+    // primary click
+    if (group && group.sub) {
+      Draw.setTool(group.primary);
+      // If click on primary tool that has sub, and it's already active, open submenu
+      const active = btn.classList.contains('active');
+      if (active && !chev) openToolFlyout(group, btn);
+    } else {
+      Draw.setTool(btn.dataset.tool);
     }
-    Draw.loadForSymbol(state.drawings);
-    rebuildIndicators(); renderIndicatorPanel(); renderObjects();
-    setLegend(candles[candles.length - 1], candles[candles.length - 2]);
-    const last = candles[candles.length - 1];
-    setStatus(`${sym.exchange} · ${note} · ${candles.length} bars · last ${new Date(last.time * 1000).toLocaleString()}`,
-      sym.venue === 'frankfurter' ? 'warn' : '');
-    state.loading = false;
-    startPolling();
-  } catch (e) {
-    console.error(e);
-    state.loading = false;
-    setStatus('Data error: ' + e.message, 'err');
-    toast('Failed to load ' + sym.name + ': ' + e.message, 4200);
-  }
-}
-
-/* live poll (crypto) */
-let pollTimer = null, pollCount = 0;
-function startPolling() {
-  clearInterval(pollTimer); pollCount = 0;
-  if (!state.symbol || state.symbol.venue === 'frankfurter') return;
-  pollTimer = setInterval(async () => {
-    if (document.hidden || state.loading || !state.symbol) return;
-    try {
-      const sym = state.symbol, tf = state.timeframe;
-      if (sym.venue === 'binance') {
-        const rows = await fetchJSON(`${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${tf === '45m' ? '15m' : tf}&limit=2`, { proxies: false });
-        if (!rows.length) return;
-        const lastRow = rows[rows.length - 1];
-        const c = normCandle(Math.floor(lastRow[0] / 1000), +lastRow[1], +lastRow[2], +lastRow[3], +lastRow[4], +lastRow[5]);
-        const arr = state.candles;
-        if (arr.length && c.time === arr[arr.length - 1].time) arr[arr.length - 1] = c;
-        else if (c.time > arr[arr.length - 1].time) arr.push(c);
-        mainSeries.update(seriesDataFor([c], state.chartType)[0]);
-        pollCount++;
-        if (pollCount % 5 === 0) rebuildIndicators();
-      }
-    } catch (e) { /* silent */ }
-  }, 15000);
-}
-
-/* =========================== 10. UI WIRING =========================== */
-function buildTimeframeUI() {
-  const g = $('#tfGroup');
-  g.innerHTML = TF_ALL.map(t => `<button class="tf-btn" data-tf="${t}">${TF_LABEL[t]}</button>`).join('');
-  g.onclick = e => {
-    const b = e.target.closest('[data-tf]'); if (!b || b.disabled) return;
-    const tf = b.dataset.tf;
-    if (tf === state.timeframe) return;
-    state.timeframe = tf; renderTimeframeButtons();
-    loadSymbol(state.symbol, tf, { restore: false }).then(() => { App.saveChartState(); });
   };
-  renderTimeframeButtons();
 }
-function renderTimeframeButtons() {
-  const isFx = state.symbol && state.symbol.venue === 'frankfurter';
-  $$('#tfGroup .tf-btn').forEach(b => {
-    const t = b.dataset.tf;
-    b.classList.toggle('active', t === state.timeframe);
-    const disabled = isFx && !['1d', '1w', '1M'].includes(t);
-    b.disabled = disabled;
-    b.title = disabled ? 'Intraday Forex is not available from the keyless ECB source' : TF_LABEL[t];
+
+function openToolFlyout(group, anchorBtn) {
+  const fly = $('#toolFlyout');
+  fly.innerHTML = group.sub.map(tid => {
+    const d = TOOL_DEFS[tid]; if (!d) return '';
+    return `<button class="tool-item ${state.tool === tid ? 'active' : ''}" data-tool="${tid}"><span class="tic">${d.icon}</span><span>${d.name}</span></button>`;
+  }).join('');
+  const rect = anchorBtn.getBoundingClientRect();
+  fly.style.top = rect.top + 'px';
+  fly.style.left = '50px';
+  fly.classList.add('show');
+  fly.onclick = e => {
+    const item = e.target.closest('[data-tool]'); if (!item) return;
+    Draw.setTool(item.dataset.tool);
+    fly.classList.remove('show');
+  };
+}
+
+/* =========================== FLYOUTS =========================== */
+function closeAllFlyouts(except) {
+  ['#symbolFlyout', '#indicatorFlyout', '#layoutFlyout', '#toolFlyout'].forEach(id => {
+    if (id !== except) $(id).classList.remove('show');
   });
 }
+document.addEventListener('click', e => {
+  if (!e.target.closest('.flyout') && !e.target.closest('#toolRail') && !e.target.closest('#symbolBtn') && !e.target.closest('#indBtn') && !e.target.closest('#layBtn')) {
+    closeAllFlyouts();
+  }
+});
 
-function renderSymbolList() {
-  const q = ($('#symSearch').value || '').toLowerCase().trim();
-  const market = state.market;
-  let items = catalog[market] || [];
-  if (market === 'crypto' && state.exchange !== 'all') items = items.filter(s => s.venue === state.exchange);
-  if (q) items = items.filter(s => s.name.toLowerCase().includes(q) || s.symbol.toLowerCase().includes(q) || (s.base || '').toLowerCase().includes(q));
-  const total = items.length, shown = items.slice(0, 400);
-  const el = $('#symList');
-  if (!total) { el.innerHTML = `<div class="empty">${catalog[market].length ? 'No match for “' + escapeHtml(q) + '”.' : 'Loading markets…'}</div>`; return; }
-  el.innerHTML = shown.map(s => `<button class="sym-row ${state.symbol && state.symbol.id === s.id ? 'active' : ''}" data-id="${escapeHtml(s.id)}">
-      <span class="dot" style="background:${s.market === 'crypto' ? '#f0a020' : '#26a69a'}"></span>
-      <span class="nm">${escapeHtml(s.name)}</span><span class="ex">${escapeHtml(s.exchange)}</span>
-    </button>`).join('') +
-    `<div class="list-note">Showing ${shown.length} of ${total}${total > shown.length ? ' — refine your search' : ''}</div>`;
-  el.onclick = e => {
-    const b = e.target.closest('[data-id]'); if (!b) return;
-    const sym = catalog[market].find(s => s.id === b.dataset.id); if (!sym) return;
-    selectSymbol(sym);
+/* symbol flyout */
+function openSymbolFlyout() {
+  closeAllFlyouts('#symbolFlyout');
+  const fly = $('#symbolFlyout');
+  fly.innerHTML = `
+    <div class="flyout-header"><span>Symbols</span><span class="flyout-close" data-x>✕</span></div>
+    <div class="market-tabs">
+      <button class="mkt-tab ${state.market === 'crypto' ? 'active' : ''}" data-mkt="crypto">Crypto</button>
+      <button class="mkt-tab ${state.market === 'forex' ? 'active' : ''}" data-mkt="forex">Forex</button>
+    </div>
+    <div class="exch-row" id="exchRow"></div>
+    <div style="padding:8px 10px"><input id="symSearch" type="text" placeholder="Search…" style="width:100%;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 9px;outline:none;font-size:12px"></div>
+    <div class="flyout-body" id="symList"></div>
+  `;
+  fly.classList.add('show');
+  fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show');
+  fly.querySelectorAll('.mkt-tab').forEach(t => t.onclick = () => { state.market = t.dataset.mkt; openSymbolFlyout(); });
+  renderExchChips(); renderSymList();
+  fly.querySelector('#symSearch').addEventListener('input', debounce(renderSymList, 100));
+  setTimeout(() => fly.querySelector('#symSearch').focus(), 30);
+}
+
+function renderExchChips() {
+  const row = $('#exchRow'); if (!row) return;
+  if (state.market !== 'crypto') { row.innerHTML = '<span style="font-size:10.5px;color:var(--muted)">ECB · Frankfurter (daily)</span>'; return; }
+  row.innerHTML = EXCHANGES.map(x => `<button class="exch-chip ${state.exchange === x ? 'active' : ''}" data-ex="${x}">${x === 'all' ? 'All' : x[0].toUpperCase() + x.slice(1)}</button>`).join('');
+  row.onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { state.exchange = b.dataset.ex; renderExchChips(); renderSymList(); } };
+}
+function renderSymList() {
+  const list = $('#symList'); if (!list) return;
+  const q = ($('#symSearch') && $('#symSearch').value || '').toLowerCase().trim();
+  let items = catalog[state.market] || [];
+  if (state.market === 'crypto' && state.exchange !== 'all') items = items.filter(s => s.venue === state.exchange);
+  if (q) items = items.filter(s => s.name.toLowerCase().includes(q) || s.symbol.toLowerCase().includes(q));
+  const shown = items.slice(0, 300);
+  if (!items.length) { list.innerHTML = `<div class="flyout-note">${catalog[state.market].length ? 'No match' : 'Loading markets…'}</div>`; return; }
+  list.innerHTML = shown.map(s => `<button class="sym-item ${state.symbol && state.symbol.id === s.id ? 'active' : ''}" data-id="${esc(s.id)}">
+    <span class="dot" style="background:${s.market === 'crypto' ? '#f0a020' : '#26a69a'}"></span>
+    <span class="nm">${esc(s.name)}</span><span class="ex">${esc(s.exchange)}</span>
+  </button>`).join('') + `<div class="flyout-note">${shown.length} of ${items.length}${items.length > shown.length ? ' · refine search' : ''}</div>`;
+  list.onclick = e => { const b = e.target.closest('[data-id]'); if (!b) return; const sym = catalog[state.market].find(s => s.id === b.dataset.id); if (sym) { closeAllFlyouts(); selectSymbol(sym); } };
+}
+
+/* indicator flyout */
+function openIndicatorFlyout() {
+  closeAllFlyouts('#indicatorFlyout');
+  const fly = $('#indicatorFlyout');
+  fly.innerHTML = `
+    <div class="flyout-header"><span>Indicators</span><span class="flyout-close" data-x>✕</span></div>
+    <div style="padding:8px 10px"><input id="indSearch" type="text" placeholder="Search indicators…" style="width:100%;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 9px;outline:none;font-size:12px"></div>
+    <div class="flyout-body" id="indBody"></div>
+  `;
+  fly.classList.add('show');
+  fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show');
+  renderIndicatorFlyout();
+  fly.querySelector('#indSearch').addEventListener('input', debounce(renderIndicatorFlyout, 100));
+}
+
+function renderIndicatorFlyout() {
+  const body = $('#indBody'); if (!body) return;
+  const q = ($('#indSearch') && $('#indSearch').value || '').toLowerCase().trim();
+  let html = '';
+  if (state.indicators.length) {
+    html += `<div class="ind-cat">Active · ${state.indicators.length}</div>`;
+    for (const inst of state.indicators) {
+      const defn = IND[inst.id];
+      html += `<div class="ind-active-row">
+        <button class="ibtn ${inst.visible !== false ? 'on' : ''}" data-act="vis" data-uid="${inst.uid}" title="Show/hide">${inst.visible !== false ? '👁' : '🚫'}</button>
+        <div class="nm">${defn.name}<div class="cat">${defn.cat}</div></div>
+        <button class="ibtn" data-act="set" data-uid="${inst.uid}" title="Settings">⚙</button>
+        <button class="ibtn" data-act="del" data-uid="${inst.uid}" title="Remove">✕</button>
+      </div>`;
+    }
+  }
+  const cats = [...new Set(Object.values(IND).map(d => d.cat))];
+  for (const cat of cats) {
+    const items = Object.values(IND).filter(d => d.cat === cat && (!q || d.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q)));
+    if (!items.length) continue;
+    html += `<div class="ind-cat">${cat}</div>`;
+    for (const d of items) html += `<button class="ind-lib-row" data-add="${d.id}"><span>${d.name}</span><span class="add">＋</span></button>`;
+  }
+  if (!html) html = `<div class="flyout-note">No match</div>`;
+  body.innerHTML = html;
+  body.onclick = e => {
+    const add = e.target.closest('[data-add]'); if (add) { addIndicator(add.dataset.add); return; }
+    const btn = e.target.closest('[data-act]'); if (!btn) return;
+    const u = btn.dataset.uid;
+    if (btn.dataset.act === 'vis') { const i = state.indicators.find(x => x.uid === u); setIndicatorVisible(u, !(i.visible !== false)); }
+    if (btn.dataset.act === 'del') removeIndicator(u);
+    if (btn.dataset.act === 'set') openIndicatorSettings(u);
   };
 }
 
-async function selectSymbol(sym) {
-  if (state.symbol && state.symbol.id === sym.id) return;
-  if (state.symbol) await App.saveChartState();
-  state.selectedId = null;
-  // reset timeframe for forex if intraday selected
-  let tf = state.timeframe;
-  if (sym.venue === 'frankfurter' && !['1d', '1w', '1M'].includes(tf)) tf = '1d';
-  await loadSymbol(sym, tf, { restore: true });
-  renderTimeframeButtons(); renderSymbolList();
+function openIndicatorSettings(uidStr) {
+  const inst = state.indicators.find(i => i.uid === uidStr); if (!inst) return;
+  const defn = IND[inst.id];
+  let body = '';
+  for (const inp of defn.inputs) body += `<div class="field"><label>${inp.l}</label><input type="number" data-p="${inp.k}" value="${inst.params[inp.k]}" min="1" max="500"></div>`;
+  for (const plot of defn.plots) {
+    const pc = inst.plots[plot.k] || {};
+    body += `<div class="field"><label>${plot.l} colour</label><input type="color" data-c="${plot.k}" value="${toHex(pc.color || plot.color || '#2f6bff')}"></div>`;
+    if (!plot.type) body += `<div class="field"><label>${plot.l} width</label><input type="number" data-w="${plot.k}" value="${pc.width || plot.width || 1.5}" min="0.5" max="5" step="0.5"></div>`;
+  }
+  openModal(defn.name, body, [
+    { label: 'Cancel', cls: '', fn: closeModal },
+    { label: 'Apply', cls: 'primary', fn: () => {
+        $$('#modalBody [data-p]').forEach(el => inst.params[el.dataset.p] = parseFloat(el.value) || 1);
+        $$('#modalBody [data-c]').forEach(el => { const k = el.dataset.c; inst.plots[k] = { ...(inst.plots[k] || {}), color: el.value }; });
+        $$('#modalBody [data-w]').forEach(el => { const k = el.dataset.w; inst.plots[k] = { ...(inst.plots[k] || {}), width: parseFloat(el.value) || 1.5 }; });
+        closeModal(); rebuildIndicators(); App.saveChartState();
+      } },
+  ]);
 }
 
-function renderExchangeChips() {
-  const el = $('#exchangeChips');
-  el.innerHTML = EXCHANGES.map(x => `<button class="chip ${state.exchange === x ? 'active' : ''}" data-ex="${x}">${x === 'all' ? 'All exchanges' : x[0].toUpperCase() + x.slice(1)}</button>`).join('');
-  el.onclick = e => { const b = e.target.closest('[data-ex]'); if (!b) return; state.exchange = b.dataset.ex; renderExchangeChips(); renderSymbolList(); };
-  el.style.display = state.market === 'crypto' ? 'flex' : 'none';
+/* layout flyout */
+async function openLayoutFlyout() {
+  closeAllFlyouts('#layoutFlyout');
+  const fly = $('#layoutFlyout');
+  fly.innerHTML = `<div class="flyout-header"><span>Layouts</span><span class="flyout-close" data-x>✕</span></div>
+    <div class="save-row"><input id="newLayName" type="text" placeholder="Layout name…"><button class="btn primary" id="saveLayBtn">Save</button></div>
+    <div class="flyout-body" id="layList"></div>`;
+  fly.classList.add('show');
+  fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show');
+  renderLayoutList();
+  fly.querySelector('#saveLayBtn').onclick = async () => {
+    const nm = (fly.querySelector('#newLayName').value || '').trim() || `${state.symbol.name} ${TF_LABEL[state.timeframe]}`;
+    await saveLayout(nm); fly.querySelector('#newLayName').value = ''; renderLayoutList();
+  };
+}
+async function renderLayoutList() {
+  const list = $('#layList'); if (!list) return;
+  const layouts = await listLayouts();
+  if (!layouts.length) { list.innerHTML = `<div class="flyout-note">No saved layouts yet</div>`; return; }
+  list.innerHTML = layouts.map(l => `<div class="layout-item">
+    <div class="info"><div class="nm">${esc(l.name)}</div><div class="meta">${esc(l.symbol || '')} · ${TF_LABEL[l.timeframe] || l.timeframe} · ${(l.drawings || []).length} drawings</div></div>
+    <button class="ibtn" data-load="${esc(l.name)}" title="Load">↺</button>
+    <button class="ibtn" data-exp="${esc(l.name)}" title="Export">↓</button>
+    <button class="ibtn" data-del="${esc(l.name)}" title="Delete">✕</button>
+  </div>`).join('');
+  list.onclick = async e => {
+    const load = e.target.closest('[data-load]'), exp = e.target.closest('[data-exp]'), del = e.target.closest('[data-del]');
+    if (load) { closeAllFlyouts(); await loadLayoutByName(load.dataset.load); }
+    if (exp) { const l = (await listLayouts()).find(x => x.name === exp.dataset.exp); if (!l) return;
+      const blob = new Blob([JSON.stringify(l, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `tradedesk-${l.name.replace(/[^\w-]+/g, '_')}.json`; a.click(); URL.revokeObjectURL(a.href); }
+    if (del) { await idbDel('layouts', del.dataset.del); renderLayoutList(); }
+  };
 }
 
-/* modal helpers */
+/* objects (drawings) list — inside the indicator flyout's Objects tab? Actually let's not have a separate panel since no side panel. Use a simple approach: no object list needed, just use the chart and selectBar. */
+
+/* =========================== MODALS =========================== */
 function openModal(title, bodyHtml, buttons) {
   $('#modalTitle').textContent = title;
   $('#modalBody').innerHTML = bodyHtml;
@@ -2065,6 +1832,166 @@ function openModal(title, bodyHtml, buttons) {
   $('#modalBack').classList.add('show');
 }
 function closeModal() { $('#modalBack').classList.remove('show'); }
+$('#modalBack').addEventListener('click', e => { if (e.target === $('#modalBack')) closeModal(); });
+
+/* =========================== PERSISTENCE =========================== */
+let dbPromise = null;
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((res, rej) => {
+    const r = indexedDB.open('tradedesk-v2', 1);
+    r.onupgradeneeded = () => {
+      const db = r.result;
+      if (!db.objectStoreNames.contains('layouts')) db.createObjectStore('layouts', { keyPath: 'name' });
+      if (!db.objectStoreNames.contains('charts')) db.createObjectStore('charts', { keyPath: 'symbol' });
+    };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  return dbPromise;
+}
+async function idbPut(store, val) { try { const db = await openDB(); return await new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).put(val); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); } catch (e) { try { localStorage.setItem('td_' + store + '_' + (val.symbol || val.name), JSON.stringify(val)); } catch (err) {} } }
+async function idbGet(store, key) { try { const db = await openDB(); return await new Promise((res, rej) => { const rq = db.transaction(store).objectStore(store).get(key); rq.onsuccess = () => res(rq.result); rq.onerror = () => rej(rq.error); }); } catch (e) { const s = localStorage.getItem('td_' + store + '_' + key); return s ? JSON.parse(s) : null; } }
+async function idbAll(store) { try { const db = await openDB(); return await new Promise((res, rej) => { const rq = db.transaction(store).objectStore(store).getAll(); rq.onsuccess = () => res(rq.result || []); rq.onerror = () => rej(rq.error); }); } catch (e) { return []; } }
+async function idbDel(store, key) { try { const db = await openDB(); return await new Promise(res => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = res; tx.onerror = res; }); } catch (e) {} }
+
+const App = {
+  async persistDrawings() { if (!state.symbol) return; await idbPut('charts', { symbol: state.symbol.id, drawings: state.drawings, indicators: state.indicators, timeframe: state.timeframe, chartType: state.chartType }); },
+  async saveChartState() { if (!state.symbol) return; await idbPut('charts', { symbol: state.symbol.id, drawings: state.drawings, indicators: state.indicators, timeframe: state.timeframe, chartType: state.chartType }); },
+  async loadChartState(symbolId) { return await idbGet('charts', symbolId); },
+};
+
+async function listLayouts() { return (await idbAll('layouts')).sort((a, b) => (b.ts || 0) - (a.ts || 0)); }
+function currentSnapshot(name) {
+  return { name, ts: Date.now(), symbol: state.symbol.id, timeframe: state.timeframe,
+    chartType: state.chartType, indicators: JSON.parse(JSON.stringify(state.indicators)),
+    drawings: JSON.parse(JSON.stringify(state.drawings)), symbolObj: state.symbol };
+}
+async function saveLayout(name) { await idbPut('layouts', currentSnapshot(name)); toast(`Saved “${name}”`, 1800); }
+async function loadLayoutByName(name) {
+  const l = (await listLayouts()).find(x => x.name === name); if (!l) return;
+  if (l.timeframe && TF_ALL.includes(l.timeframe)) state.timeframe = l.timeframe;
+  if (l.chartType) state.chartType = l.chartType;
+  state.indicators = JSON.parse(JSON.stringify(l.indicators || []));
+  state.drawings = JSON.parse(JSON.stringify(l.drawings || []));
+  const sym = catalog.crypto.find(s => s.id === l.symbol) || catalog.forex.find(s => s.id === l.symbol) || l.symbolObj;
+  await loadSymbol(sym, l.timeframe || state.timeframe, { restore: false });
+  Draw.loadForSymbol(state.drawings);
+  rebuildIndicators(); renderTfPills();
+  toast(`Loaded “${name}”`, 1800);
+}
+
+/* =========================== SYMBOL LOAD =========================== */
+function precisionFor(sym, candles) {
+  if (sym.tickSize > 0) return clamp(Math.round(-Math.log10(sym.tickSize)), 0, 8);
+  const c = candles[candles.length - 1]; if (!c) return 2;
+  const p = Math.abs(c.close);
+  if (p >= 100) return 2; if (p >= 10) return 3; if (p >= 1) return 4; if (p >= 0.1) return 4;
+  if (p >= 0.01) return 5; return 6;
+}
+function setStatus(text, cls) {
+  const sb = $('#statusBar'); sb.className = cls || '';
+  $('#statusText').textContent = text;
+}
+
+async function loadSymbol(sym, tf, { restore = true } = {}) {
+  if (!sym) return;
+  state.loading = true;
+  state.symbol = sym; state.timeframe = tf || state.timeframe;
+  $('#symName').textContent = sym.name; $('#symExch').textContent = sym.exchange;
+  $('#lgSym').textContent = sym.name; $('#lgTf').textContent = TF_LABEL[state.timeframe];
+  setStatus(`Loading ${sym.name}…`);
+  try {
+    const { candles, note } = await fetchCandles(sym, state.timeframe);
+    if (!candles.length) throw new Error('No candles');
+    state.candles = candles;
+    state.pricePrecision = precisionFor(sym, candles);
+    buildMainSeries();
+    setMainData();
+    if (restore) {
+      const saved = await App.loadChartState(sym.id);
+      if (saved) {
+        state.indicators = saved.indicators || [];
+        state.drawings = saved.drawings || [];
+      } else { state.indicators = []; state.drawings = []; }
+    }
+    Draw.loadForSymbol(state.drawings);
+    rebuildIndicators();
+    renderTfPills();
+    const last = candles[candles.length - 1];
+    setLegend(last, candles[candles.length - 2]);
+    setStatus(`${sym.exchange} · ${note} · ${candles.length} bars · last ${new Date(last.time * 1000).toLocaleString()}`,
+      sym.venue === 'frankfurter' ? 'warn' : '');
+    state.loading = false;
+    startPolling();
+  } catch (e) {
+    console.error(e); state.loading = false;
+    setStatus('Data error: ' + e.message, 'err');
+    toast('Failed: ' + e.message, 4000);
+  }
+}
+
+let pollTimer = null;
+function startPolling() {
+  clearInterval(pollTimer);
+  if (!state.symbol || state.symbol.venue === 'frankfurter') return;
+  pollTimer = setInterval(async () => {
+    if (document.hidden || state.loading || !state.symbol) return;
+    try {
+      const sym = state.symbol, tf = state.timeframe;
+      if (sym.venue === 'binance') {
+        const srcTf = tf === '45m' ? '15m' : tf;
+        const rows = await fetchJSON(`${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${srcTf}&limit=2`, { proxies: false });
+        if (!rows.length) return;
+        const r = rows[rows.length - 1];
+        const c = normCandle(Math.floor(r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5]);
+        const arr = state.candles;
+        if (arr.length && c.time === arr[arr.length - 1].time) arr[arr.length - 1] = c;
+        else if (c.time > arr[arr.length - 1].time) arr.push(c);
+        mainSeries.update(seriesDataFor([c], state.chartType)[0]);
+      }
+    } catch (e) {}
+  }, 15000);
+}
+
+/* =========================== UI WIRING =========================== */
+function renderTfPills() {
+  const isFx = state.symbol && state.symbol.venue === 'frankfurter';
+  const pills = $('#tfPills');
+  const common = TF_COMMON.filter(t => !(isFx && !['1d', '1w', '1M'].includes(t)));
+  pills.innerHTML = common.map(t => `<button class="tf-pill ${state.timeframe === t ? 'active' : ''}" data-tf="${t}">${TF_LABEL[t]}</button>`).join('') +
+    `<button class="tf-more" id="tfMoreBtn" title="More timeframes">▾</button>`;
+  pills.onclick = e => {
+    const b = e.target.closest('.tf-pill'); if (b) { setTimeframe(b.dataset.tf); return; }
+    if (e.target.closest('#tfMoreBtn')) openTfMenu();
+  };
+}
+function setTimeframe(tf) {
+  if (tf === state.timeframe) return;
+  state.timeframe = tf;
+  if (state.symbol) loadSymbol(state.symbol, tf, { restore: false }).then(() => App.saveChartState());
+}
+function openTfMenu() {
+  const isFx = state.symbol && state.symbol.venue === 'frankfurter';
+  const btn = $('#tfMoreBtn'); const rect = btn.getBoundingClientRect();
+  const menu = document.createElement('div');
+  menu.className = 'flyout show';
+  menu.style.cssText = `top:${rect.bottom + 4}px;left:${rect.left}px;padding:4px;min-width:100px`;
+  menu.innerHTML = TF_ALL.map(t => `<button class="tool-item ${state.timeframe === t ? 'active' : ''}" data-tf="${t}" ${isFx && !['1d','1w','1M'].includes(t) ? 'disabled' : ''} style="${isFx && !['1d','1w','1M'].includes(t) ? 'opacity:.35' : ''}">${TF_LABEL[t]}</button>`).join('');
+  document.body.appendChild(menu);
+  const close = () => { menu.remove(); document.removeEventListener('click', onDocClick); };
+  const onDocClick = ev => { if (!menu.contains(ev.target)) close(); };
+  menu.onclick = e => { const b = e.target.closest('[data-tf]'); if (b && !b.disabled) { setTimeframe(b.dataset.tf); close(); } };
+  setTimeout(() => document.addEventListener('click', onDocClick), 20);
+}
+
+function selectSymbol(sym) {
+  if (state.symbol && state.symbol.id === sym.id) return;
+  App.saveChartState();
+  state.selectedId = null;
+  let tf = state.timeframe;
+  if (sym.venue === 'frankfurter' && !['1d', '1w', '1M'].includes(tf)) tf = '1d';
+  loadSymbol(sym, tf, { restore: true });
+}
 
 function applyTheme() {
   document.documentElement.setAttribute('data-theme', state.theme);
@@ -2077,60 +2004,61 @@ function applyTheme() {
   Draw.redraw();
 }
 
-/* =========================== 11. INIT ================================ */
+function togglePresentation() { document.body.classList.toggle('present'); setTimeout(() => { syncOverlaySize(); Draw.redraw(); }, 260); }
+function toggleFullscreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+function toggleRail() { document.body.classList.toggle('noRail'); setTimeout(() => { syncOverlaySize(); Draw.redraw(); }, 260); }
+
+/* hotkeys */
+document.addEventListener('keydown', e => {
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if (e.key === 'Escape') {
+    closeAllFlyouts(); closeModal();
+    if (state.tool) { Draw.setTool(null); } else if (state.selectedId) { state.selectedId = null; $('#drawCanvas').classList.remove('active'); Draw.redraw(); }
+    return;
+  }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? Draw.redo() : Draw.undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && state.selectedId) { e.preventDefault(); Draw.duplicateSelected(); return; }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) { e.preventDefault(); Draw.deleteSelected(); return; }
+  if (e.key === 'Tab') { e.preventDefault(); toggleRail(); return; }
+  if (e.key.toLowerCase() === 'p') { togglePresentation(); return; }
+  if (e.key.toLowerCase() === 'f') { chart.timeScale().fitContent(); Draw.redraw(); return; }
+  if (e.key.toLowerCase() === 'i') { openIndicatorFlyout(); return; }
+  if (e.key.toLowerCase() === 's') { openSymbolFlyout(); return; }
+  if (e.key.toLowerCase() === 'l') { openLayoutFlyout(); return; }
+});
+
+/* modal helpers, toast, etc. */
+function renderObjectList() {} /* no object panel — objects accessible via canvas + selBar */
+
+/* =========================== INIT =========================== */
 async function init() {
   applyTheme();
   initChart();
   Draw.boot($('#drawCanvas'));
-  buildTimeframeUI();
-  renderExchangeChips();
+  renderToolRail();
+  Draw.setTool(null);
 
-  // UI events
+  $('#symbolBtn').onclick = openSymbolFlyout;
+  $('#indBtn').onclick = openIndicatorFlyout;
+  $('#layBtn').onclick = openLayoutFlyout;
   $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
-  $('#presentBtn').onclick = () => { document.body.classList.add('present'); setTimeout(() => { syncOverlaySize(); Draw.redraw(); }, 260); };
-  $('#presentExit').onclick = () => { document.body.classList.remove('present'); setTimeout(() => { syncOverlaySize(); Draw.redraw(); }, 260); };
-  $('#fsBtn').onclick = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); };
-  $('#indicatorBtn').onclick = () => { $('#rightPanel').classList.toggle('hidden'); setTimeout(() => { syncOverlaySize(); Draw.redraw(); }, 50); };
-  $('#drawBtn').onclick = () => { $('#toolPalette').classList.toggle('show'); };
-  $('#layoutsBtn').onclick = openLayoutsModal;
+  $('#presentBtn').onclick = togglePresentation;
+  $('#presentExit').onclick = togglePresentation;
+  $('#fsBtn').onclick = toggleFullscreen;
   $('#chartTypeSel').onchange = e => {
-    state.chartType = e.target.value; buildMainSeries(); setMainData(); rebuildIndicators(); saveChartState();
+    state.chartType = e.target.value;
+    buildMainSeries(); setMainData(); rebuildIndicators(); App.saveChartState();
   };
-  $('#symbolBtn').onclick = () => { $('#symSearch').focus(); $('#symSearch').select(); };
 
-  $$('.ptab[data-mkt]').forEach(b => b.onclick = () => {
-    $$('.ptab[data-mkt]').forEach(x => x.classList.toggle('active', x === b));
-    state.market = b.dataset.mkt; renderExchangeChips(); renderSymbolList();
-  });
-  $$('.ptab[data-rtab]').forEach(b => b.onclick = () => {
-    $$('.ptab[data-rtab]').forEach(x => x.classList.toggle('active', x === b));
-    const ind = b.dataset.rtab === 'ind';
-    $('#rtabInd').style.display = ind ? 'flex' : 'none';
-    $('#rtabObj').style.display = ind ? 'none' : 'block';
-    if (!ind) renderObjects();
-  });
-  $('#symSearch').addEventListener('input', debounce(renderSymbolList, 120));
-  $('#indSearch').addEventListener('input', debounce(renderIndicatorPanel, 120));
-  $('#modalBack').addEventListener('click', e => { if (e.target === $('#modalBack')) closeModal(); });
-
-  window.addEventListener('beforeunload', () => { App.saveChartState(); App.persistDrawings(); });
-
-  // load catalogues in parallel
   setStatus('Discovering markets…');
   await Promise.allSettled([loadCryptoCatalog(), loadForexCatalog()]);
-  const totalCrypto = catalog.crypto.length, totalFx = catalog.forex.length;
-  toast(`Loaded ${totalCrypto} crypto and ${totalFx} Forex instruments`, 3200);
+  const tc = catalog.crypto.length, tf = catalog.forex.length;
+  toast(`Loaded ${tc} crypto & ${tf} Forex instruments`, 3200);
 
-  if (!catalog.crypto.length && !catalog.forex.length) {
-    setStatus('No market data available — check your connection', 'err');
-    return;
-  }
+  if (!tc && !tf) { setStatus('No market data — check connection', 'err'); return; }
   const first = catalog.crypto.find(s => s.venue === 'binance' && s.symbol === 'BTCUSDT') || catalog.crypto[0] || catalog.forex[0];
   state.market = first.market;
-  $$('.ptab[data-mkt]').forEach(x => x.classList.toggle('active', x.dataset.mkt === first.market));
-  renderExchangeChips();
   await loadSymbol(first, first.market === 'crypto' ? '1h' : '1d', { restore: true });
-  renderTimeframeButtons(); renderSymbolList();
 }
 
 init();
