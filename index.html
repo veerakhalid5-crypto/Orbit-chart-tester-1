@@ -242,6 +242,7 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({ '&': '&a
 const fmtNum = (v, p) => v == null || !isFinite(v) ? '—' : v.toFixed(p == null ? 2 : p);
 const compact = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : n.toFixed(2);
 function toast(msg, ms = 2500) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), ms); }
+function toHex(c) { if (!c) return '#2f6bff'; if (c[0] === '#') return c.length === 7 ? c : '#2f6bff'; return '#2f6bff'; }
 
 document.addEventListener('selectstart', e => {
   if (!/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault();
@@ -596,7 +597,6 @@ const AI = (() => {
             const expected = p1.price + slope * (s.time - p1.time);
             if (Math.abs(s.price - expected) / (s.price || 1) < 0.002) touches++;
           }
-          // Check recent trendline breakout
           let broken = false;
           for (let k = p2.i + 1; k < c.length; k++) {
             const exp = p1.price + slope * (c[k].time - p1.time);
@@ -653,6 +653,29 @@ const AI = (() => {
       if (up >= dn) { vahIdx++; va += up; } else { valIdx--; va += dn; }
     }
     return { poc:lo + step * (pocIdx + 0.5), vah:lo + step * (vahIdx + 1), val:lo + step * valIdx };
+  }
+  function findAbsorption(c) {
+    const out = [];
+    if (c.length < 25) return out;
+    const slice = c.slice(-180);
+    const avgVol = slice.reduce((a, x) => a + (x.volume || 0), 0) / slice.length;
+    if (!avgVol) return out;
+    for (let i = 1; i < slice.length; i++) {
+      const b = slice[i];
+      const vol = b.volume || 0;
+      const range = b.high - b.low;
+      const body = Math.abs(b.close - b.open);
+      if (vol > avgVol * 2.2 && range > 0 && body / range < 0.35) {
+        const lowerWick = Math.min(b.open, b.close) - b.low;
+        const upperWick = b.high - Math.max(b.open, b.close);
+        if (lowerWick > upperWick * 1.6) {
+          out.push({ kind: 'bull', time: b.time, price: b.low, volRatio: vol / avgVol });
+        } else if (upperWick > lowerWick * 1.6) {
+          out.push({ kind: 'bear', time: b.time, price: b.high, volRatio: vol / avgVol });
+        }
+      }
+    }
+    return out.slice(-4);
   }
   function detectDivergence(c, sw) {
     const out = [];
@@ -744,6 +767,10 @@ const AI = (() => {
         out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'POC', time:c[c.length-1].time, price:vp.poc, color:'#ab47bc', width:2, confidence: 0.85, status:'active', evidence: ['Point of Control - highest volume traded price'] });
         out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'VAH', time:c[c.length-1].time, price:vp.vah, color:'#ab47bc', width:1, dash:[4,4], confidence: 0.8, status:'active', evidence: ['Value Area High'] });
         out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'VAL', time:c[c.length-1].time, price:vp.val, color:'#ab47bc', width:1, dash:[4,4], confidence: 0.8, status:'active', evidence: ['Value Area Low'] });
+      }
+      const abs = findAbsorption(c);
+      for (const a of abs) {
+        out.push({ id:'ai-'+uid(), layer:'volume', kind:'label', label: a.kind === 'bull' ? 'Buy Abs' : 'Sell Abs', time:a.time, price:a.price, color: a.kind === 'bull' ? '#26a69a' : '#ef5350', confidence: 0.78, status:'confirmed', evidence: [`Hidden volume absorption (${a.volRatio.toFixed(1)}x avg vol) with wick rejection`] });
       }
     });
     run('divergence', () => {
@@ -1631,7 +1658,6 @@ const Draw = (() => {
     bar.style.left = clamp(anchor.x + 12, 8, pr.w - 235) + 'px';
     bar.style.top = clamp(anchor.y - 38, 46, pr.h - 46) + 'px';
   }
-  function toHex(c) { if (!c) return '#5b8cff'; if (c[0] === '#') return c.length === 7 ? c : '#5b8cff'; return '#5b8cff'; }
 
   function boot(cvEl) {
     cv = cvEl; ctx = cv.getContext('2d');
@@ -1712,7 +1738,6 @@ function renderSymList() { const list = $('#symList'); if (!list) return; const 
 function openIndicatorFlyout() { closeAllFlyouts('#indicatorFlyout'); const fly = $('#indicatorFlyout'); fly.innerHTML = `<div class="flyout-header"><span>Indicators</span><span class="flyout-close" data-x>✕</span></div><div style="padding:8px 10px"><input id="indSearch" type="text" placeholder="Search indicators…" style="width:100%;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 9px;outline:none;font-size:12px"></div><div class="flyout-body" id="indBody"></div>`; fly.classList.add('show'); fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show'); renderIndicatorFlyout(); fly.querySelector('#indSearch').addEventListener('input', debounce(renderIndicatorFlyout, 100)); }
 function renderIndicatorFlyout() { const body = $('#indBody'); if (!body) return; const q = ($('#indSearch') && $('#indSearch').value || '').toLowerCase().trim(); let html = ''; if (state.indicators.length) { html += `<div class="ind-cat">Active · ${state.indicators.length}</div>`; for (const inst of state.indicators) { const defn = IND[inst.id]; html += `<div class="ind-active-row"><button class="ibtn ${inst.visible !== false ? 'on' : ''}" data-act="vis" data-uid="${inst.uid}">${inst.visible !== false ? '👁' : '🚫'}</button><div class="nm">${defn.name}<div class="cat">${defn.cat}</div></div><button class="ibtn" data-act="set" data-uid="${inst.uid}">⚙</button><button class="ibtn" data-act="del" data-uid="${inst.uid}">✕</button></div>`; } } const cats = [...new Set(Object.values(IND).map(d => d.cat))]; for (const cat of cats) { const items = Object.values(IND).filter(d => d.cat === cat && (!q || d.name.toLowerCase().includes(q))); if (!items.length) continue; html += `<div class="ind-cat">${cat}</div>`; for (const d of items) html += `<button class="ind-lib-row" data-add="${d.id}"><span>${d.name}</span><span class="add">＋</span></button>`; } body.innerHTML = html || `<div class="flyout-note">No match</div>`; body.onclick = e => { const add = e.target.closest('[data-add]'); if (add) { addIndicator(add.dataset.add); return; } const btn = e.target.closest('[data-act]'); if (!btn) return; const u = btn.dataset.uid; if (btn.dataset.act === 'vis') { const i = state.indicators.find(x => x.uid === u); setIndicatorVisible(u, !(i.visible !== false)); } if (btn.dataset.act === 'del') removeIndicator(u); if (btn.dataset.act === 'set') openIndicatorSettings(u); }; }
 function openIndicatorSettings(uidStr) { const inst = state.indicators.find(i => i.uid === uidStr); if (!inst) return; const defn = IND[inst.id]; let body = ''; for (const inp of defn.inputs) body += `<div class="field"><label>${inp.l}</label><input type="number" data-p="${inp.k}" value="${inst.params[inp.k]}" min="1" max="500"></div>`; for (const plot of defn.plots) { const pc = inst.plots[plot.k] || {}; body += `<div class="field"><label>${plot.l} colour</label><input type="color" data-c="${plot.k}" value="${toHex(pc.color || plot.color || '#2f6bff')}"></div>`; if (!plot.type) body += `<div class="field"><label>${plot.l} width</label><input type="number" data-w="${plot.k}" value="${pc.width || plot.width || 1.5}" min="0.5" max="5" step="0.5"></div>`; } openModal(defn.name, body, [{ label: 'Cancel', fn: closeModal }, { label: 'Apply', cls: 'primary', fn: () => { $$('#modalBody [data-p]').forEach(el => inst.params[el.dataset.p] = parseFloat(el.value) || 1); $$('#modalBody [data-c]').forEach(el => { const k = el.dataset.c; inst.plots[k] = { ...(inst.plots[k] || {}), color: el.value }; }); $$('#modalBody [data-w]').forEach(el => { const k = el.dataset.w; inst.plots[k] = { ...(inst.plots[k] || {}), width: parseFloat(el.value) || 1.5 }; }); closeModal(); rebuildIndicators(); App.saveChartState(); } }]); }
-function toHex(c) { if (!c) return '#2f6bff'; if (c[0] === '#') return c.length === 7 ? c : '#2f6bff'; return '#2f6bff'; }
 
 async function openLayoutFlyout() { closeAllFlyouts('#layoutFlyout'); const fly = $('#layoutFlyout'); fly.innerHTML = `<div class="flyout-header"><span>Layouts</span><span class="flyout-close" data-x>✕</span></div><div class="save-row"><input id="newLayName" type="text" placeholder="Layout name…"><button class="btn primary" id="saveLayBtn">Save</button></div><div class="flyout-body" id="layList"></div>`; fly.classList.add('show'); fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show'); renderLayoutList(); fly.querySelector('#saveLayBtn').onclick = async () => { const nm = (fly.querySelector('#newLayName').value || '').trim() || `${state.symbol.name} ${TF_LABEL[state.timeframe]}`; await saveLayout(nm); fly.querySelector('#newLayName').value = ''; renderLayoutList(); }; }
 async function renderLayoutList() { const list = $('#layList'); if (!list) return; const layouts = await listLayouts(); if (!layouts.length) { list.innerHTML = `<div class="flyout-note">No saved layouts yet</div>`; return; } list.innerHTML = layouts.map(l => `<div class="layout-item"><div class="info"><div class="nm">${esc(l.name)}</div><div class="meta">${esc(l.symbol || '')} · ${TF_LABEL[l.timeframe] || l.timeframe} · ${(l.drawings || []).length} drawings</div></div><button class="ibtn" data-load="${esc(l.name)}">↺</button><button class="ibtn" data-exp="${esc(l.name)}">↓</button><button class="ibtn" data-del="${esc(l.name)}">✕</button></div>`).join(''); list.onclick = async e => { const load = e.target.closest('[data-load]'), exp = e.target.closest('[data-exp]'), del = e.target.closest('[data-del]'); if (load) { closeAllFlyouts(); await loadLayoutByName(load.dataset.load); } if (exp) { const l = (await listLayouts()).find(x => x.name === exp.dataset.exp); if (!l) return; const blob = new Blob([JSON.stringify(l, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tradedesk-${l.name.replace(/[^\w-]+/g, '_')}.json`; a.click(); URL.revokeObjectURL(a.href); } if (del) { await idbDel('layouts', del.dataset.del); renderLayoutList(); } }; }
