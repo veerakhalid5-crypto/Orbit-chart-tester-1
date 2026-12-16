@@ -14,21 +14,27 @@ input,textarea{user-select:text;-webkit-user-select:text}
 button,input,select{font:inherit;color:inherit}button{background:transparent;border:0;cursor:pointer;padding:0}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:6px}
 #app{display:flex;flex-direction:column;height:100vh;width:100vw;user-select:none;-webkit-user-select:none}
-#topbar{flex:0 0 42px;height:42px;display:flex;align-items:center;gap:8px;padding:0 12px;background:var(--toolbar);border-bottom:1px solid var(--border);z-index:20}
-.brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding-right:10px;margin-right:2px;border-right:1px solid var(--border)}
+#topbar{flex:0 0 42px;height:42px;display:flex;align-items:center;gap:6px;padding:0 10px;background:var(--toolbar);border-bottom:1px solid var(--border);z-index:20}
+.brand{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding-right:8px;margin-right:2px;border-right:1px solid var(--border)}
 .brand i{width:8px;height:8px;border-radius:2px;background:var(--accent)}
-#symbolBtn{display:flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:6px;background:var(--panel);border:1px solid var(--border)}
+#symbolBtn{display:flex;align-items:center;gap:6px;height:30px;padding:0 9px;border-radius:6px;background:var(--panel);border:1px solid var(--border)}
 #symbolBtn:hover{border-color:var(--accent)}#symbolBtn b{font-weight:600;font-size:12.5px}#symbolBtn span{color:var(--muted);font-size:10.5px}#symbolBtn .caret{color:var(--muted);font-size:9px}
 .tf-pills{display:flex;gap:1px;background:var(--panel);border:1px solid var(--border);border-radius:7px;padding:2px}
-.tf-pill{height:24px;padding:0 8px;border-radius:5px;font-size:11px;font-weight:600;color:var(--muted)}
+.tf-pill{height:24px;padding:0 7px;border-radius:5px;font-size:11px;font-weight:600;color:var(--muted)}
 .tf-pill:hover{background:var(--hover);color:var(--text)}.tf-pill.active{background:var(--accent);color:#fff}
 .tf-more{height:24px;padding:0 6px;border-radius:5px;font-size:11px;color:var(--muted)}
-#chartTypeSel{height:30px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:0 8px;font-size:11.5px;outline:none}
-.spacer{flex:1}.tb-btn{width:32px;height:30px;border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:15px}
-.tb-btn:hover{background:var(--hover);color:var(--text)}.tb-btn.wide{width:auto;padding:0 10px;display:inline-flex;gap:6px;font-size:11.5px;font-weight:600}
+#chartTypeSel{height:30px;background:var(--panel);border:1px solid var(--border);border-radius:6px;padding:0 7px;font-size:11.5px;outline:none}
+.spacer{flex:1}.tb-btn{width:30px;height:30px;border-radius:6px;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.tb-btn:hover{background:var(--hover);color:var(--text)}.tb-btn.wide{width:auto;padding:0 9px;display:inline-flex;gap:5px;font-size:11.5px;font-weight:600}
 .tb-btn.active{background:var(--accent);color:#fff}
-#aiBtn{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;width:auto;padding:0 10px;display:inline-flex;gap:6px;font-weight:600;font-size:11.5px}
-#aiBtn:hover{background:linear-gradient(135deg,#8b46f0,#c084fc)}#aiBtn.on{box-shadow:0 0 0 2px rgba(168,85,247,.5)}
+.ai-group{display:inline-flex;align-items:center;background:var(--panel);border:1px solid var(--border2);border-radius:7px;overflow:hidden;height:30px}
+#aiBtn{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;height:100%;padding:0 9px;display:inline-flex;align-items:center;gap:5px;font-weight:600;font-size:11.5px;border-radius:0}
+#aiBtn:hover{background:linear-gradient(135deg,#8b46f0,#c084fc)}#aiBtn.on{box-shadow:inset 0 0 0 1.5px #fff}
+.ai-sub-btn{height:100%;padding:0 8px;font-size:10.5px;font-weight:700;color:var(--muted);border-left:1px solid var(--border);display:inline-flex;align-items:center;gap:3px}
+.ai-sub-btn:hover{background:var(--hover);color:var(--text)}
+.ai-sub-btn.toggle-on{color:#26a69a;background:rgba(38,166,154,.12)}
+.ai-sub-btn.toggle-off{color:#ef5350;background:rgba(239,83,80,.10)}
+.ai-sub-btn.rem-btn:hover{background:rgba(239,83,80,.2);color:#ef5350}
 #workspace{flex:1;display:flex;min-height:0;min-width:0}
 #toolRail{flex:0 0 46px;width:46px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:6px 2px;gap:2px;overflow-y:auto;overflow-x:hidden;transition:margin-left .2s;z-index:15}
 body.noRail #toolRail{margin-left:-46px}
@@ -116,25 +122,25 @@ body.present #presentExit{display:flex;align-items:center;gap:5px}
 .tool-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border-radius:5px;font-size:11.5px;text-align:left}
 .tool-item:hover{background:var(--hover)}.tool-item.active{background:var(--accent);color:#fff}
 .tool-item .tic{font-size:14px;width:18px;text-align:center}
-#aiFlyout{top:48px;right:52px;width:400px}
+#aiFlyout{top:48px;right:52px;width:410px}
 #aiFlyout .ai-tabs{display:flex;gap:2px;padding:6px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .ai-tab{height:24px;padding:0 9px;border-radius:5px;font-size:10.5px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--border)}
 .ai-tab:hover{color:var(--text)}.ai-tab.active{background:var(--ai);border-color:var(--ai);color:#fff}
-.ai-section{padding:10px 12px;border-bottom:1px solid var(--border)}
-.ai-section h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;font-weight:700}
-.ai-toggle{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11.5px}
+.ai-section{padding:9px 12px;border-bottom:1px solid var(--border)}
+.ai-section h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;font-weight:700}
+.ai-toggle{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:11.5px}
 .ai-toggle input[type=checkbox]{accent-color:var(--ai);cursor:pointer;width:14px;height:14px}
 .ai-toggle label{flex:1;cursor:pointer;display:flex;align-items:center;gap:6px}
 .ai-toggle .badge{font-size:8.5px;padding:1px 5px;border-radius:3px;background:var(--panel2);color:var(--muted);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
 .ai-toggle .badge.real{color:var(--up)}
-.ai-slider-row{display:flex;align-items:center;gap:10px;font-size:11px;padding:5px 0}
-.ai-slider-row label{flex:0 0 100px;color:var(--muted)}
+.ai-slider-row{display:flex;align-items:center;gap:10px;font-size:11px;padding:4px 0}
+.ai-slider-row label{flex:0 0 105px;color:var(--muted)}
 .ai-slider-row input[type=range]{flex:1;accent-color:var(--ai)}
-.ai-slider-row .val{flex:0 0 34px;text-align:right;font-weight:600;font-size:11px;color:var(--ai2)}
-.ai-layer-row{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:11px}
+.ai-slider-row .val{flex:0 0 36px;text-align:right;font-weight:600;font-size:11px;color:var(--ai2)}
+.ai-layer-row{display:flex;align-items:center;gap:7px;padding:2.5px 0;font-size:11px}
 .ai-layer-row input[type=checkbox]{accent-color:var(--ai)}
 .ai-layer-row .swatch{width:11px;height:11px;border-radius:2px;flex:0 0 auto}
-.ai-action-row{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border)}
+.ai-action-row{display:flex;gap:6px;padding:9px 12px;border-top:1px solid var(--border)}
 .ai-action-row .btn{flex:1;height:28px;font-size:11px}
 .ai-action-row .btn.ai{background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:var(--ai);color:#fff}
 .ai-stats{padding:8px 12px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--border);max-height:150px;overflow-y:auto}
@@ -142,8 +148,8 @@ body.present #presentExit{display:flex;align-items:center;gap:5px}
 .ai-stats .stat-row b{color:var(--ai2)}
 .ai-stats .stat-row .err{color:#ef5350}
 .ai-stats .stat-row .skipped{color:var(--muted);font-style:italic}
-#aiSummary{position:absolute;top:8px;right:10px;z-index:8;pointer-events:none;display:none;background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:10.5px;backdrop-filter:blur(8px);max-width:260px}
-html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
+#aiSummary{position:absolute;top:8px;right:10px;z-index:8;pointer-events:none;display:none;background:rgba(10,14,22,.82);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:10.5px;backdrop-filter:blur(8px);max-width:250px}
+html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.9)}
 #aiSummary.on{display:block}
 #aiSummary .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
 #aiSummary .row b{color:var(--ai2)}
@@ -178,7 +184,11 @@ html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
     <div class="tf-pills" id="tfPills"></div>
     <select id="chartTypeSel"><option value="candles">Candles</option><option value="hollow">Hollow</option><option value="bars">Bars</option><option value="line">Line</option><option value="area">Area</option><option value="heikin">Heikin Ashi</option></select>
     <div class="spacer"></div>
-    <button class="tb-btn wide" id="aiBtn" title="AI Intelligence (A)">✨ <span>AI</span></button>
+    <div class="ai-group" title="AI Detection Controls">
+      <button id="aiBtn" title="AI Intelligence Panel (A)">✨ <span>AI</span></button>
+      <button class="ai-sub-btn toggle-off" id="aiToggleBtn" title="Toggle AI Detection On/Off">OFF</button>
+      <button class="ai-sub-btn rem-btn" id="aiRemoveBtn" title="Remove / Clear All AI Detections">✕ Clear</button>
+    </div>
     <button class="tb-btn wide" id="indBtn" title="Indicators (I)">ƒ <span>Indicators</span></button>
     <button class="tb-btn wide" id="layBtn" title="Layouts (L)">▤ <span>Layouts</span></button>
     <button class="tb-btn" id="themeBtn" title="Toggle Theme">◐</button>
@@ -233,7 +243,6 @@ const fmtNum = (v, p) => v == null || !isFinite(v) ? '—' : v.toFixed(p == null
 const compact = n => n >= 1e9 ? (n / 1e9).toFixed(2) + 'B' : n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(2) + 'K' : n.toFixed(2);
 function toast(msg, ms = 2500) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), ms); }
 
-// Global selection prevention outside inputs
 document.addEventListener('selectstart', e => {
   if (!/INPUT|TEXTAREA/.test(e.target.tagName)) e.preventDefault();
 });
@@ -364,7 +373,7 @@ function addIndicator(id) { const defn = IND[id]; if (!defn) return; const param
 function removeIndicator(u) { state.indicators = state.indicators.filter(i => i.uid !== u); rebuildIndicators(); renderIndicatorFlyout(); App.saveChartState(); }
 function setIndicatorVisible(u, v) { const i = state.indicators.find(x => x.uid === u); if (!i) return; i.visible = v; rebuildIndicators(); App.saveChartState(); }
 
-/* ===== AI ENGINE ===== */
+/* ===== SUPER-ENHANCED AI ENGINE ===== */
 const AI = (() => {
   const cfg = {
     active: false, mode: 'autodraw', confidence: 0.5, sensitivity: 3,
@@ -372,7 +381,21 @@ const AI = (() => {
     layers: { structure:true, trendlines:true, liquidity:true, ict:true, sr:true, patterns:true, volume:true, divergence:true, sessions:true, opportunities:true },
   };
   let series = null, results = [], moduleStats = {}, status = 'idle', statusMsg = 'Idle', liveTimer = null;
-  let analyzedSymbolId = null, analyzedTf = null, lastRunTs = 0;
+
+  function syncToolbarControls() {
+    const tBtn = $('#aiToggleBtn');
+    if (tBtn) {
+      tBtn.textContent = cfg.active ? 'ON' : 'OFF';
+      tBtn.classList.toggle('toggle-on', cfg.active);
+      tBtn.classList.toggle('toggle-off', !cfg.active);
+    }
+    const aBtn = $('#aiBtn');
+    if (aBtn) aBtn.classList.toggle('on', cfg.active);
+    const bnr = $('#aiBanner');
+    if (bnr) bnr.classList.toggle('on', cfg.active);
+    const sum = $('#aiSummary');
+    if (sum && !cfg.active) sum.classList.remove('on');
+  }
 
   function setSeries(s) { series = s; redraw(); }
   function paneRect() { const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight; let psW=0, tsH=0; try{psW=chart.priceScale('right').width();}catch(e){} try{tsH=chart.timeScale().height();}catch(e){} return { x:0, y:0, w:Math.max(10,w-psW), h:Math.max(10,h-tsH) }; }
@@ -384,9 +407,11 @@ const AI = (() => {
     if (banner) { banner.classList.toggle('analyzing', s === 'analyzing'); banner.classList.toggle('error', s === 'error'); }
   }
   function updateStats() {
+    syncToolbarControls();
     const el = $('#aiStats'); if (!el) return;
     const counts = {}; for (const r of results) counts[r.layer] = (counts[r.layer] || 0) + 1;
-    let html = `<div class="stat-row"><span>Status:</span><b>${statusMsg}</b></div>`;
+    let html = `<div class="stat-row"><span>Engine:</span><b>${cfg.active ? 'ACTIVE' : 'OFF'}</b></div>`;
+    html += `<div class="stat-row"><span>Status:</span><b>${statusMsg}</b></div>`;
     html += `<div class="stat-row"><span>Total detections:</span><b>${results.length}</b></div>`;
     if (Object.keys(counts).length) {
       html += `<div style="margin-top:6px;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">By layer</div>`;
@@ -402,12 +427,14 @@ const AI = (() => {
     }
     el.innerHTML = html;
     const sum = $('#aiSummary');
-    if (cfg.active && results.length) {
-      sum.classList.add('on');
-      let sh = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI</span><b>${results.length}</b></div>`;
-      for (const [l, c] of Object.entries(counts)) sh += `<div class="row"><span>${l}</span><b>${c}</b></div>`;
-      sum.innerHTML = sh;
-    } else sum.classList.remove('on');
+    if (sum) {
+      if (cfg.active && results.length) {
+        sum.classList.add('on');
+        let sh = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI Edge</span><b>${results.length}</b></div>`;
+        for (const [l, c] of Object.entries(counts)) sh += `<div class="row"><span>${l}</span><b>${c}</b></div>`;
+        sum.innerHTML = sh;
+      } else sum.classList.remove('on');
+    }
   }
   function findSwings(c, L, R) {
     const raw = [];
@@ -431,8 +458,8 @@ const AI = (() => {
   }
   function analyzeStructure(c, sw) {
     const labels = [], events = [];
-    const highSw = sw.filter(s => s.kind === 'H').slice(-30);
-    const lowSw = sw.filter(s => s.kind === 'L').slice(-30);
+    const highSw = sw.filter(s => s.kind === 'H').slice(-35);
+    const lowSw = sw.filter(s => s.kind === 'L').slice(-35);
     for (let i = 1; i < highSw.length; i++) labels.push({ ...highSw[i], label: highSw[i].price > highSw[i-1].price ? 'HH' : 'LH' });
     for (let i = 1; i < lowSw.length; i++) labels.push({ ...lowSw[i], label: lowSw[i].price > lowSw[i-1].price ? 'HL' : 'LL' });
     labels.sort((a, b) => a.i - b.i);
@@ -488,12 +515,18 @@ const AI = (() => {
         if (f.kind === 'bear' && c[i].close > c[i].open) { found = i; break; }
       }
       if (found == null) continue;
-      out.push({ kind:f.kind, time1:c[found].time, price1:c[found].low, price2:c[found].high, origin:found, fvg:f, mitigated:false });
+      out.push({ kind:f.kind, time1:c[found].time, price1:c[found].low, price2:c[found].high, origin:found, fvg:f, mitigated:false, swept:false });
     }
     for (const ob of out) {
       for (let i = ob.origin + 1; i < c.length; i++) {
-        if (ob.kind === 'bull' && c[i].low <= ob.price1) { ob.mitigated = true; break; }
-        if (ob.kind === 'bear' && c[i].high >= ob.price2) { ob.mitigated = true; break; }
+        if (ob.kind === 'bull' && c[i].low <= ob.price1) {
+          if (c[i].close > ob.price1) ob.swept = true;
+          else { ob.mitigated = true; break; }
+        }
+        if (ob.kind === 'bear' && c[i].high >= ob.price2) {
+          if (c[i].close < ob.price2) ob.swept = true;
+          else { ob.mitigated = true; break; }
+        }
       }
     }
     const seen = [];
@@ -511,7 +544,12 @@ const AI = (() => {
       for (let j = i + 1; j < highs.length; j++) {
         if (highs[j].i - highs[i].i > 200) continue;
         if (Math.abs(highs[i].price - highs[j].price) / highs[i].price < 0.0015) {
-          out.push({ kind:'EQH', time1:highs[i].time, time2:highs[j].time, price:(highs[i].price + highs[j].price) / 2, i1:highs[i].i, i2:highs[j].i });
+          const avgP = (highs[i].price + highs[j].price) / 2;
+          let sweptBar = null;
+          for (let k = highs[j].i + 1; k < c.length; k++) {
+            if (c[k].high > avgP && c[k].close < avgP) { sweptBar = c[k]; break; }
+          }
+          out.push({ kind: sweptBar ? 'BSL Sweep' : 'BSL / EQH', time1:highs[i].time, time2:highs[j].time, price:avgP, i1:highs[i].i, i2:highs[j].i, swept:!!sweptBar, sweepTime: sweptBar?.time });
         }
       }
     }
@@ -519,7 +557,12 @@ const AI = (() => {
       for (let j = i + 1; j < lows.length; j++) {
         if (lows[j].i - lows[i].i > 200) continue;
         if (Math.abs(lows[i].price - lows[j].price) / lows[i].price < 0.0015) {
-          out.push({ kind:'EQL', time1:lows[i].time, time2:lows[j].time, price:(lows[i].price + lows[j].price) / 2, i1:lows[i].i, i2:lows[j].i });
+          const avgP = (lows[i].price + lows[j].price) / 2;
+          let sweptBar = null;
+          for (let k = lows[j].i + 1; k < c.length; k++) {
+            if (c[k].low < avgP && c[k].close > avgP) { sweptBar = c[k]; break; }
+          }
+          out.push({ kind: sweptBar ? 'SSL Sweep' : 'SSL / EQL', time1:lows[i].time, time2:lows[j].time, price:avgP, i1:lows[i].i, i2:lows[j].i, swept:!!sweptBar, sweepTime: sweptBar?.time });
         }
       }
     }
@@ -539,8 +582,8 @@ const AI = (() => {
   }
   function findTrendlines(c, sw) {
     const out = [];
-    const highs = sw.filter(s => s.kind === 'H').slice(-20);
-    const lows = sw.filter(s => s.kind === 'L').slice(-20);
+    const highs = sw.filter(s => s.kind === 'H').slice(-24);
+    const lows = sw.filter(s => s.kind === 'L').slice(-24);
     for (const [list, kind] of [[highs, 'resistance'], [lows, 'support']]) {
       for (let i = 0; i < list.length; i++) {
         for (let j = i + 1; j < list.length; j++) {
@@ -553,14 +596,21 @@ const AI = (() => {
             const expected = p1.price + slope * (s.time - p1.time);
             if (Math.abs(s.price - expected) / (s.price || 1) < 0.002) touches++;
           }
-          out.push({ kind, p1, p2, slope, touches, confidence: clamp(touches / 5, 0.4, 0.95) });
+          // Check recent trendline breakout
+          let broken = false;
+          for (let k = p2.i + 1; k < c.length; k++) {
+            const exp = p1.price + slope * (c[k].time - p1.time);
+            if (kind === 'resistance' && c[k].close > exp * 1.0005) { broken = true; break; }
+            if (kind === 'support' && c[k].close < exp * 0.9995) { broken = true; break; }
+          }
+          out.push({ kind, p1, p2, slope, touches, broken, confidence: clamp(touches / 5 + (broken ? 0.08 : 0), 0.4, 0.96) });
         }
       }
     }
     out.sort((a, b) => b.touches - a.touches);
     const kept = [];
     for (const l of out) {
-      if (kept.length >= 6) break;
+      if (kept.length >= 7) break;
       const dup = kept.find(k => k.kind === l.kind &&
         Math.abs(k.slope - l.slope) / (Math.abs(l.slope) + 1e-9) < 0.001 &&
         Math.abs(k.p1.price - l.p1.price) / (l.p1.price + 1e-9) < 0.002);
@@ -570,7 +620,7 @@ const AI = (() => {
   }
   function findSRZones(c, sw) {
     const out = [];
-    const pts = sw.slice(-40);
+    const pts = sw.slice(-45);
     const clusters = [];
     for (const p of pts) {
       let found = null;
@@ -581,7 +631,7 @@ const AI = (() => {
     for (const cl of clusters) {
       if (cl.count >= 2) out.push({ price:cl.price, count:cl.count, time1:Math.min(...cl.times), time2:Math.max(...cl.times), kind:cl.kind === 'H' ? 'resistance' : 'support' });
     }
-    return out.sort((a, b) => b.count - a.count).slice(0, 6);
+    return out.sort((a, b) => b.count - a.count).slice(0, 7);
   }
   function volumeProfile(c, bins = 24) {
     if (c.length < 20) return null;
@@ -607,8 +657,8 @@ const AI = (() => {
   function detectDivergence(c, sw) {
     const out = [];
     const rsi = rsiCalc(c, 14);
-    const highs = sw.filter(s => s.kind === 'H').slice(-10);
-    const lows = sw.filter(s => s.kind === 'L').slice(-10);
+    const highs = sw.filter(s => s.kind === 'H').slice(-12);
+    const lows = sw.filter(s => s.kind === 'L').slice(-12);
     for (let i = 1; i < highs.length; i++) {
       const p1 = highs[i-1], p2 = highs[i];
       if (rsi[p1.i] == null || rsi[p2.i] == null) continue;
@@ -623,8 +673,8 @@ const AI = (() => {
   }
   function detectPatterns(c, sw) {
     const out = [];
-    const highs = sw.filter(s => s.kind === 'H').slice(-8);
-    const lows = sw.filter(s => s.kind === 'L').slice(-8);
+    const highs = sw.filter(s => s.kind === 'H').slice(-10);
+    const lows = sw.filter(s => s.kind === 'L').slice(-10);
     for (let i = 1; i < highs.length; i++) {
       const a = highs[i-1], b = highs[i];
       if (Math.abs(a.price - b.price) / a.price < 0.008) {
@@ -667,22 +717,22 @@ const AI = (() => {
 
     run('structure', () => {
       const st = analyzeStructure(c, sw);
-      for (const l of st.labels.slice(-15)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'label', label:l.label, time:l.time, price:l.price, color: l.label.includes('H') ? '#26a69a' : '#ef5350', confidence: 0.85, status:'confirmed', evidence: [`Swing ${l.kind === 'H' ? 'high' : 'low'} classified as ${l.label}`, l.label === 'HH' ? 'Higher High - bullish structure' : l.label === 'LH' ? 'Lower High - weakening' : l.label === 'HL' ? 'Higher Low - bullish' : 'Lower Low - bearish'] });
-      for (const e of st.events.slice(-6)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'hline', label:e.type, time:e.time, price:e.price, color: e.dir === 'bull' ? '#26a69a' : '#ef5350', confidence: 0.9, status:'confirmed', evidence: [`Bar ${e.bar} closed ${e.dir === 'bull' ? 'above' : 'below'} prior swing at ${e.price.toFixed(PP)}`, e.type === 'CHoCH' ? 'Change of Character: trend reversed' : 'Break of Structure: trend continued'] });
+      for (const l of st.labels.slice(-16)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'label', label:l.label, time:l.time, price:l.price, color: l.label.includes('H') ? '#26a69a' : '#ef5350', confidence: 0.85, status:'confirmed', evidence: [`Swing ${l.kind === 'H' ? 'high' : 'low'} classified as ${l.label}`, l.label === 'HH' ? 'Higher High - bullish structure' : l.label === 'LH' ? 'Lower High - weakening' : l.label === 'HL' ? 'Higher Low - bullish' : 'Lower Low - bearish'] });
+      for (const e of st.events.slice(-7)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'hline', label:e.type, time:e.time, price:e.price, color: e.dir === 'bull' ? '#26a69a' : '#ef5350', confidence: 0.9, status:'confirmed', evidence: [`Bar ${e.bar} closed ${e.dir === 'bull' ? 'above' : 'below'} prior swing at ${e.price.toFixed(PP)}`, e.type === 'CHoCH' ? 'Change of Character: institutional shift' : 'Break of Structure: trend continuation'] });
     });
     run('trendlines', () => {
       const tls = findTrendlines(c, sw);
-      for (const tl of tls) out.push({ id:'ai-'+uid(), layer:'trendlines', kind:'trendline', p1:{ time:tl.p1.time, price:tl.p1.price }, p2:{ time:tl.p2.time, price:tl.p2.price }, color: tl.kind === 'support' ? '#26a69a' : '#ef5350', width: tl.touches >= 4 ? 2 : 1.5, dash: tl.touches < 3 ? [4, 4] : null, label: `${tl.kind} (${tl.touches} touches)`, confidence: tl.confidence, status:'confirmed', evidence: [`Line fit through two ${tl.kind === 'support' ? 'swing lows' : 'swing highs'}`, `${tl.touches} touches within 0.2% tolerance`] });
+      for (const tl of tls) out.push({ id:'ai-'+uid(), layer:'trendlines', kind:'trendline', p1:{ time:tl.p1.time, price:tl.p1.price }, p2:{ time:tl.p2.time, price:tl.p2.price }, color: tl.broken ? '#f0a020' : (tl.kind === 'support' ? '#26a69a' : '#ef5350'), width: tl.touches >= 4 ? 2 : 1.5, dash: tl.broken ? [5, 4] : (tl.touches < 3 ? [4, 4] : null), label: `${tl.broken ? 'TL Break · ' : ''}${tl.kind} (${tl.touches}t)`, confidence: tl.confidence, status: tl.broken ? 'developing' : 'confirmed', evidence: [`Institutional ${tl.kind} trendline`, `${tl.touches} pivot touches`, tl.broken ? 'Trendline breakout detected on close' : 'Intact dynamic boundary'] });
     });
     run('liquidity', () => {
       const liq = findLiquidity(c, sw);
-      for (const l of liq) out.push({ id:'ai-'+uid(), layer:'liquidity', kind:'hline', label:l.kind, time:l.time, price:l.price, color:'#f0a020', confidence: 0.75, status:'active', evidence: [`${l.kind} liquidity pool`] });
+      for (const l of liq) out.push({ id:'ai-'+uid(), layer:'liquidity', kind:'hline', label:l.kind, time:l.sweepTime || l.time, price:l.price, color: l.swept ? '#fbbf24' : '#f0a020', dash: l.swept ? [3,3] : null, confidence: l.swept ? 0.88 : 0.76, status: l.swept ? 'confirmed' : 'active', evidence: [`${l.kind} liquidity level at ${l.price.toFixed(PP)}`, l.swept ? 'Stop-hunt wick swept level and reclaimed' : 'Resting liquidity pool / equal highs or lows'] });
     });
     run('ict', () => {
       const fvgs = findFVGs(c);
       const obs = findOrderBlocks(c, fvgs);
-      for (const f of fvgs.filter(x => !x.filled).slice(-8)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'FVG', time1:f.time1, time2:c[c.length-1].time, price1:f.price1, price2:f.price2, color:'#a855f7', fill:'rgba(168,85,247,.12)', confidence: 0.7, status:'active', evidence: ['Fair Value Gap: 3-candle imbalance'] });
-      for (const ob of obs.filter(x => !x.mitigated).slice(-6)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: ob.kind === 'bull' ? 'Bull OB' : 'Bear OB', time1:ob.time1, time2:c[c.length-1].time, price1:ob.price1, price2:ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.14)' : 'rgba(239,83,80,.14)', confidence: 0.72, status:'active', evidence: ['Last opposing candle before displacement'] });
+      for (const f of fvgs.filter(x => !x.filled).slice(-8)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'FVG', time1:f.time1, time2:c[c.length-1].time, price1:f.price1, price2:f.price2, color:'#a855f7', fill:'rgba(168,85,247,.13)', confidence: 0.72, status:'active', evidence: ['Fair Value Gap: 3-candle institutional imbalance'] });
+      for (const ob of obs.filter(x => !x.mitigated).slice(-7)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: (ob.swept ? 'Swept ' : '') + (ob.kind === 'bull' ? 'Bull OB' : 'Bear OB'), time1:ob.time1, time2:c[c.length-1].time, price1:ob.price1, price2:ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.15)' : 'rgba(239,83,80,.15)', confidence: ob.swept ? 0.84 : 0.74, status:'active', evidence: ['Last opposing order block before impulsive displacement', ob.swept ? 'Liquidity swept inside OB with close rejection' : 'Unmitigated institutional order block'] });
     });
     run('sr', () => {
       const srz = findSRZones(c, sw);
@@ -698,7 +748,7 @@ const AI = (() => {
     });
     run('divergence', () => {
       const dv = detectDivergence(c, sw);
-      for (const d of dv.slice(-4)) out.push({ id:'ai-'+uid(), layer:'divergence', kind:'trendline', p1:{ time:d.time1, price:d.price1 }, p2:{ time:d.time2, price:d.price2 }, color:'#fbbf24', width:1.5, dash:[4,4], label: d.kind === 'reg-bull' ? 'Bull Div' : 'Bear Div', confidence: 0.72, status:'confirmed', evidence: [`RSI Divergence: ${d.rsi1.toFixed(1)} → ${d.rsi2.toFixed(1)}`] });
+      for (const d of dv.slice(-5)) out.push({ id:'ai-'+uid(), layer:'divergence', kind:'trendline', p1:{ time:d.time1, price:d.price1 }, p2:{ time:d.time2, price:d.price2 }, color:'#fbbf24', width:1.5, dash:[4,4], label: d.kind === 'reg-bull' ? 'Bull Div' : 'Bear Div', confidence: 0.74, status:'confirmed', evidence: [`RSI Divergence: ${d.rsi1.toFixed(1)} → ${d.rsi2.toFixed(1)}`] });
     });
     run('patterns', () => {
       const ptns = detectPatterns(c, sw);
@@ -725,23 +775,23 @@ const AI = (() => {
       const atr = rma(trArr(c), 14);
       const curAtr = atr[atr.length-1] || c[c.length-1].close * 0.01;
       const recentBull = st.events.filter(e => e.dir === 'bull').slice(-1)[0];
-      if (recentBull && (c.length - recentBull.bar) < 50) {
+      if (recentBull && (c.length - recentBull.bar) < 55) {
         const bullOB = obs.find(o => o.kind === 'bull' && !o.mitigated);
         const bullFVG = fvgs.find(f => f.kind === 'bull' && !f.filled);
         if (bullOB || bullFVG) {
           const entry = bullOB ? (bullOB.price1 + bullOB.price2) / 2 : (bullFVG.price1 + bullFVG.price2) / 2;
           const stop = entry - curAtr * 1.5, target = entry + curAtr * 3;
-          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'long', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(target - entry) / (entry - stop), time:c[c.length-1].time, confidence: 0.7, status:'developing', evidence: ['Recent bullish BOS', `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
+          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'long', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(target - entry) / (entry - stop), time:c[c.length-1].time, confidence: 0.72, status:'developing', evidence: ['Recent bullish BOS/CHoCH', `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
         }
       }
       const recentBear = st.events.filter(e => e.dir === 'bear').slice(-1)[0];
-      if (recentBear && (c.length - recentBear.bar) < 50) {
+      if (recentBear && (c.length - recentBear.bar) < 55) {
         const bearOB = obs.find(o => o.kind === 'bear' && !o.mitigated);
         const bearFVG = fvgs.find(f => f.kind === 'bear' && !f.filled);
         if (bearOB || bearFVG) {
           const entry = bearOB ? (bearOB.price1 + bearOB.price2) / 2 : (bearFVG.price1 + bearFVG.price2) / 2;
           const stop = entry + curAtr * 1.5, target = entry - curAtr * 3;
-          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'short', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(entry - target) / (stop - entry), time:c[c.length-1].time, confidence: 0.68, status:'developing', evidence: ['Recent bearish BOS', `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
+          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'short', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(entry - target) / (stop - entry), time:c[c.length-1].time, confidence: 0.7, status:'developing', evidence: ['Recent bearish BOS/CHoCH', `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
         }
       }
     });
@@ -840,20 +890,22 @@ const AI = (() => {
     if (obj.kind === 'opportunity') body += `<div class="explain-row"><span class="lbl">Trade Parameters</span>Direction: <b>${obj.dir.toUpperCase()}</b> · Entry: <b>${obj.entry.toFixed(state.pricePrecision)}</b> · Stop: <b>${obj.stop.toFixed(state.pricePrecision)}</b> · Target: <b>${obj.target.toFixed(state.pricePrecision)}</b> · R:R: <b>${obj.rr.toFixed(2)}</b></div>`;
     openModal(`✨ ${esc(obj.label || obj.kind)}`, body, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
   }
-  function enable() { if (cfg.active) return; cfg.active = true; $('#aiBtn').classList.add('on'); $('#aiBanner').classList.add('on'); if (cfg.mode === 'live') startLive(); run(); }
-  function disable() { cfg.active = false; $('#aiBtn').classList.remove('on'); $('#aiBanner').classList.remove('on'); $('#aiSummary').classList.remove('on'); stopLive(); results = []; redraw(); updateStats(); }
+  function enable() { if (cfg.active) { syncToolbarControls(); return; } cfg.active = true; syncToolbarControls(); if (cfg.mode === 'live') startLive(); run(); toast('AI Detection ON', 1300); }
+  function disable() { cfg.active = false; stopLive(); redraw(); updateStats(); setStatus('idle', 'AI OFF'); toast('AI Detection OFF', 1300); }
   function toggle() { if (cfg.active) disable(); else enable(); }
+  function removeAll() { cfg.active = false; stopLive(); results = []; moduleStats = {}; redraw(); updateStats(); setStatus('idle', 'Cleared'); toast('All AI detections removed', 1400); }
   function setMode(m) { cfg.mode = m; if (!cfg.active) enable(); else { if (m === 'live') startLive(); else stopLive(); run(); } }
   function run() {
-    if (!state.candles.length || !state.symbol) { setStatus('error', 'Load a chart first'); return; }
+    if (!cfg.active) { syncToolbarControls(); return; }
+    if (!state.candles.length || !state.symbol) { setStatus('error', 'Load a chart first'); syncToolbarControls(); return; }
     setStatus('analyzing', 'Analyzing…');
-    try { const t0 = performance.now(); results = analyze(); const ms = (performance.now() - t0).toFixed(0); lastRunTs = Date.now(); analyzedSymbolId = state.symbol.id; analyzedTf = state.timeframe; setStatus('done', `${results.length} detections · ${ms}ms`); }
+    try { const t0 = performance.now(); results = analyze(); const ms = (performance.now() - t0).toFixed(0); setStatus('done', `${results.length} detections · ${ms}ms`); }
     catch (e) { setStatus('error', 'Error: ' + (e.message || 'unknown')); results = []; }
     redraw(); updateStats();
   }
   function stopLive() { clearInterval(liveTimer); liveTimer = null; }
-  function startLive() { stopLive(); liveTimer = setInterval(() => { if (!state.loading && state.candles.length && state.symbol && document.visibilityState === 'visible') { try { results = analyze(); setStatus('done', `Live · ${results.length} detections`); } catch (e) {} redraw(); updateStats(); } }, 20000); }
-  function clear() { results = []; moduleStats = {}; redraw(); updateStats(); setStatus('idle', 'Idle'); }
+  function startLive() { stopLive(); liveTimer = setInterval(() => { if (cfg.active && !state.loading && state.candles.length && state.symbol && document.visibilityState === 'visible') { try { results = analyze(); setStatus('done', `Live · ${results.length} detections`); } catch (e) {} redraw(); updateStats(); } }, 20000); }
+  function clear() { results = []; moduleStats = {}; redraw(); updateStats(); setStatus('idle', 'Cleared'); }
   function validate() {
     const opps = results.filter(r => r.kind === 'opportunity');
     if (!opps.length) { openModal('Validation', '<div class="explain-row">No opportunities to validate.</div>', [{ label: 'Close', cls: 'primary', fn: closeModal }]); return; }
@@ -868,12 +920,10 @@ const AI = (() => {
     }
     openModal('Validation', `<div class="explain-row"><span class="lbl">Scope</span>${tested} prior opportunities tested forward</div><div class="explain-row"><span class="lbl">Result</span>Wins: <b>${wins}</b> · Losses: <b>${losses}</b> · Win rate: <b>${tested ? (wins / tested * 100).toFixed(0) : '—'}%</b></div>`, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
   }
-  return { cfg, setSeries, redraw, enable, disable, toggle, setMode, run, clear, validate, hitTest, showExplanation, updateStats };
+  return { cfg, setSeries, redraw, enable, disable, toggle, removeAll, setMode, run, clear, validate, hitTest, showExplanation, updateStats, syncToolbarControls };
 })();
 
-/* ============================================================================
-   ★ DRAW & TEACHING ENGINE — COMPLETE REWRITE FOR RELIABLE SELECTION/DELETE ★
-   ============================================================================ */
+/* ===== DRAW & TEACHING ENGINE ===== */
 const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618];
 const TOOL_DEFS = {
   cursor: { n: 0, name: 'Select / Pan (Esc)', icon: '↖', primary: true },
@@ -1243,7 +1293,6 @@ const Draw = (() => {
     ctx.restore();
   }
 
-  /* ===== ENHANCED HIT TESTING FOR ALL DRAWING TYPES ===== */
   function hitTest(x, y) {
     const pt = { x, y };
     for (let i = drawings.length - 1; i >= 0; i--) {
@@ -1254,18 +1303,14 @@ const Draw = (() => {
       const tdef = TOOL_DEFS[d.type];
       if (!tdef) continue;
 
-      if (tdef.box) {
-        if (insideBox(pt, pts[0], pts[1], 8)) return { id: d.id };
-      }
+      if (tdef.box) { if (insideBox(pt, pts[0], pts[1], 8)) return { id: d.id }; }
       if (tdef.freehand) {
         for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k-1], pts[k]) <= 10) return { id: d.id };
         if (pts.length === 1 && dist(pt, pts[0]) <= 10) return { id: d.id };
       }
       if (tdef.hline) { if (Math.abs(pt.y - pts[0].y) <= 8) return { id: d.id }; }
       if (tdef.vline) { if (Math.abs(pt.x - pts[0].x) <= 8) return { id: d.id }; }
-      if (tdef.seg) {
-        for (const [a, b] of tdef.seg(pts, pane)) if (a && b && distSeg(pt, a, b) <= 9) return { id: d.id };
-      }
+      if (tdef.seg) { for (const [a, b] of tdef.seg(pts, pane)) if (a && b && distSeg(pt, a, b) <= 9) return { id: d.id }; }
       if (tdef.fib) {
         if (tdef.fib === 'retrace') {
           const x1 = Math.min(pts[0].x, pts[1].x) - 6, x2 = Math.max(pts[0].x, pts[1].x) + 6;
@@ -1291,9 +1336,7 @@ const Draw = (() => {
       if (tdef.drawKind === 'text' || tdef.drawKind === 'note') {
         if (pt.x >= pts[0].x - 10 && pt.x <= pts[0].x + 140 && pt.y >= pts[0].y - 26 && pt.y <= pts[0].y + 10) return { id: d.id };
       }
-      if (tdef.drawKind === 'marker') {
-        if (dist(pt, pts[0]) <= 20) return { id: d.id };
-      }
+      if (tdef.drawKind === 'marker') { if (dist(pt, pts[0]) <= 20) return { id: d.id }; }
       if (tdef.drawKind === 'measure' || tdef.drawKind === 'arrow') {
         if (distSeg(pt, pts[0], pts[1]) <= 10) return { id: d.id };
         if (tdef.drawKind === 'measure' && insideBox(pt, pts[0], pts[1], 6)) return { id: d.id };
@@ -1327,7 +1370,6 @@ const Draw = (() => {
   function sync() { updateSelBar(); redraw(); save(); }
   const save = debounce(() => App.persistDrawings(), 350);
 
-  /* ===== TOOL & POINTER ROUTING (SEAMLESS PAN + CLICK SELECT) ===== */
   function setTool(kind) {
     const targetTool = kind || 'cursor';
     state.tool = targetTool;
@@ -1341,7 +1383,6 @@ const Draw = (() => {
     const defn = TOOL_DEFS[targetTool];
     $('#modeName').textContent = defn ? defn.name : 'Select / Pan';
 
-    // Always keep canvas interactive so drawings can be clicked & selected anytime!
     cv.classList.add('interactive');
     cv.classList.toggle('tool', targetTool !== 'cursor' && targetTool !== 'eraser' && targetTool !== 'laser');
     cv.classList.toggle('eraser', targetTool === 'eraser');
@@ -1371,7 +1412,6 @@ const Draw = (() => {
       d.style.glyph = g || '◆';
     }
     pushUndo(); drawings.push(d); state.selectedId = d.id; pending = []; hover = null;
-    // Automatically switch back to Select mode after placing shape/line so user can immediately move/adjust it!
     setTool('cursor');
     sync();
   }
@@ -1381,7 +1421,6 @@ const Draw = (() => {
     e.preventDefault();
     const p = evPos(e);
 
-    // 1. Laser Pointer Mode
     if (state.tool === 'laser') {
       drag = { laser: true };
       laserTrail.push({ x: p.x, y: p.y, t: performance.now() });
@@ -1390,7 +1429,6 @@ const Draw = (() => {
       return;
     }
 
-    // 2. Eraser Mode
     if (state.tool === 'eraser') {
       const hit = hitTest(p.x, p.y);
       if (hit) {
@@ -1403,7 +1441,6 @@ const Draw = (() => {
       return;
     }
 
-    // 3. Freehand Drawing (Pencil, Brush, Highlighter)
     if (state.tool && TOOL_DEFS[state.tool]?.freehand) {
       pushUndo();
       const d = { id: uid(), type: state.tool, points: [xyToData(p.x, p.y)], style: defaultStyle(state.tool), visible: true, locked: false };
@@ -1414,9 +1451,7 @@ const Draw = (() => {
       return;
     }
 
-    // 4. Select / Pan Mode (Cursor)
     if (!state.tool || state.tool === 'cursor') {
-      // Check handle of already selected drawing first
       if (state.selectedId) {
         const h = hitHandle(p.x, p.y, state.selectedId);
         if (h != null) {
@@ -1426,7 +1461,6 @@ const Draw = (() => {
           return;
         }
       }
-      // Check if clicking on any existing drawing
       const hit = hitTest(p.x, p.y);
       if (hit) {
         state.selectedId = hit.id;
@@ -1440,12 +1474,10 @@ const Draw = (() => {
         updateSelBar(); redraw();
         return;
       }
-      // Check if clicking on an AI detection
       if (AI && AI.cfg && AI.cfg.active) {
         const aiHit = AI.hitTest(p.x, p.y);
         if (aiHit) { AI.showExplanation(aiHit); return; }
       }
-      // Clicked on empty chart space -> Deselect drawing and allow smooth chart panning!
       if (state.selectedId) { state.selectedId = null; updateSelBar(); redraw(); }
       const lr = chart.timeScale().getVisibleLogicalRange();
       drag = { panChart: true, startX: p.x, startRange: lr };
@@ -1454,7 +1486,6 @@ const Draw = (() => {
       return;
     }
 
-    // 5. Geometric / Point-based Drawing Tools
     const pt = xyToData(p.x, p.y);
     pending.push(pt);
     const tdef = TOOL_DEFS[state.tool];
@@ -1502,7 +1533,6 @@ const Draw = (() => {
       return;
     }
 
-    // Hover feedback in Select or Eraser mode
     if (!state.tool || state.tool === 'cursor' || state.tool === 'eraser') {
       const hit = hitTest(p.x, p.y);
       const newHover = hit ? hit.id : null;
@@ -1551,7 +1581,6 @@ const Draw = (() => {
     const p = evPos(e);
     if (state.tool && TOOL_DEFS[state.tool]?.closeOnDbl && pending.length >= 3) { finishDrawing(); return; }
     if (state.tool && state.tool !== 'cursor' && pending.length) { finishDrawing(); return; }
-    // Double click on existing text/note to edit it!
     const hit = hitTest(p.x, p.y);
     if (hit) {
       const d = drawings.find(z => z.id === hit.id);
@@ -1674,7 +1703,7 @@ function openToolFlyout(group, anchorBtn) {
 
 /* ===== FLYOUTS ===== */
 function closeAllFlyouts(except) { ['#symbolFlyout', '#indicatorFlyout', '#layoutFlyout', '#toolFlyout', '#aiFlyout'].forEach(id => { if (id !== except) $(id).classList.remove('show'); }); }
-document.addEventListener('click', e => { if (!e.target.closest('.flyout') && !e.target.closest('#toolRail') && !e.target.closest('#symbolBtn') && !e.target.closest('#indBtn') && !e.target.closest('#layBtn') && !e.target.closest('#aiBtn')) closeAllFlyouts(); });
+document.addEventListener('click', e => { if (!e.target.closest('.flyout') && !e.target.closest('#toolRail') && !e.target.closest('#symbolBtn') && !e.target.closest('#indBtn') && !e.target.closest('#layBtn') && !e.target.closest('.ai-group')) closeAllFlyouts(); });
 
 function openSymbolFlyout() { closeAllFlyouts('#symbolFlyout'); const fly = $('#symbolFlyout'); fly.innerHTML = `<div class="flyout-header"><span>Symbols</span><span class="flyout-close" data-x>✕</span></div><div class="market-tabs"><button class="mkt-tab ${state.market === 'crypto' ? 'active' : ''}" data-mkt="crypto">Crypto</button><button class="mkt-tab ${state.market === 'forex' ? 'active' : ''}" data-mkt="forex">Forex</button></div><div class="exch-row" id="exchRow"></div><div style="padding:8px 10px"><input id="symSearch" type="text" placeholder="Search…" style="width:100%;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 9px;outline:none;font-size:12px"></div><div class="flyout-body" id="symList"></div>`; fly.classList.add('show'); fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show'); fly.querySelectorAll('.mkt-tab').forEach(t => t.onclick = () => { state.market = t.dataset.mkt; openSymbolFlyout(); }); renderExchChips(); renderSymList(); fly.querySelector('#symSearch').addEventListener('input', debounce(renderSymList, 100)); setTimeout(() => fly.querySelector('#symSearch').focus(), 30); }
 function renderExchChips() { const row = $('#exchRow'); if (!row) return; if (state.market !== 'crypto') { row.innerHTML = '<span style="font-size:10.5px;color:var(--muted)">ECB · Frankfurter (daily)</span>'; return; } row.innerHTML = EXCHANGES.map(x => `<button class="exch-chip ${state.exchange === x ? 'active' : ''}" data-ex="${x}">${x === 'all' ? 'All' : x[0].toUpperCase() + x.slice(1)}</button>`).join(''); row.onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { state.exchange = b.dataset.ex; renderExchChips(); renderSymList(); } }; }
@@ -1720,8 +1749,8 @@ function openAIFlyout() {
     const runBtn = $('#aiRun'); if (runBtn) runBtn.textContent = 'Re-run';
   });
   renderAIModules(); renderAILayers();
-  $('#aiConf').oninput = e => { AI.cfg.confidence = parseFloat(e.target.value); $('#aiConfVal').textContent = (AI.cfg.confidence * 100).toFixed(0) + '%'; };
-  $('#aiSens').oninput = e => { AI.cfg.sensitivity = parseInt(e.target.value); $('#aiSensVal').textContent = AI.cfg.sensitivity; };
+  $('#aiConf').oninput = e => { AI.cfg.confidence = parseFloat(e.target.value); $('#aiConfVal').textContent = (AI.cfg.confidence * 100).toFixed(0) + '%'; if (AI.cfg.active) AI.run(); };
+  $('#aiSens').oninput = e => { AI.cfg.sensitivity = parseInt(e.target.value); $('#aiSensVal').textContent = AI.cfg.sensitivity; if (AI.cfg.active) AI.run(); };
   $('#aiRun').onclick = () => { if (!AI.cfg.active) AI.enable(); else AI.run(); $('#aiRun').textContent = 'Re-run'; };
   $('#aiValidate').onclick = () => AI.validate();
   $('#aiClear').onclick = () => AI.clear();
@@ -1729,15 +1758,15 @@ function openAIFlyout() {
 }
 function renderAIModules() {
   const el = $('#aiModules'); if (!el) return;
-  const mods = [['structure','Market Structure','real'],['trendlines','Trendlines','real'],['liquidity','Liquidity','real'],['ict','ICT / SMC','real'],['sr','Support/Resistance','real'],['patterns','Patterns','real'],['volume','Volume Profile','real'],['divergence','RSI Divergence','real'],['sessions','Sessions','real'],['opportunities','Opportunities','scenario']];
+  const mods = [['structure','Market Structure','real'],['trendlines','Trendlines','real'],['liquidity','Liquidity & Sweeps','real'],['ict','ICT / SMC','real'],['sr','Support/Resistance','real'],['patterns','Patterns','real'],['volume','Volume Profile','real'],['divergence','RSI Divergence','real'],['sessions','Sessions','real'],['opportunities','Opportunities','scenario']];
   el.innerHTML = mods.map(([k, l, t]) => `<div class="ai-toggle"><input type="checkbox" id="mod_${k}" ${AI.cfg.modules[k] ? 'checked' : ''}><label for="mod_${k}">${l}<span class="badge ${t === 'real' ? 'real' : 'est'}">${t}</span></label></div>`).join('');
-  el.onchange = () => { for (const [k] of mods) AI.cfg.modules[k] = $('#mod_' + k).checked; };
+  el.onchange = () => { for (const [k] of mods) AI.cfg.modules[k] = $('#mod_' + k).checked; if (AI.cfg.active) AI.run(); };
 }
 function renderAILayers() {
   const el = $('#aiLayers'); if (!el) return;
   const layers = [['structure','#2f6bff'],['trendlines','#26c6da'],['liquidity','#f0a020'],['ict','#a855f7'],['sr','#ef5350'],['patterns','#26a69a'],['volume','#ab47bc'],['divergence','#fbbf24'],['sessions','#06b6d4'],['opportunities','#10b981']];
   el.innerHTML = layers.map(([k, col]) => `<div class="ai-layer-row"><input type="checkbox" id="ly_${k}" ${AI.cfg.layers[k] ? 'checked' : ''}><span class="swatch" style="background:${col}"></span><label for="ly_${k}">${k.charAt(0).toUpperCase() + k.slice(1)}</label></div>`).join('');
-  el.onchange = () => { for (const [k] of layers) AI.cfg.layers[k] = $('#ly_' + k).checked; AI.redraw(); };
+  el.onchange = () => { for (const [k] of layers) AI.cfg.layers[k] = $('#ly_' + k).checked; AI.redraw(); AI.updateStats(); };
 }
 
 /* ===== MODALS ===== */
@@ -1842,11 +1871,13 @@ document.addEventListener('keydown', e => {
 });
 
 async function init() {
-  applyTheme(); initChart(); Draw.boot($('#drawCanvas')); renderToolRail(); Draw.setTool('cursor');
+  applyTheme(); initChart(); Draw.boot($('#drawCanvas')); renderToolRail(); Draw.setTool('cursor'); AI.syncToolbarControls();
   $('#symbolBtn').onclick = openSymbolFlyout;
   $('#indBtn').onclick = openIndicatorFlyout;
   $('#layBtn').onclick = openLayoutFlyout;
   $('#aiBtn').onclick = () => { openAIFlyout(); if (!AI.cfg.active) AI.enable(); };
+  $('#aiToggleBtn').onclick = () => { AI.toggle(); };
+  $('#aiRemoveBtn').onclick = () => { AI.removeAll(); };
   $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
   $('#presentBtn').onclick = togglePresentation; $('#presentExit').onclick = togglePresentation;
   $('#fsBtn').onclick = toggleFullscreen;
