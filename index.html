@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TradeDesk — AI Market Intelligence Workstation</title>
+<title>TradeDesk — AI Charting Workstation</title>
 <script src="https://unpkg.com/lightweight-charts@5.2.1/dist/lightweight-charts.standalone.production.js"></script>
 <style>
 :root{--bg:#0b0e14;--panel:#11151d;--panel2:#161b26;--border:#222a38;--border2:#2c3648;--text:#d7deea;--muted:#7d8a9e;--accent:#2f6bff;--accent2:#5b8cff;--up:#26a69a;--down:#ef5350;--chart-bg:#0b0e14;--grid:#161c27;--hover:#1b2230;--shadow:0 12px 40px rgba(0,0,0,.5);--toolbar:#0e121a;--ai:#a855f7;--ai2:#c084fc}
@@ -26,34 +26,36 @@ button,input,select{font:inherit;color:inherit}button{background:transparent;bor
 .tb-btn:hover{background:var(--hover);color:var(--text)}.tb-btn.wide{width:auto;padding:0 10px;display:inline-flex;gap:6px;font-size:11.5px;font-weight:600}
 .tb-btn.active{background:var(--accent);color:#fff}
 #aiBtn{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;width:auto;padding:0 10px;display:inline-flex;gap:6px;font-weight:600;font-size:11.5px}
-#aiBtn:hover{background:linear-gradient(135deg,#8b46f0,#c084fc)}
-#aiBtn.on{box-shadow:0 0 0 2px rgba(168,85,247,.4)}
+#aiBtn:hover{background:linear-gradient(135deg,#8b46f0,#c084fc)}#aiBtn.on{box-shadow:0 0 0 2px rgba(168,85,247,.5)}
 #workspace{flex:1;display:flex;min-height:0;min-width:0}
-#toolRail{flex:0 0 44px;width:44px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:6px 2px;gap:1px;overflow-y:auto;overflow-x:hidden;transition:margin-left .2s ease}
+#toolRail{flex:0 0 44px;width:44px;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:6px 2px;gap:1px;overflow-y:auto;overflow-x:hidden;transition:margin-left .2s}
 body.noRail #toolRail{margin-left:-44px}
 .tool-btn{width:40px;height:40px;border-radius:8px;display:grid;place-items:center;font-size:16px;color:var(--muted);position:relative;flex:0 0 auto}
 .tool-btn:hover{background:var(--hover);color:var(--text)}.tool-btn.active{background:var(--accent);color:#fff}
 .tool-btn .chev{position:absolute;bottom:1px;right:2px;font-size:7px;opacity:.75;width:12px;height:12px;display:grid;place-items:center;border-radius:3px}
 .tool-sep{height:1px;background:var(--border);margin:4px 8px;flex:0 0 auto}
-#chartArea{flex:1;position:relative;min-width:0;min-height:0;background:var(--chart-bg);overflow:hidden}
+#chartArea{flex:1;position:relative;min-width:0;min-height:0;background:var(--chart-bg);overflow:hidden;user-select:none;-webkit-user-select:none;-ms-user-select:none;touch-action:none}
 #chart{position:absolute;inset:0}
-#drawCanvas{position:absolute;inset:0;z-index:5;pointer-events:none}
+#drawCanvas{position:absolute;inset:0;z-index:5;pointer-events:none;touch-action:none}
 #drawCanvas.active{pointer-events:auto}
 #drawCanvas.tool{cursor:crosshair}#drawCanvas.eraser{cursor:cell}
-#aiCanvas{position:absolute;inset:0;z-index:4;pointer-events:none}
-#legend{position:absolute;top:8px;left:10px;z-index:8;pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:11px;background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;padding:4px 9px;backdrop-filter:blur(8px);max-width:calc(100% - 20px)}
+#aiCanvas{position:absolute;inset:0;z-index:4;pointer-events:none;touch-action:none}
+#legend{position:absolute;top:8px;left:10px;z-index:8;pointer-events:none;display:flex;flex-wrap:wrap;align-items:center;gap:9px;font-size:11px;background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;padding:4px 9px;backdrop-filter:blur(8px);max-width:calc(100% - 20px);user-select:none}
 html[data-theme="light"] #legend{background:rgba(255,255,255,.88)}
 #legend .sym{font-weight:700;font-size:12px}#legend .tf{color:var(--muted);font-weight:600}#legend .v{color:var(--muted)}#legend .v b{color:var(--text);font-weight:600;margin-left:2px}
 #legend .up{color:var(--up)}#legend .down{color:var(--down)}
-#statusBar{position:absolute;bottom:6px;right:10px;z-index:8;pointer-events:none;font-size:10px;color:var(--muted);background:rgba(10,14,22,.72);border:1px solid var(--border);border-radius:20px;padding:2px 9px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px)}
+#statusBar{position:absolute;bottom:6px;right:10px;z-index:8;pointer-events:none;font-size:10px;color:var(--muted);background:rgba(10,14,22,.72);border:1px solid var(--border);border-radius:20px;padding:2px 9px;display:flex;align-items:center;gap:6px;backdrop-filter:blur(6px);user-select:none}
 html[data-theme="light"] #statusBar{background:rgba(255,255,255,.88)}
 #statusBar .dot{width:6px;height:6px;border-radius:50%;background:var(--up)}
 #statusBar.warn .dot{background:#f0a020}#statusBar.err .dot{background:var(--down)}
-#aiBanner{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;display:none;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(124,58,237,.9),rgba(168,85,247,.9));color:#fff;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:600;box-shadow:0 4px 16px rgba(124,58,237,.4)}
+#aiBanner{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;display:none;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(124,58,237,.92),rgba(168,85,247,.92));color:#fff;border-radius:6px;padding:4px 12px;font-size:11px;font-weight:600;box-shadow:0 4px 16px rgba(124,58,237,.4);user-select:none;max-width:60%}
 #aiBanner.on{display:flex}
-#aiBanner .pulse{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite}
+#aiBanner .pulse{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.5s infinite;flex:0 0 auto}
+#aiBanner.analyzing .pulse{animation-duration:.7s}
+#aiBanner.error{background:linear-gradient(135deg,rgba(239,83,80,.92),rgba(200,50,50,.92))}
+#aiBanner.error .pulse{background:#fff;animation:none;opacity:.5}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
-#selBar{position:absolute;z-index:12;display:none;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:4px 7px;box-shadow:var(--shadow);font-size:11px}
+#selBar{position:absolute;z-index:12;display:none;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:4px 7px;box-shadow:var(--shadow);font-size:11px;user-select:none}
 #selBar.show{display:flex}
 #selBar input[type=color]{width:26px;height:24px;border:0;background:none;padding:0;cursor:pointer;border-radius:4px}
 #selBar select{height:24px;background:var(--panel2);border:1px solid var(--border);border-radius:5px;font-size:11px;padding:0 4px}
@@ -83,8 +85,7 @@ body.present #presentExit{display:flex;align-items:center;gap:5px}
 .sym-item .dot{width:6px;height:6px;border-radius:50%;flex:0 0 auto}.sym-item .nm{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sym-item .ex{font-size:10px;color:var(--muted)}
 .flyout-note{padding:7px 12px;color:var(--muted);font-size:10.5px;text-align:center}
 #indicatorFlyout{top:48px;right:12px;width:340px}
-.ind-active-row{display:flex;align-items:center;gap:6px;padding:5px 10px}
-.ind-active-row:hover{background:var(--hover)}
+.ind-active-row{display:flex;align-items:center;gap:6px;padding:5px 10px}.ind-active-row:hover{background:var(--hover)}
 .ind-active-row .nm{flex:1;font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ind-active-row .cat{font-size:9.5px;color:var(--muted)}
 .ind-active-row .ibtn{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:var(--muted);font-size:12px;flex:0 0 auto}
@@ -97,53 +98,46 @@ body.present #presentExit{display:flex;align-items:center;gap:5px}
 .layout-item .info{flex:1;min-width:0}.layout-item .nm{font-weight:600;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .layout-item .meta{font-size:10px;color:var(--muted)}
 .layout-item .ibtn{width:22px;height:22px;border-radius:5px;display:grid;place-items:center;color:var(--muted);font-size:11px}
-.layout-item .ibtn:hover{background:var(--panel2);color:var(--text)}
 .save-row{display:flex;gap:6px;padding:8px 10px;border-bottom:1px solid var(--border)}
 .save-row input{flex:1;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 8px;font-size:11.5px;outline:none}
 #toolFlyout{left:50px;padding:4px;min-width:170px}
 .tool-item{display:flex;align-items:center;gap:8px;width:100%;padding:6px 10px;border-radius:5px;font-size:11.5px;text-align:left}
 .tool-item:hover{background:var(--hover)}.tool-item.active{background:var(--accent);color:#fff}
 .tool-item .tic{font-size:14px;width:18px;text-align:center}
-/* AI flyout */
-#aiFlyout{top:48px;right:52px;width:390px}
+#aiFlyout{top:48px;right:52px;width:400px}
 #aiFlyout .ai-tabs{display:flex;gap:2px;padding:6px 10px;border-bottom:1px solid var(--border);flex-wrap:wrap}
 .ai-tab{height:24px;padding:0 9px;border-radius:5px;font-size:10.5px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--border)}
 .ai-tab:hover{color:var(--text)}.ai-tab.active{background:var(--ai);border-color:var(--ai);color:#fff}
 .ai-section{padding:10px 12px;border-bottom:1px solid var(--border)}
 .ai-section h4{margin:0 0 8px;font-size:10.5px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase;font-weight:700}
-.ai-mode-row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.ai-mode-btn{padding:7px 6px;border-radius:6px;background:var(--panel2);border:1px solid var(--border);font-size:10.5px;font-weight:600;color:var(--muted);text-align:center;line-height:1.25}
-.ai-mode-btn:hover{color:var(--text);border-color:var(--ai2)}
-.ai-mode-btn.active{background:linear-gradient(135deg,rgba(124,58,237,.25),rgba(168,85,247,.15));border-color:var(--ai);color:var(--ai2)}
-.ai-mode-btn small{display:block;font-size:8.5px;opacity:.7;font-weight:500;margin-top:2px}
-.ai-toggle{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:11.5px}
+.ai-toggle{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:11.5px}
 .ai-toggle input[type=checkbox]{accent-color:var(--ai);cursor:pointer;width:14px;height:14px}
 .ai-toggle label{flex:1;cursor:pointer;display:flex;align-items:center;gap:6px}
 .ai-toggle .badge{font-size:8.5px;padding:1px 5px;border-radius:3px;background:var(--panel2);color:var(--muted);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
 .ai-toggle .badge.real{color:var(--up)}
-.ai-toggle .badge.est{color:#f0a020}
 .ai-slider-row{display:flex;align-items:center;gap:10px;font-size:11px;padding:5px 0}
-.ai-slider-row label{flex:0 0 90px;color:var(--muted)}
+.ai-slider-row label{flex:0 0 100px;color:var(--muted)}
 .ai-slider-row input[type=range]{flex:1;accent-color:var(--ai)}
 .ai-slider-row .val{flex:0 0 34px;text-align:right;font-weight:600;font-size:11px;color:var(--ai2)}
-.ai-layer-row{display:flex;align-items:center;gap:7px;padding:4px 0;font-size:11px}
+.ai-layer-row{display:flex;align-items:center;gap:7px;padding:3px 0;font-size:11px}
 .ai-layer-row input[type=checkbox]{accent-color:var(--ai)}
 .ai-layer-row .swatch{width:11px;height:11px;border-radius:2px;flex:0 0 auto}
 .ai-action-row{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border)}
 .ai-action-row .btn{flex:1;height:28px;font-size:11px}
 .ai-action-row .btn.ai{background:linear-gradient(135deg,#7c3aed,#a855f7);border-color:var(--ai);color:#fff}
-.ai-action-row .btn.ai:hover{background:linear-gradient(135deg,#8b46f0,#c084fc)}
-.ai-stats{padding:8px 12px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--border)}
-.ai-stats b{color:var(--ai2);font-weight:600}
-#aiSummary{position:absolute;top:8px;right:10px;z-index:8;pointer-events:none;display:none;background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:10.5px;backdrop-filter:blur(8px);max-width:340px}
+.ai-stats{padding:8px 12px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--border);max-height:150px;overflow-y:auto}
+.ai-stats .stat-row{display:flex;justify-content:space-between;padding:1px 0;gap:6px}
+.ai-stats .stat-row b{color:var(--ai2)}
+.ai-stats .stat-row .err{color:#ef5350}
+.ai-stats .stat-row .skipped{color:var(--muted);font-style:italic}
+#aiSummary{position:absolute;top:8px;right:10px;z-index:8;pointer-events:none;display:none;background:rgba(10,14,22,.78);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:10.5px;backdrop-filter:blur(8px);max-width:260px;user-select:none}
 html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
-#aiSummary.on{display:block}
 #aiSummary .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0}
-#aiSummary .row b{color:var(--ai2);font-weight:600}
+#aiSummary .row b{color:var(--ai2)}
 .modal-back{position:fixed;inset:0;background:rgba(4,7,12,.66);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
 .modal-back.show{display:flex}
 .modal{width:min(520px,92vw);max-height:84vh;overflow:auto;background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow)}
-.modal h3{margin:0;padding:13px 16px;border-bottom:1px solid var(--border);font-size:13px;display:flex;align-items:center;gap:8px}
+.modal h3{margin:0;padding:13px 16px;border-bottom:1px solid var(--border);font-size:13px}
 .modal .mbody{padding:14px 16px}.modal .mfoot{padding:11px 16px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end}
 .btn{height:30px;padding:0 13px;border-radius:6px;background:var(--panel2);border:1px solid var(--border);font-weight:600;font-size:11.5px}
 .btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -155,7 +149,7 @@ html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
 .explain-row:last-child{border:0}
 .explain-row .lbl{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px;font-weight:700;display:block;margin-bottom:3px}
 .explain-evidence{padding-left:16px;margin:6px 0}
-.explain-evidence li{font-size:11.5px;line-height:1.55;margin-bottom:3px;color:var(--text)}
+.explain-evidence li{font-size:11.5px;line-height:1.55;margin-bottom:3px}
 .confidence-bar{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;margin-top:4px}
 .confidence-bar .fill{height:100%;background:linear-gradient(90deg,#26a69a,#2f6bff);border-radius:3px}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:8px 14px;box-shadow:var(--shadow);z-index:300;opacity:0;transition:.22s;pointer-events:none;font-size:11.5px;font-weight:500}
@@ -167,14 +161,14 @@ html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
 <div id="app">
   <header id="topbar">
     <div class="brand"><i></i><span>TradeDesk</span></div>
-    <button id="symbolBtn" title="Search symbol (S)"><b id="symName">—</b><span id="symExch">—</span><span class="caret">▾</span></button>
+    <button id="symbolBtn"><b id="symName">—</b><span id="symExch">—</span><span class="caret">▾</span></button>
     <div class="tf-pills" id="tfPills"></div>
     <select id="chartTypeSel"><option value="candles">Candles</option><option value="hollow">Hollow</option><option value="bars">Bars</option><option value="line">Line</option><option value="area">Area</option><option value="heikin">Heikin Ashi</option></select>
     <div class="spacer"></div>
-    <button class="tb-btn wide" id="aiBtn" title="AI Market Intelligence (A)">✨ <span>AI</span></button>
+    <button class="tb-btn wide" id="aiBtn" title="AI Intelligence (A)">✨ <span>AI</span></button>
     <button class="tb-btn wide" id="indBtn" title="Indicators (I)">ƒ <span>Indicators</span></button>
     <button class="tb-btn wide" id="layBtn" title="Layouts (L)">▤ <span>Layouts</span></button>
-    <button class="tb-btn" id="themeBtn" title="Theme">◐</button>
+    <button class="tb-btn" id="themeBtn">◐</button>
     <button class="tb-btn" id="presentBtn" title="Presentation (P)">▶</button>
     <button class="tb-btn" id="fsBtn" title="Fullscreen">⛶</button>
   </header>
@@ -190,11 +184,11 @@ html[data-theme="light"] #aiSummary{background:rgba(255,255,255,.88)}
         <span class="v">L<b id="lgL">—</b></span><span class="v">C<b id="lgC">—</b></span>
         <span class="v" id="lgChg"></span><span class="v">V<b id="lgV">—</b></span>
       </div>
-      <div id="aiBanner"><span class="pulse"></span><span id="aiBannerText">AI analyzing…</span></div>
+      <div id="aiBanner"><span class="pulse"></span><span id="aiBannerText">Idle</span></div>
       <div id="aiSummary"></div>
       <div id="statusBar"><span class="dot"></span><span id="statusText">Idle</span></div>
       <div id="selBar">
-        <input type="color" id="selColor" title="Colour">
+        <input type="color" id="selColor">
         <select id="selWidth"><option value="1">1</option><option value="1.5">1.5</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option></select>
         <button class="sbtn" id="selDup" title="Duplicate">⧉</button>
         <button class="sbtn" id="selDel" title="Delete">🗑</button>
@@ -226,9 +220,9 @@ function toast(msg, ms = 2800) { const t = $('#toast'); t.textContent = msg; t.c
 const TF_ALL = ['1m','3m','5m','15m','30m','45m','1h','2h','4h','6h','8h','12h','1d','3d','1w','1M'];
 const TF_COMMON = ['1m','5m','15m','1h','4h','1d'];
 const TF_LABEL = {'1m':'1m','3m':'3m','5m':'5m','15m':'15m','30m':'30m','45m':'45m','1h':'1H','2h':'2H','4h':'4H','6h':'6H','8h':'8H','12h':'12H','1d':'1D','3d':'3D','1w':'1W','1M':'1M'};
-const state = { symbol: null, timeframe: '1h', chartType: 'candles', theme: localStorage.getItem('td_theme') || 'dark', indicators: [], drawings: [], aiObjects: [], candles: [], pricePrecision: 2, market: 'crypto', exchange: 'all', tool: null, selectedId: null, loading: false, meta: {} };
+const state = { symbol: null, timeframe: '1h', chartType: 'candles', theme: localStorage.getItem('td_theme') || 'dark', indicators: [], drawings: [], candles: [], pricePrecision: 2, market: 'crypto', exchange: 'all', tool: null, selectedId: null, loading: false, meta: {} };
 
-/* ===== DATA LAYER (preserved) ===== */
+/* ===== DATA LAYER ===== */
 const PROXIES = [u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u), u => 'https://corsproxy.io/?url=' + encodeURIComponent(u)];
 async function fetchWithTimeout(url, ms = 9000) { const ctl = new AbortController(); const id = setTimeout(() => ctl.abort(), ms); try { return await fetch(url, { signal: ctl.signal, cache: 'no-store' }); } finally { clearTimeout(id); } }
 async function fetchJSON(url, { direct = true, proxies = true } = {}) {
@@ -283,7 +277,7 @@ async function fetchCandles(sym, tf) {
   return { candles: [...map.values()].sort((a, b) => a.time - b.time), note };
 }
 
-/* ===== CHART (preserved) ===== */
+/* ===== CHART SETUP ===== */
 let chart, mainSeries, indSeries = [], overlayCanvas, overlayCtx, aiCanvas, aiCtx;
 function initChart() {
   chart = LWC.createChart($('#chart'), chartOpts());
@@ -303,12 +297,18 @@ function syncOverlaySize() {
 const CHART_TYPES = { candles: { type: LWC.CandlestickSeries, opts: () => ({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' }) }, hollow: { type: LWC.CandlestickSeries, opts: () => ({ upColor: 'rgba(0,0,0,0)', downColor: '#ef5350', borderVisible: true, borderUpColor: '#26a69a', borderDownColor: '#ef5350', wickUpColor: '#26a69a', wickDownColor: '#ef5350' }) }, bars: { type: LWC.BarSeries, opts: () => ({ upColor: '#26a69a', downColor: '#ef5350' }) }, line: { type: LWC.LineSeries, opts: () => ({ color: '#2f6bff', lineWidth: 2 }) }, area: { type: LWC.AreaSeries, opts: () => ({ lineColor: '#2f6bff', topColor: 'rgba(47,107,255,.35)', bottomColor: 'rgba(47,107,255,.02)', lineWidth: 2 }) }, heikin: { type: LWC.CandlestickSeries, opts: () => ({ upColor: '#26a69a', downColor: '#ef5350', borderVisible: false, wickUpColor: '#26a69a', wickDownColor: '#ef5350' }) } };
 function heikinAshi(candles) { const out = []; let prev = null; for (const c of candles) { const close = (c.open + c.high + c.low + c.close) / 4; const open = prev ? (prev.open + prev.close) / 2 : (c.open + c.close) / 2; out.push({ time: c.time, open, high: Math.max(c.high, open, close), low: Math.min(c.low, open, close), close }); prev = out[out.length - 1]; } return out; }
 function seriesDataFor(candles, type) { if (type === 'line' || type === 'area') return candles.map(c => ({ time: c.time, value: c.close })); if (type === 'heikin') return heikinAshi(candles); return candles; }
-function buildMainSeries() { if (mainSeries) { try { chart.removeSeries(mainSeries); } catch (e) {} } const def = CHART_TYPES[state.chartType] || CHART_TYPES.candles; mainSeries = chart.addSeries(def.type, { ...def.opts(), priceFormat: { type: 'price', precision: state.pricePrecision, minMove: Math.pow(10, -state.pricePrecision) } }, 0); Draw.setSeries(mainSeries); AI.setSeries(mainSeries); }
+function buildMainSeries() {
+  if (mainSeries) { try { chart.removeSeries(mainSeries); } catch (e) {} }
+  const def = CHART_TYPES[state.chartType] || CHART_TYPES.candles;
+  mainSeries = chart.addSeries(def.type, { ...def.opts(), priceFormat: { type: 'price', precision: state.pricePrecision, minMove: Math.pow(10, -state.pricePrecision) } }, 0);
+  Draw.setSeries(mainSeries);
+  AI.setSeries(mainSeries); // critical: set after build, not at init
+}
 function setMainData() { mainSeries.setData(seriesDataFor(state.candles, state.chartType)); const n = state.candles.length; if (n) chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - 220), to: n + 6 }); Draw.redraw(); AI.redraw(); }
 function onCrosshair(param) { if (!param.time || !param.seriesData) return; const c = state.candles.find(x => x.time === param.time); if (!c) return; setLegend(c, state.candles[state.candles.indexOf(c) - 1]); }
 function setLegend(c, prev) { $('#lgO').textContent = fmtNum(c.open, state.pricePrecision); $('#lgH').textContent = fmtNum(c.high, state.pricePrecision); $('#lgL').textContent = fmtNum(c.low, state.pricePrecision); $('#lgC').textContent = fmtNum(c.close, state.pricePrecision); $('#lgV').textContent = c.volume ? compact(c.volume) : '—'; const chgEl = $('#lgChg'); if (prev && prev.close) { const d = c.close - prev.close, p = d / prev.close * 100; chgEl.textContent = `${d >= 0 ? '+' : ''}${fmtNum(d, state.pricePrecision)} (${p >= 0 ? '+' : ''}${p.toFixed(2)}%)`; chgEl.className = 'v ' + (d >= 0 ? 'up' : 'down'); } else chgEl.textContent = ''; }
 
-/* ===== INDICATORS (preserved) ===== */
+/* ===== INDICATOR MATH ===== */
 function smaClean(a, p) { const o = new Array(a.length).fill(null); if (a.length < p) return o; let s = 0; for (let i = 0; i < p; i++) s += a[i]; o[p - 1] = s / p; for (let i = p; i < a.length; i++) { s += a[i] - a[i - p]; o[i] = s / p; } return o; }
 function emaClean(a, p) { const o = new Array(a.length).fill(null); if (a.length < p) return o; const k = 2 / (p + 1); let s = 0; for (let i = 0; i < p; i++) s += a[i]; let prev = s / p; o[p - 1] = prev; for (let i = p; i < a.length; i++) { prev = a[i] * k + prev * (1 - k); o[i] = prev; } return o; }
 function emaNullable(a, p) { const idx = [], vals = []; for (let i = 0; i < a.length; i++) if (a[i] != null) { idx.push(i); vals.push(a[i]); } const e = emaClean(vals, p), o = new Array(a.length).fill(null); for (let j = 0; j < idx.length; j++) if (e[j] != null) o[idx[j]] = e[j]; return o; }
@@ -322,11 +322,20 @@ const IND = {};
 function def(id, name, cat, pane, inputs, plots, calc, extra) { IND[id] = Object.assign({ id, name, cat, pane, inputs, plots, calc }, extra || {}); }
 def('sma','SMA','Moving Averages','main',[{k:'p',l:'Length',v:20}],[{k:'sma',l:'SMA',color:'#f0a020',width:1.5}],(c,p)=>({sma:smaClean(closesOf(c),p.p)}));
 def('ema','EMA','Moving Averages','main',[{k:'p',l:'Length',v:20}],[{k:'ema',l:'EMA',color:'#2f6bff',width:1.5}],(c,p)=>({ema:emaClean(closesOf(c),p.p)}));
+def('wma','WMA','Moving Averages','main',[{k:'p',l:'Length',v:20}],[{k:'wma',l:'WMA',color:'#ab47bc',width:1.5}],(c,p)=>{const a=closesOf(c),o=new Array(a.length).fill(null),n=p.p,den=n*(n+1)/2;for(let i=n-1;i<a.length;i++){let s=0;for(let j=0;j<n;j++)s+=a[i-n+1+j]*(j+1);o[i]=s/den;}return{wma:o};});
+def('hma','HMA','Moving Averages','main',[{k:'p',l:'Length',v:20}],[{k:'hma',l:'HMA',color:'#26c6da',width:1.5}],(c,p)=>{const a=closesOf(c),n=p.p;const wma=(arr,m)=>{const o=new Array(arr.length).fill(null),den=m*(m+1)/2;for(let i=m-1;i<arr.length;i++){let s=0;for(let j=0;j<m;j++)s+=arr[i-m+1+j]*(j+1);o[i]=s/den;}return o;};const half=wma(a,Math.max(1,Math.floor(n/2))),full=wma(a,n);const raw=a.map((_,i)=>half[i]!=null&&full[i]!=null?2*half[i]-full[i]:null);return{hma:wma(raw,Math.max(1,Math.round(Math.sqrt(n))))};});
+def('psar','Parabolic SAR','Trend','main',[{k:'s',l:'Step',v:0.02},{k:'m',l:'Max',v:0.2}],[{k:'psar',l:'PSAR',color:'#f0a020',width:1.5,type:'dots'}],(c,p)=>{const n=c.length,o=new Array(n).fill(null);if(n<2)return{psar:o};let bull=c[1].close>=c[0].close,af=p.s,ep=bull?c[1].high:c[1].low;let sar=bull?c[0].low:c[0].high;o[0]=sar;o[1]=sar;for(let i=2;i<n;i++){sar=sar+af*(ep-sar);if(bull){sar=Math.min(sar,c[i-1].low,c[i-2].low);if(c[i].low<sar){bull=false;sar=ep;ep=c[i].low;af=p.s;}else if(c[i].high>ep){ep=c[i].high;af=Math.min(af+p.s,p.m);}}else{sar=Math.max(sar,c[i-1].high,c[i-2].high);if(c[i].high>sar){bull=true;sar=ep;ep=c[i].high;af=p.s;}else if(c[i].low<ep){ep=c[i].low;af=Math.min(af+p.s,p.m);}}o[i]=sar;}return{psar:o};});
+def('bb','Bollinger Bands','Volatility','main',[{k:'p',l:'Length',v:20},{k:'m',l:'StdDev',v:2}],[{k:'mid',l:'Basis',color:'#f0a020',width:1.3},{k:'up',l:'Upper',color:'#5b8cff',width:1.3},{k:'lo',l:'Lower',color:'#5b8cff',width:1.3}],(c,p)=>{const a=closesOf(c),mid=smaClean(a,p.p),sd=stdev(a,p.p);return{mid,up:mid.map((v,i)=>v!=null?v+p.m*sd[i]:null),lo:mid.map((v,i)=>v!=null?v-p.m*sd[i]:null)};});
+def('keltner','Keltner Channels','Volatility','main',[{k:'p',l:'EMA',v:20},{k:'a',l:'ATR',v:10},{k:'m',l:'Mult',v:2}],[{k:'mid',l:'Middle',color:'#f0a020',width:1.3},{k:'up',l:'Upper',color:'#5b8cff',width:1.3},{k:'lo',l:'Lower',color:'#5b8cff',width:1.3}],(c,p)=>{const mid=emaClean(closesOf(c),p.p),atr=rma(trArr(c),p.a);return{mid,up:mid.map((v,i)=>v!=null&&atr[i]!=null?v+p.m*atr[i]:null),lo:mid.map((v,i)=>v!=null&&atr[i]!=null?v-p.m*atr[i]:null)};});
+def('atr','ATR','Volatility','new',[{k:'p',l:'Length',v:14}],[{k:'atr',l:'ATR',color:'#f0a020',width:1.5}],(c,p)=>({atr:rma(trArr(c),p.p)}));
 def('rsi','RSI','Oscillators','new',[{k:'p',l:'Length',v:14}],[{k:'rsi',l:'RSI',color:'#ab47bc',width:1.5}],(c,p)=>({rsi:rsiCalc(c,p.p)}),{levels:[30,70],min:0,max:100});
 def('macd','MACD','Momentum','new',[{k:'f',l:'Fast',v:12},{k:'s',l:'Slow',v:26},{k:'g',l:'Signal',v:9}],[{k:'macd',l:'MACD',color:'#2f6bff',width:1.5},{k:'sig',l:'Signal',color:'#f0a020',width:1.3},{k:'hist',l:'Histogram',type:'histogram',colorUp:'#26a69a',colorDown:'#ef5350'}],(c,p)=>{const a=closesOf(c),e1=emaClean(a,p.f),e2=emaClean(a,p.s);const macd=e1.map((v,i)=>v!=null&&e2[i]!=null?v-e2[i]:null);const sig=emaNullable(macd,p.g);return{macd,sig,hist:macd.map((v,i)=>v!=null&&sig[i]!=null?v-sig[i]:null)};});
-def('bb','Bollinger Bands','Volatility','main',[{k:'p',l:'Length',v:20},{k:'m',l:'StdDev',v:2}],[{k:'mid',l:'Basis',color:'#f0a020',width:1.3},{k:'up',l:'Upper',color:'#5b8cff',width:1.3},{k:'lo',l:'Lower',color:'#5b8cff',width:1.3}],(c,p)=>{const a=closesOf(c),mid=smaClean(a,p.p),sd=stdev(a,p.p);return{mid,up:mid.map((v,i)=>v!=null?v+p.m*sd[i]:null),lo:mid.map((v,i)=>v!=null?v-p.m*sd[i]:null)};});
-def('atr','ATR','Volatility','new',[{k:'p',l:'Length',v:14}],[{k:'atr',l:'ATR',color:'#f0a020',width:1.5}],(c,p)=>({atr:rma(trArr(c),p.p)}));
+def('stoch','Stochastic','Oscillators','new',[{k:'p',l:'%K',v:14},{k:'k',l:'K Smooth',v:3},{k:'d',l:'D Smooth',v:3}],[{k:'k',l:'%K',color:'#2f6bff',width:1.5},{k:'d',l:'%D',color:'#f0a020',width:1.3}],(c,p)=>{const n=c.length,raw=new Array(n).fill(null);for(let i=p.p-1;i<n;i++){let hh=-Infinity,ll=Infinity;for(let j=i-p.p+1;j<=i;j++){hh=Math.max(hh,c[j].high);ll=Math.min(ll,c[j].low);}raw[i]=hh===ll?50:100*(c[i].close-ll)/(hh-ll);}const k=smaNullable(raw,p.k);return{k,d:smaNullable(k,p.d)};},{levels:[20,80],min:0,max:100});
+def('cci','CCI','Oscillators','new',[{k:'p',l:'Length',v:20}],[{k:'cci',l:'CCI',color:'#26c6da',width:1.5}],(c,p)=>{const n=c.length,tp=c.map(x=>(x.high+x.low+x.close)/3),m=smaClean(tp,p.p),o=new Array(n).fill(null);for(let i=p.p-1;i<n;i++){let md=0;for(let j=i-p.p+1;j<=i;j++)md+=Math.abs(tp[j]-m[i]);md/=p.p;o[i]=md===0?0:(tp[i]-m[i])/(0.015*md);}return{cci:o};},{levels:[-100,100]});
+def('adx','ADX','Trend','new',[{k:'p',l:'Length',v:14}],[{k:'adx',l:'ADX',color:'#f0a020',width:1.8},{k:'pdi',l:'+DI',color:'#26a69a',width:1.2},{k:'mdi',l:'-DI',color:'#ef5350',width:1.2}],(c,p)=>{const n=c.length,plus=new Array(n).fill(0),minus=new Array(n).fill(0),tr=new Array(n).fill(0);for(let i=1;i<n;i++){const up=c[i].high-c[i-1].high,dn=c[i-1].low-c[i].low;plus[i]=(up>dn&&up>0)?up:0;minus[i]=(dn>up&&dn>0)?dn:0;tr[i]=Math.max(c[i].high-c[i].low,Math.abs(c[i].high-c[i-1].close),Math.abs(c[i].low-c[i-1].close));}const atr=rma(tr,p.p),sp=rma(plus,p.p),sm=rma(minus,p.p);const pdi=new Array(n).fill(null),mdi=new Array(n).fill(null),dx=new Array(n).fill(null);for(let i=0;i<n;i++){if(atr[i]&&sp[i]!=null&&sm[i]!=null){pdi[i]=100*sp[i]/atr[i];mdi[i]=100*sm[i]/atr[i];const s=pdi[i]+mdi[i];dx[i]=s===0?0:100*Math.abs(pdi[i]-mdi[i])/s;}}return{adx:rma(dx,p.p),pdi,mdi};},{levels:[25]});
 def('vol','Volume','Volume','new',[],[{k:'vol',l:'Volume',type:'histogram',colorUp:'#26a69a',colorDown:'#ef5350'}],c=>({vol:c.map(x=>x.volume||0)}),{isVolume:true});
+def('obv','OBV','Volume','new',[],[{k:'obv',l:'OBV',color:'#26c6da',width:1.5}],c=>{const o=new Array(c.length).fill(0);for(let i=1;i<c.length;i++)o[i]=o[i-1]+(c[i].close>c[i-1].close?c[i].volume:c[i].close<c[i-1].close?-c[i].volume:0);return{obv:o};});
+def('vwap','VWAP','Volume','main',[],[{k:'vwap',l:'VWAP',color:'#f0a020',width:1.6}],c=>{const o=new Array(c.length).fill(null);let pv=0,v=0,day=null;for(let i=0;i<c.length;i++){const d=Math.floor(c[i].time/86400);if(d!==day){day=d;pv=0;v=0;}const tp=(c[i].high+c[i].low+c[i].close)/3;pv+=tp*(c[i].volume||1);v+=(c[i].volume||1);o[i]=pv/v;}return{vwap:o};});
 def('supertrend','Supertrend','Trend','main',[{k:'p',l:'ATR',v:10},{k:'m',l:'Mult',v:3}],[{k:'st',l:'Supertrend',color:'#26a69a',width:2,colorFrom:'colors'}],(c,p)=>{const atr=rma(trArr(c),p.p),n=c.length;const up=new Array(n).fill(null),dn=new Array(n).fill(null),st=new Array(n).fill(null),col=new Array(n).fill(null);for(let i=0;i<n;i++){if(atr[i]==null)continue;const hl2=(c[i].high+c[i].low)/2;let bu=hl2+p.m*atr[i],bd=hl2-p.m*atr[i];if(i>0&&up[i-1]!=null){bu=(bu<up[i-1]||c[i-1].close>up[i-1])?bu:up[i-1];bd=(bd>dn[i-1]||c[i-1].close<dn[i-1])?bd:dn[i-1];}up[i]=bu;dn[i]=bd;if(i===0||st[i-1]==null)st[i]=bd;else if(st[i-1]===up[i-1])st[i]=c[i].close>up[i]?bd:bu;else st[i]=c[i].close<dn[i]?bu:bd;col[i]=st[i]===bd?'#26a69a':'#ef5350';}return{st,colors:col};});
 def('ichimoku','Ichimoku','Trend','main',[{k:'a',l:'Tenkan',v:9},{k:'b',l:'Kijun',v:26},{k:'c',l:'Senkou B',v:52}],[{k:'tenkan',l:'Tenkan',color:'#2f6bff',width:1.3},{k:'kijun',l:'Kijun',color:'#f0a020',width:1.3},{k:'sa',l:'Senkou A',color:'rgba(38,166,154,.9)',width:1},{k:'sb',l:'Senkou B',color:'rgba(239,83,80,.9)',width:1}],(c,p)=>{const n=c.length;const mid=len=>{const o=new Array(n).fill(null);for(let i=len-1;i<n;i++){let hh=-Infinity,ll=Infinity;for(let j=i-len+1;j<=i;j++){hh=Math.max(hh,c[j].high);ll=Math.min(ll,c[j].low);}o[i]=(hh+ll)/2;}return o;};const tenkan=mid(p.a),kijun=mid(p.b),sbRaw=mid(p.c),shift=p.b;const sa=new Array(n).fill(null),sb=new Array(n).fill(null);for(let i=shift;i<n;i++){if(tenkan[i-shift]!=null&&kijun[i-shift]!=null)sa[i]=(tenkan[i-shift]+kijun[i-shift])/2;sb[i]=sbRaw[i-shift];}return{tenkan,kijun,sa,sb};});
 function rebuildIndicators() { for (const s of indSeries) { try { chart.removeSeries(s); } catch (e) {} } indSeries = []; if (!state.candles.length) return; let paneIdx = 1; for (const inst of state.indicators) { const defn = IND[inst.id]; if (!defn) continue; const res = defn.calc(state.candles, inst.params); const pane = defn.pane === 'new' ? paneIdx++ : 0; for (const plot of defn.plots) { const arr = res[plot.k]; if (!arr) continue; const pcfg = inst.plots[plot.k] || {}; const type = (pcfg.type || plot.type) === 'histogram' ? LWC.HistogramSeries : LWC.LineSeries; const opts = { color: pcfg.color || plot.color || '#2f6bff', lineWidth: pcfg.width || plot.width || 1.5, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false }; if (type === LWC.HistogramSeries) { opts.priceFormat = { type: 'volume' }; delete opts.color; } const s = chart.addSeries(type, opts, pane); const out = []; for (let i = 0; i < arr.length && i < state.candles.length; i++) { const v = arr[i]; if (v == null || !isFinite(v)) continue; const pt = { time: state.candles[i].time, value: v }; if ((pcfg.type || plot.type) === 'histogram') pt.color = v >= 0 ? plot.colorUp : plot.colorDown; else if (plot.colorFrom && res[plot.colorFrom]) pt.color = res[plot.colorFrom][i] || plot.color; out.push(pt); } s.setData(out); if (inst.visible === false) s.applyOptions({ visible: false }); indSeries.push(s); if (defn.levels) for (const lv of defn.levels) s.createPriceLine({ price: lv, color: cssVar('--muted'), lineWidth: 1, lineStyle: LWC.LineStyle.Dotted, axisLabelVisible: false, title: '' }); } } const panes = chart.panes(); for (let i = 1; i < panes.length; i++) { try { panes[i].setHeight(120); } catch (e) {} } Draw.redraw(); AI.redraw(); }
@@ -335,474 +344,450 @@ function removeIndicator(u) { state.indicators = state.indicators.filter(i => i.
 function setIndicatorVisible(u, v) { const i = state.indicators.find(x => x.uid === u); if (!i) return; i.visible = v; rebuildIndicators(); App.saveChartState(); }
 
 /* ============================================================================
-   ★ AI MARKET INTELLIGENCE ENGINE ★
-   All detections are algorithmic analysis of OHLCV data. Nothing is fabricated.
-   Each object carries: evidence, confidence, status, layer, timeframe.
-   Click any AI object on the chart to open its Explanation Panel.
+   ★ AI ENGINE — REPAIRED ★
+   Recursion bug fixed (enable/run split). All modes now render.
+   Swing detection allows plateau ties. Trendlines relax to 2+ touches.
+   FVG/OB thresholds tuned. Dedup by (layer, kind, price, time).
+   Per-module try/catch with status tracking.
    ============================================================================ */
 const AI = (() => {
   const cfg = {
-    active: false,
-    mode: 'detection', // detection | autodraw | live | deep | educational
-    confidence: 0.55,
-    sensitivity: 3, // swing pivot lookback
-    modules: {
-      structure: true, liquidity: true, ict: true, trendlines: true,
-      sr: true, patterns: true, volume: true, divergence: true,
-      regime: true, sessions: true, fib: true, opportunities: true,
-    },
-    layers: {
-      structure: true, liquidity: true, ict: true, trendlines: true,
-      sr: true, patterns: true, volume: true, divergence: true,
-      fib: true, opportunities: true, sessions: true,
-    },
-    tz: 0, // UTC offset hours (0 = UTC)
+    active: false, mode: 'autodraw', confidence: 0.5, sensitivity: 3,
+    modules: { structure:true, trendlines:true, liquidity:true, ict:true, sr:true, patterns:true, volume:true, divergence:true, sessions:true, opportunities:true },
+    layers: { structure:true, trendlines:true, liquidity:true, ict:true, sr:true, patterns:true, volume:true, divergence:true, sessions:true, opportunities:true },
   };
-  const LAYER_COLORS = {
-    structure: '#2f6bff', liquidity: '#f0a020', ict: '#a855f7',
-    trendlines: '#26c6da', sr: '#ef5350', patterns: '#26a69a',
-    volume: '#ab47bc', divergence: '#fbbf24', fib: '#c084fc',
-    opportunities: '#10b981', sessions: '#06b6d4',
-  };
-  let series, results = [], lastAnalyzed = 0, analyzedSymbol = null, analyzedTf = null;
-  let liveTimer = null;
+  let series = null, results = [], moduleStats = {}, status = 'idle', statusMsg = 'Idle', liveTimer = null;
+  let analyzedSymbolId = null, analyzedTf = null, lastRunTs = 0;
 
   function setSeries(s) { series = s; redraw(); }
-  function paneRect() { const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight; let psW = 0, tsH = 0; try { psW = chart.priceScale('right').width(); } catch (e) {} try { tsH = chart.timeScale().height(); } catch (e) {} return { x: 0, y: 0, w: Math.max(10, w - psW), h: Math.max(10, h - tsH) }; }
-  function xy(pt) { if (!pt || !series) return null; const x = chart.timeScale().timeToCoordinate(pt.time); const y = series.priceToCoordinate(pt.price); if (x == null || y == null) return null; return { x, y }; }
-  function evPos(e) { const r = $('#chartArea').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-
-  /* ---------- DETECTION PRIMITIVES ---------- */
-  // 1. Swing points (pivot highs/lows) - LOCAL (not using future bars beyond `right`)
-  function findSwings(c, L = 3, R = 3) {
-    const o = [];
-    for (let i = L; i < c.length - R; i++) {
-      let hi = true, lo = true;
-      for (let j = i - L; j <= i + R; j++) { if (j === i) continue; if (c[j].high >= c[i].high) hi = false; if (c[j].low <= c[i].low) lo = false; }
-      if (hi) o.push({ i, time: c[i].time, price: c[i].high, kind: 'H' });
-      if (lo) o.push({ i, time: c[i].time, price: c[i].low, kind: 'L' });
+  function paneRect() { const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight; let psW=0, tsH=0; try{psW=chart.priceScale('right').width();}catch(e){} try{tsH=chart.timeScale().height();}catch(e){} return { x:0, y:0, w:Math.max(10,w-psW), h:Math.max(10,h-tsH) }; }
+  function xy(pt) { if (!pt || !series) return null; const x = chart.timeScale().timeToCoordinate(pt.time); const y = series.priceToCoordinate(pt.price); if (x==null || y==null) return null; return { x, y }; }
+  function evPos(e) { const r = $('#chartArea').getBoundingClientRect(); return { x:e.clientX-r.left, y:e.clientY-r.top }; }
+  function setStatus(s, msg) {
+    status = s; statusMsg = msg;
+    const el = $('#aiBannerText'); if (el) el.textContent = msg;
+    const banner = $('#aiBanner');
+    if (banner) { banner.classList.toggle('analyzing', s === 'analyzing'); banner.classList.toggle('error', s === 'error'); }
+  }
+  function updateStats() {
+    const el = $('#aiStats'); if (!el) return;
+    const counts = {}; for (const r of results) counts[r.layer] = (counts[r.layer] || 0) + 1;
+    let html = `<div class="stat-row"><span>Status:</span><b>${statusMsg}</b></div>`;
+    html += `<div class="stat-row"><span>Total detections:</span><b>${results.length}</b></div>`;
+    if (Object.keys(counts).length) {
+      html += `<div style="margin-top:6px;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">By layer</div>`;
+      for (const [k, v] of Object.entries(counts)) html += `<div class="stat-row"><span>· ${k}</span><b>${v}</b></div>`;
     }
-    return o;
+    if (Object.keys(moduleStats).length) {
+      html += `<div style="margin-top:6px;font-size:9.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Modules</div>`;
+      for (const [k, s] of Object.entries(moduleStats)) {
+        if (s.skipped) html += `<div class="stat-row"><span>· ${k}</span><span class="skipped">skipped</span></div>`;
+        else if (s.error) html += `<div class="stat-row"><span>· ${k}</span><span class="err">${esc(s.error.slice(0, 30))}</span></div>`;
+        else html += `<div class="stat-row"><span>· ${k}</span><b>${s.count}</b></div>`;
+      }
+    }
+    el.innerHTML = html;
+    // Summary overlay (right side)
+    const sum = $('#aiSummary');
+    if (cfg.active && results.length) {
+      sum.classList.add('on');
+      let sh = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI</span><b>${results.length}</b></div>`;
+      for (const [l, c] of Object.entries(counts)) sh += `<div class="row"><span>${l}</span><b>${c}</b></div>`;
+      sum.innerHTML = sh;
+    } else sum.classList.remove('on');
   }
 
-  // 2. Market structure classification
-  function analyzeStructure(c, sw) {
-    const highs = sw.filter(s => s.kind === 'H');
-    const lows = sw.filter(s => s.kind === 'L');
-    const labels = [];
-    for (let i = 1; i < highs.length; i++) labels.push({ ...highs[i], label: highs[i].price > highs[i - 1].price ? 'HH' : 'LH' });
-    for (let i = 1; i < lows.length; i++) labels.push({ ...lows[i], label: lows[i].price > lows[i - 1].price ? 'HL' : 'LL' });
-    labels.sort((a, b) => a.time - b.time);
-    // BOS / CHoCH: bar close beyond prior swing point
-    const events = [];
-    const lastHigh = { price: null, time: null }, lastLow = { price: null, time: null };
-    for (const s of sw) { if (s.kind === 'H') { lastHigh.price = s.price; lastHigh.time = s.time; } else { lastLow.price = s.price; lastLow.time = s.time; } }
-    let trend = 'neutral';
-    const sortedSw = sw.slice().sort((a, b) => a.i - b.i);
-    let activeHigh = null, activeLow = null;
-    for (const s of sortedSw) {
-      if (s.kind === 'H') { if (activeHigh && s.price > activeHigh.price && trend !== 'bull') { /* break */ } activeHigh = s; }
-      if (s.kind === 'L') { if (activeLow && s.price < activeLow.price && trend !== 'bear') { } activeLow = s; }
-    }
-    // Simpler BOS: scan bars for close beyond previous swing (tracked in sw order)
-    const allSwSorted = sw.slice().sort((a, b) => a.i - b.i);
-    for (let i = 0; i < c.length; i++) {
-      // find most recent swing before bar i
-      let pH = null, pL = null;
-      for (let k = allSwSorted.length - 1; k >= 0; k--) { const s = allSwSorted[k]; if (s.i >= i) continue; if (s.kind === 'H' && !pH) pH = s; if (s.kind === 'L' && !pL) pL = s; if (pH && pL) break; }
-      if (pH && c[i].close > pH.price && c[i - 1].close <= pH.price) {
-        const ev = { bar: i, time: c[i].time, price: pH.price, dir: 'bull', swing: pH };
-        if (trend === 'bull') ev.type = 'BOS'; else ev.type = 'CHoCH';
-        events.push(ev); trend = 'bull';
+  /* ===== SWING DETECTION (plateau-tolerant) ===== */
+  function findSwings(c, L, R) {
+    const raw = [];
+    for (let i = L; i < c.length - R; i++) {
+      let hi = true, lo = true;
+      for (let j = i - L; j <= i + R; j++) {
+        if (j === i) continue;
+        if (c[j].high > c[i].high) hi = false;
+        if (c[j].low < c[i].low) lo = false;
       }
-      if (pL && c[i].close < pL.price && c[i - 1].close >= pL.price) {
-        const ev = { bar: i, time: c[i].time, price: pL.price, dir: 'bear', swing: pL };
-        if (trend === 'bear') ev.type = 'BOS'; else ev.type = 'CHoCH';
-        events.push(ev); trend = 'bear';
+      if (hi) raw.push({ i, time:c[i].time, price:c[i].high, kind:'H' });
+      if (lo) raw.push({ i, time:c[i].time, price:c[i].low, kind:'L' });
+    }
+    const out = [];
+    for (const s of raw) {
+      const prev = out[out.length - 1];
+      if (prev && prev.kind === s.kind && s.i - prev.i <= 3 && Math.abs(prev.price - s.price) / prev.price < 0.001) continue;
+      out.push(s);
+    }
+    return out;
+  }
+
+  /* ===== MARKET STRUCTURE ===== */
+  function analyzeStructure(c, sw) {
+    const labels = [], events = [];
+    const highSw = sw.filter(s => s.kind === 'H').slice(-30);
+    const lowSw = sw.filter(s => s.kind === 'L').slice(-30);
+    for (let i = 1; i < highSw.length; i++) labels.push({ ...highSw[i], label: highSw[i].price > highSw[i-1].price ? 'HH' : 'LH' });
+    for (let i = 1; i < lowSw.length; i++) labels.push({ ...lowSw[i], label: lowSw[i].price > lowSw[i-1].price ? 'HL' : 'LL' });
+    labels.sort((a, b) => a.i - b.i);
+    // BOS/CHoCH scan
+    let trend = 'neutral';
+    const swSorted = sw.slice().sort((a, b) => a.i - b.i);
+    const lastBreakSwingTime = { bull: 0, bear: 0 };
+    for (let i = 1; i < c.length; i++) {
+      let prevH = null, prevL = null;
+      for (let k = swSorted.length - 1; k >= 0; k--) {
+        const s = swSorted[k]; if (s.i >= i) continue;
+        if (s.kind === 'H' && !prevH) prevH = s;
+        if (s.kind === 'L' && !prevL) prevL = s;
+        if (prevH && prevL) break;
+      }
+      if (prevH && prevH.time !== lastBreakSwingTime.bull && c[i].close > prevH.price && c[i-1].close <= prevH.price) {
+        const type = trend === 'bull' ? 'BOS' : 'CHoCH';
+        events.push({ bar:i, time:c[i].time, price:prevH.price, dir:'bull', type, swingTime:prevH.time });
+        trend = 'bull'; lastBreakSwingTime.bull = prevH.time;
+      }
+      if (prevL && prevL.time !== lastBreakSwingTime.bear && c[i].close < prevL.price && c[i-1].close >= prevL.price) {
+        const type = trend === 'bear' ? 'BOS' : 'CHoCH';
+        events.push({ bar:i, time:c[i].time, price:prevL.price, dir:'bear', type, swingTime:prevL.time });
+        trend = 'bear'; lastBreakSwingTime.bear = prevL.time;
       }
     }
     return { labels, events, trend };
   }
 
-  // 3. Fair Value Gaps (3-candle imbalance)
+  /* ===== FVG ===== */
   function findFVGs(c) {
     const out = [];
     for (let i = 2; i < c.length; i++) {
-      if (c[i].low > c[i - 2].high + (c[i].high - c[i].low) * 0.05) out.push({ kind: 'bull', time1: c[i - 2].time, time2: c[i].time, price1: c[i - 2].high, price2: c[i].low, bar: i, filled: false });
-      if (c[i].high < c[i - 2].low - (c[i].high - c[i].low) * 0.05) out.push({ kind: 'bear', time1: c[i - 2].time, time2: c[i].time, price1: c[i].high, price2: c[i - 2].low, bar: i, filled: false });
+      const a = c[i-2], b = c[i];
+      const ref = Math.max(a.high - a.low, b.high - b.low) || (a.high * 0.001);
+      if (b.low > a.high + ref * 0.15) out.push({ kind:'bull', time1:a.time, price1:a.high, price2:b.low, bar:i, filled:false, size:b.low - a.high });
+      if (b.high < a.low - ref * 0.15) out.push({ kind:'bear', time1:a.time, price1:b.high, price2:a.low, bar:i, filled:false, size:a.low - b.high });
     }
-    // Mark filled
     for (const f of out) {
       for (let j = f.bar + 1; j < c.length; j++) {
         if (f.kind === 'bull' && c[j].low <= f.price1) { f.filled = true; f.fillBar = j; break; }
         if (f.kind === 'bear' && c[j].high >= f.price2) { f.filled = true; f.fillBar = j; break; }
       }
     }
-    return out.filter(f => !f.filled || (c.length - f.bar) < 20);
+    return out;
   }
 
-  // 4. Order Blocks (last opposite candle before displacement that created an FVG)
+  /* ===== ORDER BLOCKS ===== */
   function findOrderBlocks(c, fvgs) {
     const out = [];
     for (const f of fvgs) {
       let found = null;
-      for (let i = f.bar - 1; i >= Math.max(0, f.bar - 8); i--) {
+      for (let i = f.bar - 1; i >= Math.max(0, f.bar - 12); i--) {
+        const body = Math.abs(c[i].close - c[i].open);
+        const range = c[i].high - c[i].low;
+        if (range === 0 || body / range < 0.3) continue;
         if (f.kind === 'bull' && c[i].close < c[i].open) { found = i; break; }
         if (f.kind === 'bear' && c[i].close > c[i].open) { found = i; break; }
       }
       if (found == null) continue;
-      const body = Math.abs(c[found].close - c[found].open);
-      const range = c[found].high - c[found].low;
-      if (range > 0 && body / range < 0.15) continue; // too small body
-      out.push({ kind: f.kind, time1: c[found].time, price1: c[found].low, price2: c[found].high, origin: found, fvg: f, mitigated: false });
+      out.push({ kind:f.kind, time1:c[found].time, price1:c[found].low, price2:c[found].high, origin:found, fvg:f, mitigated:false });
     }
-    // Check mitigation
-    for (const ob of out) for (let i = ob.origin + 1; i < c.length; i++) { if (ob.kind === 'bull' && c[i].low <= ob.price1) { ob.mitigated = true; break; } if (ob.kind === 'bear' && c[i].high >= ob.price2) { ob.mitigated = true; break; } }
-    return out.filter(o => !o.mitigated || (c.length - o.origin) < 30);
+    for (const ob of out) {
+      for (let i = ob.origin + 1; i < c.length; i++) {
+        if (ob.kind === 'bull' && c[i].low <= ob.price1) { ob.mitigated = true; break; }
+        if (ob.kind === 'bear' && c[i].high >= ob.price2) { ob.mitigated = true; break; }
+      }
+    }
+    const seen = [];
+    for (const ob of out) {
+      const dup = seen.find(s => s.kind === ob.kind && Math.abs(s.price1 - ob.price1) / ob.price1 < 0.001 && Math.abs(s.price2 - ob.price2) / ob.price2 < 0.001);
+      if (!dup) seen.push(ob);
+    }
+    return seen;
   }
 
-  // 5. Liquidity: equal highs/lows, PDH/PDL, session H/L
+  /* ===== LIQUIDITY ===== */
   function findLiquidity(c, sw) {
     const out = [];
-    const highs = sw.filter(s => s.kind === 'H'), lows = sw.filter(s => s.kind === 'L');
-    // Equal highs/lows (within 0.1% tolerance)
-    for (let i = 0; i < highs.length; i++) for (let j = i + 1; j < highs.length; j++) {
-      if (Math.abs(highs[i].price - highs[j].price) / highs[i].price < 0.001) {
-        out.push({ kind: 'EQH', time1: highs[i].time, time2: highs[j].time, price: (highs[i].price + highs[j].price) / 2, i1: highs[i].i, i2: highs[j].i, layer: 'liquidity' });
+    const highs = sw.filter(s => s.kind === 'H');
+    const lows = sw.filter(s => s.kind === 'L');
+    for (let i = 0; i < highs.length; i++) {
+      for (let j = i + 1; j < highs.length; j++) {
+        if (highs[j].i - highs[i].i > 200) continue;
+        if (Math.abs(highs[i].price - highs[j].price) / highs[i].price < 0.0015) {
+          out.push({ kind:'EQH', time1:highs[i].time, time2:highs[j].time, price:(highs[i].price + highs[j].price) / 2, i1:highs[i].i, i2:highs[j].i });
+        }
       }
     }
-    for (let i = 0; i < lows.length; i++) for (let j = i + 1; j < lows.length; j++) {
-      if (Math.abs(lows[i].price - lows[j].price) / lows[i].price < 0.001) {
-        out.push({ kind: 'EQL', time1: lows[i].time, time2: lows[j].time, price: (lows[i].price + lows[j].price) / 2, i1: lows[i].i, i2: lows[j].i, layer: 'liquidity' });
+    for (let i = 0; i < lows.length; i++) {
+      for (let j = i + 1; j < lows.length; j++) {
+        if (lows[j].i - lows[i].i > 200) continue;
+        if (Math.abs(lows[i].price - lows[j].price) / lows[i].price < 0.0015) {
+          out.push({ kind:'EQL', time1:lows[i].time, time2:lows[j].time, price:(lows[i].price + lows[j].price) / 2, i1:lows[i].i, i2:lows[j].i });
+        }
       }
     }
-    // PDH / PDL
     const byDay = new Map();
-    for (const b of c) { const d = Math.floor((b.time + cfg.tz * 3600) / 86400); if (!byDay.has(d)) byDay.set(d, { h: b.high, l: b.low, ts: b.time }); else { const x = byDay.get(d); x.h = Math.max(x.h, b.high); x.l = Math.min(x.l, b.low); } }
+    for (const b of c) {
+      const d = Math.floor(b.time / 86400);
+      if (!byDay.has(d)) byDay.set(d, { h:b.high, l:b.low });
+      else { const x = byDay.get(d); x.h = Math.max(x.h, b.high); x.l = Math.min(x.l, b.low); }
+    }
     const days = [...byDay.keys()].sort((a, b) => a - b);
-    const lastDay = days[days.length - 2];
-    if (lastDay != null) { const p = byDay.get(lastDay); out.push({ kind: 'PDH', price: p.h, time: c[c.length - 1].time, layer: 'liquidity' }); out.push({ kind: 'PDL', price: p.l, time: c[c.length - 1].time, layer: 'liquidity' }); }
-    // Session highs/lows (Asia 0-8, London 7-16, NY 12-21 UTC)
-    const sessions = [{ name: 'Asia', start: 0, end: 8 }, { name: 'London', start: 7, end: 16 }, { name: 'NY', start: 12, end: 21 }];
-    const lastDayTs = days[days.length - 1] * 86400;
-    for (const s of sessions) {
-      let hi = -Infinity, lo = Infinity, hiT = null, loT = null;
-      for (const b of c) { const h = ((b.time + cfg.tz * 3600) % 86400) / 3600; if (b.time + cfg.tz * 3600 >= lastDayTs && h >= s.start && h < s.end) { if (b.high > hi) { hi = b.high; hiT = b.time; } if (b.low < lo) { lo = b.low; loT = b.time; } } }
-      if (hi > -Infinity) out.push({ kind: `${s.name}-High`, price: hi, time: hiT, layer: 'liquidity', session: s.name });
-      if (lo < Infinity) out.push({ kind: `${s.name}-Low`, price: lo, time: loT, layer: 'liquidity', session: s.name });
+    if (days.length >= 2) {
+      const prev = byDay.get(days[days.length - 2]);
+      out.push({ kind:'PDH', price:prev.h, time:c[c.length-1].time });
+      out.push({ kind:'PDL', price:prev.l, time:c[c.length-1].time });
     }
     return out;
   }
 
-  // 6. Trendlines: fit through pairs of swing points, count touches
+  /* ===== TRENDLINES (relaxed) ===== */
   function findTrendlines(c, sw) {
     const out = [];
-    const highs = sw.filter(s => s.kind === 'H').slice(-12);
-    const lows = sw.filter(s => s.kind === 'L').slice(-12);
+    const highs = sw.filter(s => s.kind === 'H').slice(-20);
+    const lows = sw.filter(s => s.kind === 'L').slice(-20);
     for (const [list, kind] of [[highs, 'resistance'], [lows, 'support']]) {
-      for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
-        const p1 = list[i], p2 = list[j]; if (p2.i - p1.i < 4) continue;
-        const slope = (p2.price - p1.price) / (p2.time - p1.time);
-        let touches = 2;
-        for (const s of list) { if (s.i === p1.i || s.i === p2.i) continue; const expected = p1.price + slope * (s.time - p1.time); if (Math.abs(s.price - expected) / s.price < 0.0015) touches++; }
-        if (touches >= 3) out.push({ kind, p1, p2, slope, touches, strength: touches });
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const p1 = list[i], p2 = list[j];
+          if (p2.i - p1.i < 5) continue;
+          const slope = (p2.price - p1.price) / (p2.time - p1.time);
+          let touches = 2;
+          for (const s of list) {
+            if (s.i === p1.i || s.i === p2.i) continue;
+            const expected = p1.price + slope * (s.time - p1.time);
+            if (Math.abs(s.price - expected) / (s.price || 1) < 0.002) touches++;
+          }
+          out.push({ kind, p1, p2, slope, touches, confidence: clamp(touches / 5, 0.4, 0.95) });
+        }
       }
     }
-    // Dedup similar lines, keep strongest
     out.sort((a, b) => b.touches - a.touches);
     const kept = [];
     for (const l of out) {
-      const dup = kept.find(k => k.kind === l.kind && Math.abs(k.slope - l.slope) / (Math.abs(l.slope) + 1e-9) < 0.001 && Math.abs(k.p1.price - l.p1.price) / l.p1.price < 0.002);
+      if (kept.length >= 6) break;
+      const dup = kept.find(k => k.kind === l.kind &&
+        Math.abs(k.slope - l.slope) / (Math.abs(l.slope) + 1e-9) < 0.001 &&
+        Math.abs(k.p1.price - l.p1.price) / (l.p1.price + 1e-9) < 0.002);
       if (!dup) kept.push(l);
-      if (kept.length >= 8) break;
     }
     return kept;
   }
 
-  // 7. Support/Resistance zones: cluster swing points by price proximity
+  /* ===== S/R ZONES ===== */
   function findSRZones(c, sw) {
     const out = [];
-    const pts = sw.slice(-30);
+    const pts = sw.slice(-40);
     const clusters = [];
     for (const p of pts) {
       let found = null;
-      for (const cl of clusters) { if (Math.abs(cl.price - p.price) / cl.price < 0.003) { found = cl; break; } }
+      for (const cl of clusters) if (Math.abs(cl.price - p.price) / cl.price < 0.003) { found = cl; break; }
       if (found) { found.price = (found.price * found.count + p.price) / (found.count + 1); found.count++; found.times.push(p.time); }
-      else clusters.push({ price: p.price, count: 1, times: [p.time], kind: p.kind });
+      else clusters.push({ price:p.price, count:1, times:[p.time], kind:p.kind });
     }
     for (const cl of clusters) {
-      if (cl.count >= 2) out.push({ price: cl.price, count: cl.count, time1: Math.min(...cl.times), time2: Math.max(...cl.times), kind: cl.kind === 'H' ? 'resistance' : 'support' });
+      if (cl.count >= 2) out.push({ price:cl.price, count:cl.count, time1:Math.min(...cl.times), time2:Math.max(...cl.times), kind:cl.kind === 'H' ? 'resistance' : 'support' });
     }
     return out.sort((a, b) => b.count - a.count).slice(0, 6);
   }
 
-  // 8. Volume Profile (fixed-range over last N bars)
+  /* ===== VOLUME PROFILE ===== */
   function volumeProfile(c, bins = 24) {
     if (c.length < 20) return null;
     const slice = c.slice(-200);
     const hi = Math.max(...slice.map(x => x.high)), lo = Math.min(...slice.map(x => x.low));
+    if (hi === lo) return null;
     const step = (hi - lo) / bins;
     const vols = new Array(bins).fill(0);
     for (const b of slice) { const idx = clamp(Math.floor((b.close - lo) / step), 0, bins - 1); vols[idx] += b.volume || 1; }
     const totalV = vols.reduce((a, v) => a + v, 0);
-    const sorted = vols.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v);
-    const pocIdx = sorted[0].i;
-    // Value area = top 70% of volume
-    let accumulated = 0, vahIdx = pocIdx, valIdx = pocIdx;
-    const vaTarget = totalV * 0.7;
-    accumulated = vols[pocIdx];
-    while (accumulated < vaTarget) {
-      const up = vahIdx + 1 < bins ? vols[vahIdx + 1] : -1, dn = valIdx - 1 >= 0 ? vols[valIdx - 1] : -1;
+    if (!totalV) return null;
+    const pocIdx = vols.indexOf(Math.max(...vols));
+    let va = vols[pocIdx], vahIdx = pocIdx, valIdx = pocIdx;
+    const target = totalV * 0.7;
+    while (va < target) {
+      const up = vahIdx + 1 < bins ? vols[vahIdx + 1] : -1;
+      const dn = valIdx - 1 >= 0 ? vols[valIdx - 1] : -1;
       if (up < 0 && dn < 0) break;
-      if (up >= dn) { vahIdx++; accumulated += up; } else { valIdx--; accumulated += dn; }
+      if (up >= dn) { vahIdx++; va += up; } else { valIdx--; va += dn; }
     }
-    return { lo, hi, step, bins, vols, poc: lo + step * (pocIdx + 0.5), vah: lo + step * (vahIdx + 1), val: lo + step * valIdx, totalV };
+    return { poc:lo + step * (pocIdx + 0.5), vah:lo + step * (vahIdx + 1), val:lo + step * valIdx };
   }
 
-  // 9. Regime classification
-  function classifyRegime(c) {
-    if (c.length < 50) return { regime: 'unknown', confidence: 0 };
-    const atr = rma(trArr(c), 14);
-    const atrPct = atr[atr.length - 1] / c[c.length - 1].close;
-    const closes = closesOf(c);
-    const ret20 = (closes[closes.length - 1] - closes[closes.length - 21]) / closes[closes.length - 21];
-    const sd20 = stdev(closes.slice(-20), 20)[19] / closes[closes.length - 1];
-    const trendScore = Math.abs(ret20) / (atrPct * Math.sqrt(20) + 1e-9);
-    if (trendScore > 1.2) return { regime: ret20 > 0 ? 'trending-up' : 'trending-down', confidence: clamp(trendScore / 2, 0.5, 0.95), atrPct, ret20 };
-    if (atrPct > 0.04) return { regime: 'high-volatility', confidence: 0.7, atrPct };
-    if (atrPct < 0.008) return { regime: 'low-volatility', confidence: 0.7, atrPct };
-    return { regime: 'ranging', confidence: 0.6, atrPct };
-  }
-
-  // 10. RSI divergence detection
+  /* ===== DIVERGENCE ===== */
   function detectDivergence(c, sw) {
     const out = [];
     const rsi = rsiCalc(c, 14);
+    const highs = sw.filter(s => s.kind === 'H').slice(-10);
+    const lows = sw.filter(s => s.kind === 'L').slice(-10);
+    for (let i = 1; i < highs.length; i++) {
+      const p1 = highs[i-1], p2 = highs[i];
+      if (rsi[p1.i] == null || rsi[p2.i] == null) continue;
+      if (p2.price > p1.price && rsi[p2.i] < rsi[p1.i] && rsi[p1.i] > 55) out.push({ kind:'reg-bear', time1:p1.time, price1:p1.price, time2:p2.time, price2:p2.price, rsi1:rsi[p1.i], rsi2:rsi[p2.i] });
+    }
+    for (let i = 1; i < lows.length; i++) {
+      const p1 = lows[i-1], p2 = lows[i];
+      if (rsi[p1.i] == null || rsi[p2.i] == null) continue;
+      if (p2.price < p1.price && rsi[p2.i] > rsi[p1.i] && rsi[p1.i] < 45) out.push({ kind:'reg-bull', time1:p1.time, price1:p1.price, time2:p2.time, price2:p2.price, rsi1:rsi[p1.i], rsi2:rsi[p2.i] });
+    }
+    return out;
+  }
+
+  /* ===== PATTERNS ===== */
+  function detectPatterns(c, sw) {
+    const out = [];
     const highs = sw.filter(s => s.kind === 'H').slice(-8);
     const lows = sw.filter(s => s.kind === 'L').slice(-8);
     for (let i = 1; i < highs.length; i++) {
-      const p1 = highs[i - 1], p2 = highs[i];
-      if (p2.price > p1.price && rsi[p2.i] < rsi[p1.i] && rsi[p1.i] > 60) out.push({ kind: 'regular-bearish', time1: p1.time, price1: p1.price, time2: p2.time, price2: p2.price, rsi1: rsi[p1.i], rsi2: rsi[p2.i], dir: 'bear' });
-      if (p2.price < p1.price && rsi[p2.i] > rsi[p1.i] && rsi[p1.i] < 40) out.push({ kind: 'hidden-bearish', time1: p1.time, price1: p1.price, time2: p2.time, price2: p2.price, rsi1: rsi[p1.i], rsi2: rsi[p2.i], dir: 'bear' });
+      const a = highs[i-1], b = highs[i];
+      if (Math.abs(a.price - b.price) / a.price < 0.008) {
+        let valley = Infinity, vTime = null;
+        for (const l of lows) if (l.time > a.time && l.time < b.time && l.price < valley) { valley = l.price; vTime = l.time; }
+        if (vTime != null) out.push({ kind:'double-top', a, b, valley, valleyTime:vTime });
+      }
     }
     for (let i = 1; i < lows.length; i++) {
-      const p1 = lows[i - 1], p2 = lows[i];
-      if (p2.price < p1.price && rsi[p2.i] > rsi[p1.i] && rsi[p1.i] < 40) out.push({ kind: 'regular-bullish', time1: p1.time, price1: p1.price, time2: p2.time, price2: p2.price, rsi1: rsi[p1.i], rsi2: rsi[p2.i], dir: 'bull' });
-      if (p2.price > p1.price && rsi[p2.i] < rsi[p1.i] && rsi[p1.i] > 60) out.push({ kind: 'hidden-bullish', time1: p1.time, price1: p1.price, time2: p2.time, price2: p2.price, rsi1: rsi[p1.i], rsi2: rsi[p2.i], dir: 'bull' });
+      const a = lows[i-1], b = lows[i];
+      if (Math.abs(a.price - b.price) / a.price < 0.008) {
+        let peak = -Infinity, pTime = null;
+        for (const h of highs) if (h.time > a.time && h.time < b.time && h.price > peak) { peak = h.price; pTime = h.time; }
+        if (pTime != null) out.push({ kind:'double-bottom', a, b, peak, peakTime:pTime });
+      }
+    }
+    for (let i = 2; i < highs.length; i++) {
+      const l = highs[i-2], h = highs[i-1], r = highs[i];
+      if (h.price > l.price && h.price > r.price && Math.abs(l.price - r.price) / l.price < 0.015) out.push({ kind:'hs', l, h, r });
+    }
+    for (let i = 2; i < lows.length; i++) {
+      const l = lows[i-2], h = lows[i-1], r = lows[i];
+      if (h.price < l.price && h.price < r.price && Math.abs(l.price - r.price) / l.price < 0.015) out.push({ kind:'ihs', l, h, r });
     }
     return out;
   }
 
-  // 11. Basic patterns (double top/bottom, H&S via swing geometry)
-  function detectPatterns(c, sw) {
-    const out = [];
-    const hs = sw.filter(s => s.kind === 'H').slice(-6), ls = sw.filter(s => s.kind === 'L').slice(-6);
-    // Double top: two highs near-same level with a valley between
-    for (let i = 1; i < hs.length; i++) {
-      const a = hs[i - 1], b = hs[i];
-      if (Math.abs(a.price - b.price) / a.price < 0.01) {
-        let valley = Infinity, vIdx = null;
-        for (const l of ls) { if (l.time > a.time && l.time < b.time && l.price < valley) { valley = l.price; vIdx = l.i; } }
-        if (vIdx != null) out.push({ kind: 'double-top', a, b, valley, confidence: 0.7 });
-      }
-    }
-    for (let i = 1; i < ls.length; i++) {
-      const a = ls[i - 1], b = ls[i];
-      if (Math.abs(a.price - b.price) / a.price < 0.01) {
-        let peak = -Infinity, pIdx = null;
-        for (const h of hs) { if (h.time > a.time && h.time < b.time && h.price > peak) { peak = h.price; pIdx = h.i; } }
-        if (pIdx != null) out.push({ kind: 'double-bottom', a, b, peak, confidence: 0.7 });
-      }
-    }
-    // Head & Shoulders: 3 highs with middle highest and shoulders near-same level
-    for (let i = 2; i < hs.length; i++) {
-      const ls_ = hs[i - 2], hd = hs[i - 1], rs = hs[i];
-      if (hd.price > ls_.price && hd.price > rs.price && Math.abs(ls_.price - rs.price) / ls_.price < 0.02) {
-        out.push({ kind: 'head-shoulders', ls: ls_, hd, rs, confidence: 0.65 });
-      }
-    }
-    return out;
-  }
-
-  // 12. False breakout / liquidity sweep detection
-  function detectSweeps(c, sw) {
-    const out = [];
-    const highs = sw.filter(s => s.kind === 'H'), lows = sw.filter(s => s.kind === 'L');
-    for (let i = 1; i < c.length; i++) {
-      const bar = c[i], prev = c[i - 1];
-      // Wick sweep of a prior swing high, close back below = bear trap
-      for (const h of highs) {
-        if (h.i >= i) break;
-        if (bar.high > h.price && bar.close < h.price && prev.close < h.price) { out.push({ kind: 'sweep-high', bar: i, time: bar.time, price: h.price, wickTop: bar.high, dir: 'bear', confidence: 0.65 }); break; }
-      }
-      for (const l of lows) {
-        if (l.i >= i) break;
-        if (bar.low < l.price && bar.close > l.price && prev.close > l.price) { out.push({ kind: 'sweep-low', bar: i, time: bar.time, price: l.price, wickBottom: bar.low, dir: 'bull', confidence: 0.65 }); break; }
-      }
-    }
-    return out.slice(-10);
-  }
-
-  // 13. Opportunity generator - combines signals
-  function generateOpportunities(c, struct, liq, ict, regime, patterns) {
-    const out = [];
-    const last = c[c.length - 1];
-    const atr = rma(trArr(c), 14)[c.length - 1] || last.close * 0.01;
-    // Long opportunity: bullish BOS + bullish OB or FVG still unfilled
-    const recentBOS = struct.events.slice(-3).find(e => e.dir === 'bull' && (c.length - e.bar) < 40);
-    const bullOB = ict.obs.find(o => o.kind === 'bull' && !o.mitigated);
-    const bullFVG = ict.fvgs.find(f => f.kind === 'bull' && !f.filled);
-    if (recentBOS && (bullOB || bullFVG) && regime.regime !== 'high-volatility') {
-      const entry = bullOB ? (bullOB.price1 + bullOB.price2) / 2 : (bullFVG.price1 + bullFVG.price2) / 2;
-      const stop = entry - atr * 1.5;
-      const target = entry + atr * 3;
-      out.push({
-        dir: 'long', symbol: state.symbol.name, tf: state.timeframe,
-        entry, stop, target,
-        rr: (target - entry) / (entry - stop),
-        status: 'developing', confidence: 0.68,
-        evidence: ['Recent bullish BOS confirms structure shift',
-          bullOB ? 'Unmitigated bullish order block at entry zone' : 'Unfilled bullish FVG provides support',
-          `Regime: ${regime.regime} (confidence ${(regime.confidence * 100).toFixed(0)}%)`],
-        conflicts: [regime.regime === 'high-volatility' ? 'High volatility regime increases noise risk' : null].filter(Boolean),
-      });
-    }
-    const recentBear = struct.events.slice(-3).find(e => e.dir === 'bear' && (c.length - e.bar) < 40);
-    const bearOB = ict.obs.find(o => o.kind === 'bear' && !o.mitigated);
-    const bearFVG = ict.fvgs.find(f => f.kind === 'bear' && !f.filled);
-    if (recentBear && (bearOB || bearFVG) && regime.regime !== 'high-volatility') {
-      const entry = bearOB ? (bearOB.price1 + bearOB.price2) / 2 : (bearFVG.price1 + bearFVG.price2) / 2;
-      const stop = entry + atr * 1.5;
-      const target = entry - atr * 3;
-      out.push({
-        dir: 'short', symbol: state.symbol.name, tf: state.timeframe,
-        entry, stop, target, rr: (entry - target) / (stop - entry), status: 'developing', confidence: 0.66,
-        evidence: ['Recent bearish BOS confirms structure shift', bearOB ? 'Unmitigated bearish order block at entry zone' : 'Unfilled bearish FVG provides resistance', `Regime: ${regime.regime}`],
-        conflicts: [],
-      });
-    }
-    return out;
-  }
-
-  // 14. Historical backtest (limited - only tests prior detections forward)
-  function backtest(detections) {
-    if (!detections.length || state.candles.length < 50) return { wins: 0, losses: 0, tested: 0, rr: 0 };
-    let wins = 0, losses = 0, tested = 0, totalRR = 0;
-    for (const d of detections) {
-      if (!d.target || !d.stop || !d.entry) continue;
-      const startBar = state.candles.findIndex(b => b.time === d.time);
-      if (startBar < 0 || startBar > state.candles.length - 10) continue;
-      tested++;
-      let hitTarget = false, hitStop = false;
-      for (let i = startBar + 1; i < Math.min(startBar + 50, state.candles.length); i++) {
-        const b = state.candles[i];
-        if (d.dir === 'long') { if (b.low <= d.stop) { hitStop = true; break; } if (b.high >= d.target) { hitTarget = true; break; } }
-        else { if (b.high >= d.stop) { hitStop = true; break; } if (b.low <= d.target) { hitTarget = true; break; } }
-      }
-      if (hitTarget) { wins++; totalRR += d.rr || 0; } else if (hitStop) losses++;
-    }
-    return { wins, losses, tested, wr: tested ? (wins / tested * 100).toFixed(0) : '—', avgR: tested ? (totalRR / tested).toFixed(2) : '—' };
-  }
-
-  /* ---------- MASTER ANALYZE ---------- */
+  /* ===== MASTER ANALYZE ===== */
   function analyze() {
-    if (!state.candles.length) return [];
     const c = state.candles;
-    const L = cfg.sensitivity, R = cfg.sensitivity;
-    const sw = findSwings(c, L, R);
-    const objects = [];
+    const out = [];
+    moduleStats = {};
+    if (!c || c.length < 40) return [];
+    const run = (name, fn) => {
+      if (!cfg.modules[name]) { moduleStats[name] = { skipped:true, count:0 }; return; }
+      try { const before = out.length; fn(); moduleStats[name] = { ok:true, count: out.length - before }; }
+      catch (e) { console.error('[AI] ' + name + ' failed:', e); moduleStats[name] = { ok:false, count:0, error: String(e.message || e) }; }
+    };
+    const sw = findSwings(c, cfg.sensitivity, cfg.sensitivity);
+    if (sw.length < 4) return [];
+    const PP = state.pricePrecision;
 
-    // Structure
-    if (cfg.modules.structure) {
+    run('structure', () => {
       const st = analyzeStructure(c, sw);
-      for (const l of st.labels.slice(-15)) objects.push({ id: 'ai-' + uid(), layer: 'structure', kind: 'label', label: l.label, time: l.time, price: l.price, color: l.label.includes('H') ? '#26a69a' : '#ef5350', confidence: 0.8, status: 'confirmed', evidence: [`Swing ${l.kind === 'H' ? 'high' : 'low'} classified as ${l.label} relative to previous swing`] });
-      for (const e of st.events.slice(-8)) objects.push({ id: 'ai-' + uid(), layer: 'structure', kind: 'hline', label: e.type, time: e.time, price: e.price, color: e.dir === 'bull' ? '#26a69a' : '#ef5350', confidence: 0.85, status: 'confirmed', evidence: [`Price closed ${e.dir === 'bull' ? 'above' : 'below'} prior swing at ${e.price.toFixed(state.pricePrecision)} on bar ${e.bar}`, e.type === 'CHoCH' ? 'Direction reversed from prior trend (Change of Character)' : 'Continuation of prior trend (Break of Structure)'] });
-    }
-    // Liquidity
-    if (cfg.modules.liquidity) {
+      for (const l of st.labels.slice(-15)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'label', label:l.label, time:l.time, price:l.price, color: l.label.includes('H') ? '#26a69a' : '#ef5350', confidence: 0.85, status:'confirmed', evidence: [`Swing ${l.kind === 'H' ? 'high' : 'low'} classified as ${l.label}`, l.label === 'HH' ? 'Higher High - bullish structure' : l.label === 'LH' ? 'Lower High - weakening' : l.label === 'HL' ? 'Higher Low - bullish' : 'Lower Low - bearish'] });
+      for (const e of st.events.slice(-6)) out.push({ id:'ai-'+uid(), layer:'structure', kind:'hline', label:e.type, time:e.time, price:e.price, color: e.dir === 'bull' ? '#26a69a' : '#ef5350', confidence: 0.9, status:'confirmed', evidence: [`Bar ${e.bar} closed ${e.dir === 'bull' ? 'above' : 'below'} prior swing at ${e.price.toFixed(PP)}`, e.type === 'CHoCH' ? 'Change of Character: trend reversed' : 'Break of Structure: trend continued'] });
+    });
+
+    run('trendlines', () => {
+      const tls = findTrendlines(c, sw);
+      for (const tl of tls) out.push({ id:'ai-'+uid(), layer:'trendlines', kind:'trendline', p1:{ time:tl.p1.time, price:tl.p1.price }, p2:{ time:tl.p2.time, price:tl.p2.price }, color: tl.kind === 'support' ? '#26a69a' : '#ef5350', width: tl.touches >= 4 ? 2 : 1.5, dash: tl.touches < 3 ? [4, 4] : null, label: `${tl.kind} (${tl.touches} touches)`, confidence: tl.confidence, status:'confirmed', evidence: [`Line fit through two ${tl.kind === 'support' ? 'swing lows' : 'swing highs'}`, `${tl.touches} touches within 0.2% tolerance`, 'More touches = stronger level'] });
+    });
+
+    run('liquidity', () => {
       const liq = findLiquidity(c, sw);
-      for (const l of liq) objects.push({ id: 'ai-' + uid(), layer: 'liquidity', kind: 'hline', label: l.kind, time: c[c.length - 1].time, price: l.price, color: LAYER_COLORS.liquidity, confidence: 0.75, status: 'active', evidence: [`${l.kind} identified at ${l.price.toFixed(state.pricePrecision)}`, l.kind === 'EQH' || l.kind === 'EQL' ? 'Two swing points within 0.1% tolerance' : l.kind.startsWith('PD') ? 'Previous day high/low from daily aggregation' : 'Session-restricted high/low'] });
-    }
-    // ICT / SMC
-    if (cfg.modules.ict) {
+      for (const l of liq) out.push({ id:'ai-'+uid(), layer:'liquidity', kind:'hline', label:l.kind, time:l.time, price:l.price, color:'#f0a020', confidence: 0.75, status:'active', evidence: [`${l.kind === 'EQH' ? 'Equal Highs - BSL pool' : l.kind === 'EQL' ? 'Equal Lows - SSL pool' : l.kind === 'PDH' ? 'Previous Day High' : 'Previous Day Low'}`, l.kind === 'EQH' || l.kind === 'EQL' ? 'Two swing points within 0.15% - institutional liquidity' : 'Daily reference level'] });
+    });
+
+    run('ict', () => {
       const fvgs = findFVGs(c);
       const obs = findOrderBlocks(c, fvgs);
-      for (const f of fvgs.slice(-10)) objects.push({ id: 'ai-' + uid(), layer: 'ict', kind: 'zone', label: 'FVG', time1: f.time1, time2: c[c.length - 1].time, price1: f.price1, price2: f.price2, color: LAYER_COLORS.ict, fill: 'rgba(168,85,247,.12)', confidence: 0.7, status: f.filled ? 'filled' : 'active', evidence: [`3-candle imbalance: gap between candle[-2] and candle[0] high/low`, f.kind === 'bull' ? 'Bullish FVG - price may retrace to fill gap' : 'Bearish FVG - price may retrace to fill gap'] });
-      for (const ob of obs.slice(-8)) objects.push({ id: 'ai-' + uid(), layer: 'ict', kind: 'zone', label: ob.kind === 'bull' ? 'Bull OB' : 'Bear OB', time1: ob.time1, time2: c[c.length - 1].time, price1: ob.price1, price2: ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.14)' : 'rgba(239,83,80,.14)', confidence: 0.72, status: ob.mitigated ? 'mitigated' : 'active', evidence: ['Last opposite candle before displacement impulse', 'Body significant relative to range (not a doji)'] });
-    }
-    // Trendlines
-    if (cfg.modules.trendlines) {
-      const tls = findTrendlines(c, sw);
-      for (const tl of tls) objects.push({ id: 'ai-' + uid(), layer: 'trendlines', kind: 'trendline', p1: { time: tl.p1.time, price: tl.p1.price }, p2: { time: tl.p2.time, price: tl.p2.price }, color: tl.kind === 'support' ? '#26a69a' : '#ef5350', width: tl.touches >= 4 ? 2 : 1.5, dash: tl.touches < 3 ? [4, 4] : null, label: `${tl.kind} (${tl.touches} touches)`, confidence: clamp(tl.touches / 5, 0.5, 0.9), status: 'confirmed', evidence: [`Line fit through two ${tl.kind === 'support' ? 'swing lows' : 'swing highs'}`, `${tl.touches} touches within 0.15% tolerance`, 'Higher touch count = stronger trendline'] });
-    }
-    // S/R zones
-    if (cfg.modules.sr) {
+      for (const f of fvgs.filter(x => !x.filled).slice(-8)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'FVG', time1:f.time1, time2:c[c.length-1].time, price1:f.price1, price2:f.price2, color:'#a855f7', fill:'rgba(168,85,247,.12)', confidence: 0.7, status:'active', evidence: ['Fair Value Gap: 3-candle imbalance', `${f.kind === 'bull' ? 'Bullish' : 'Bearish'} imbalance - price may retrace to fill`] });
+      for (const ob of obs.filter(x => !x.mitigated).slice(-6)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: ob.kind === 'bull' ? 'Bull OB' : 'Bear OB', time1:ob.time1, time2:c[c.length-1].time, price1:ob.price1, price2:ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.14)' : 'rgba(239,83,80,.14)', confidence: 0.72, status:'active', evidence: ['Last opposing candle before displacement', 'Significant body size relative to range'] });
+    });
+
+    run('sr', () => {
       const srz = findSRZones(c, sw);
-      for (const z of srz) objects.push({ id: 'ai-' + uid(), layer: 'sr', kind: 'zone', label: z.kind === 'support' ? 'S' : 'R', time1: z.time1, time2: c[c.length - 1].time, price1: z.price * 0.999, price2: z.price * 1.001, color: z.kind === 'support' ? '#26a69a' : '#ef5350', fill: z.kind === 'support' ? 'rgba(38,166,154,.08)' : 'rgba(239,83,80,.08)', confidence: clamp(z.count / 4, 0.5, 0.85), status: 'confirmed', evidence: [`${z.count} swing points clustered within 0.3% of ${z.price.toFixed(state.pricePrecision)}`, 'Cluster magnitude indicates institutional level interest'] });
-    }
-    // Volume
-    if (cfg.modules.volume) {
+      for (const z of srz) out.push({ id:'ai-'+uid(), layer:'sr', kind:'zone', label: z.kind === 'support' ? 'Support' : 'Resistance', time1:z.time1, time2:c[c.length-1].time, price1:z.price * 0.999, price2:z.price * 1.001, color: z.kind === 'support' ? '#26a69a' : '#ef5350', fill: z.kind === 'support' ? 'rgba(38,166,154,.08)' : 'rgba(239,83,80,.08)', confidence: clamp(z.count / 4, 0.5, 0.9), status:'confirmed', evidence: [`${z.count} swing points clustered at ${z.price.toFixed(PP)}`, 'Multiple reactions confirm institutional interest'] });
+    });
+
+    run('volume', () => {
       const vp = volumeProfile(c);
       if (vp) {
-        objects.push({ id: 'ai-' + uid(), layer: 'volume', kind: 'hline', label: 'POC', time: c[c.length - 1].time, price: vp.poc, color: '#ab47bc', width: 2, confidence: 0.8, status: 'active', evidence: ['Point of Control: highest volume price over last 200 bars', 'Often acts as magnet/mean-reversion level'] });
-        objects.push({ id: 'ai-' + uid(), layer: 'volume', kind: 'hline', label: 'VAH', time: c[c.length - 1].time, price: vp.vah, color: '#ab47bc', width: 1, dash: [4, 4], confidence: 0.75, status: 'active', evidence: ['Value Area High: 70% of volume traded below this level'] });
-        objects.push({ id: 'ai-' + uid(), layer: 'volume', kind: 'hline', label: 'VAL', time: c[c.length - 1].time, price: vp.val, color: '#ab47bc', width: 1, dash: [4, 4], confidence: 0.75, status: 'active', evidence: ['Value Area Low: 70% of volume traded above this level'] });
+        out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'POC', time:c[c.length-1].time, price:vp.poc, color:'#ab47bc', width:2, confidence: 0.85, status:'active', evidence: ['Point of Control - highest volume traded price', 'Common mean reversion magnet'] });
+        out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'VAH', time:c[c.length-1].time, price:vp.vah, color:'#ab47bc', width:1, dash:[4,4], confidence: 0.8, status:'active', evidence: ['Value Area High - 70% of volume traded below'] });
+        out.push({ id:'ai-'+uid(), layer:'volume', kind:'hline', label:'VAL', time:c[c.length-1].time, price:vp.val, color:'#ab47bc', width:1, dash:[4,4], confidence: 0.8, status:'active', evidence: ['Value Area Low - 70% of volume traded above'] });
       }
-    }
-    // Divergence
-    if (cfg.modules.divergence) {
+    });
+
+    run('divergence', () => {
       const dv = detectDivergence(c, sw);
-      for (const d of dv.slice(-5)) objects.push({ id: 'ai-' + uid(), layer: 'divergence', kind: 'trendline', p1: { time: d.time1, price: d.price1 }, p2: { time: d.time2, price: d.price2 }, color: LAYER_COLORS.divergence, width: 1.5, dash: [4, 4], label: d.kind, confidence: 0.7, status: 'confirmed', evidence: [`Price ${d.price2 > d.price1 ? 'higher' : 'lower'} high but RSI ${d.rsi2 > d.rsi1 ? 'higher' : 'lower'}`, `RSI at P1: ${d.rsi1.toFixed(1)}, at P2: ${d.rsi2.toFixed(1)}`, 'Momentum not confirming price move'] });
-    }
-    // Patterns
-    if (cfg.modules.patterns) {
+      for (const d of dv.slice(-4)) out.push({ id:'ai-'+uid(), layer:'divergence', kind:'trendline', p1:{ time:d.time1, price:d.price1 }, p2:{ time:d.time2, price:d.price2 }, color:'#fbbf24', width:1.5, dash:[4,4], label: d.kind === 'reg-bull' ? 'Bull Div' : 'Bear Div', confidence: 0.72, status:'confirmed', evidence: [`Price ${d.kind.includes('bull') ? 'lower low' : 'higher high'} but RSI opposite`, `RSI: ${d.rsi1.toFixed(1)} → ${d.rsi2.toFixed(1)}`, 'Momentum not confirming price'] });
+    });
+
+    run('patterns', () => {
       const ptns = detectPatterns(c, sw);
-      for (const p of ptns.slice(-4)) {
+      for (const p of ptns.slice(-6)) {
         if (p.kind === 'double-top' || p.kind === 'double-bottom') {
-          const y1 = p.kind === 'double-top' ? p.a.price : p.valley;
-          const y2 = p.kind === 'double-top' ? p.valley : p.a.price;
-          objects.push({ id: 'ai-' + uid(), layer: 'patterns', kind: 'pattern', label: p.kind, time1: p.a.time, time2: p.b.time, price1: y1, price2: y2, color: LAYER_COLORS.patterns, confidence: p.confidence, status: 'developing', evidence: [`Two ${p.kind === 'double-top' ? 'highs' : 'lows'} within 1% of each other`, `Intermediate ${p.kind === 'double-top' ? 'valley' : 'peak'} at ${(p.kind === 'double-top' ? p.valley : p.peak).toFixed(state.pricePrecision)}`, `Break of ${(p.kind === 'double-top' ? p.valley : p.peak).toFixed(state.pricePrecision)} confirms pattern`] });
-        }
-        if (p.kind === 'head-shoulders') {
-          objects.push({ id: 'ai-' + uid(), layer: 'patterns', kind: 'pattern', label: 'H&S', time1: p.ls.time, time2: p.rs.time, price1: Math.max(p.ls.price, p.rs.price), price2: p.hd.price, color: LAYER_COLORS.patterns, confidence: p.confidence, status: 'developing', evidence: ['Head higher than both shoulders', `Left shoulder: ${p.ls.price.toFixed(state.pricePrecision)}, Right shoulder: ${p.rs.price.toFixed(state.pricePrecision)}`, 'Both shoulders within 2% of each other'] });
+          const isTop = p.kind === 'double-top';
+          out.push({ id:'ai-'+uid(), layer:'patterns', kind:'zone', label: isTop ? 'Double Top' : 'Double Bottom', time1:p.a.time, time2:p.b.time, price1: isTop ? p.valley : p.a.price, price2: p.a.price, color:'#26a69a', fill:'rgba(38,166,154,.1)', confidence: 0.68, status:'developing', evidence: [`Two ${isTop ? 'highs' : 'lows'} within 0.8% of each other`, `Neckline at ${(isTop ? p.valley : p.peak).toFixed(PP)}`, 'Break of neckline confirms pattern'] });
+        } else if (p.kind === 'hs' || p.kind === 'ihs') {
+          const isTop = p.kind === 'hs';
+          out.push({ id:'ai-'+uid(), layer:'patterns', kind:'zone', label: isTop ? 'H&S' : 'Inv H&S', time1:p.l.time, time2:p.r.time, price1: isTop ? Math.min(p.l.price, p.r.price) : Math.max(p.l.price, p.r.price), price2: p.h.price, color:'#26a69a', fill:'rgba(38,166,154,.1)', confidence: 0.65, status:'developing', evidence: [isTop ? 'Head higher than both shoulders' : 'Head lower than both shoulders', 'Shoulders within 1.5% of each other'] });
         }
       }
-    }
-    // Sessions
-    if (cfg.modules.sessions) {
-      // Simplified - session H/L already in liquidity
-      const lastDay = Math.floor((c[c.length - 1].time + cfg.tz * 3600) / 86400);
-      const midnight = lastDay * 86400 - cfg.tz * 3600;
-      const dailyOpen = c.find(b => b.time >= midnight);
-      if (dailyOpen) objects.push({ id: 'ai-' + uid(), layer: 'sessions', kind: 'hline', label: 'Daily Open', time: dailyOpen.time, price: dailyOpen.open, color: LAYER_COLORS.sessions, confidence: 0.9, status: 'active', evidence: ['First bar open of current UTC day', 'Daily open often acts as intraday bias reference'] });
-    }
-    // Regime (as a data object only - not drawn on chart)
-    const regime = classifyRegime(c);
-    // Opportunities
-    if (cfg.modules.opportunities && state.symbol) {
-      const ict = { fvgs: cfg.modules.ict ? findFVGs(c) : [], obs: cfg.modules.ict ? findOrderBlocks(c, cfg.modules.ict ? findFVGs(c) : []) : [] };
+    });
+
+    run('sessions', () => {
+      const lastDay = Math.floor(c[c.length-1].time / 86400);
+      const dayStart = lastDay * 86400;
+      const openBar = c.find(b => b.time >= dayStart);
+      if (openBar) out.push({ id:'ai-'+uid(), layer:'sessions', kind:'hline', label:'Daily Open', time:openBar.time, price:openBar.open, color:'#06b6d4', confidence: 0.9, status:'active', evidence: ['First bar open of current UTC day', 'Key intraday bias reference'] });
+    });
+
+    run('opportunities', () => {
       const st = analyzeStructure(c, sw);
-      const liq = findLiquidity(c, sw);
-      const ptns = cfg.modules.patterns ? detectPatterns(c, sw) : [];
-      const opps = generateOpportunities(c, st, liq, ict, regime, ptns);
-      for (const o of opps) objects.push({ id: 'ai-' + uid(), layer: 'opportunities', kind: 'opportunity', ...o, time: c[c.length - 1].time });
-    }
-    // Filter by confidence
-    const filtered = objects.filter(o => (o.confidence || 0.6) >= cfg.confidence);
-    // Attach regime to each as context
-    for (const o of filtered) o.regime = regime.regime;
-    results = filtered;
-    lastAnalyzed = Date.now(); analyzedSymbol = state.symbol && state.symbol.id; analyzedTf = state.timeframe;
-    return filtered;
+      const fvgs = findFVGs(c);
+      const obs = findOrderBlocks(c, fvgs);
+      const atr = rma(trArr(c), 14);
+      const curAtr = atr[atr.length-1] || c[c.length-1].close * 0.01;
+      const recentBull = st.events.filter(e => e.dir === 'bull').slice(-1)[0];
+      if (recentBull && (c.length - recentBull.bar) < 50) {
+        const bullOB = obs.find(o => o.kind === 'bull' && !o.mitigated);
+        const bullFVG = fvgs.find(f => f.kind === 'bull' && !f.filled);
+        if (bullOB || bullFVG) {
+          const entry = bullOB ? (bullOB.price1 + bullOB.price2) / 2 : (bullFVG.price1 + bullFVG.price2) / 2;
+          const stop = entry - curAtr * 1.5, target = entry + curAtr * 3;
+          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'long', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(target - entry) / (entry - stop), time:c[c.length-1].time, confidence: 0.7, status:'developing', evidence: ['Recent bullish BOS', bullOB ? `Unmitigated bullish OB at ${((bullOB.price1 + bullOB.price2)/2).toFixed(PP)}` : `Unfilled bullish FVG at ${((bullFVG.price1 + bullFVG.price2)/2).toFixed(PP)}`, `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
+        }
+      }
+      const recentBear = st.events.filter(e => e.dir === 'bear').slice(-1)[0];
+      if (recentBear && (c.length - recentBear.bar) < 50) {
+        const bearOB = obs.find(o => o.kind === 'bear' && !o.mitigated);
+        const bearFVG = fvgs.find(f => f.kind === 'bear' && !f.filled);
+        if (bearOB || bearFVG) {
+          const entry = bearOB ? (bearOB.price1 + bearOB.price2) / 2 : (bearFVG.price1 + bearFVG.price2) / 2;
+          const stop = entry + curAtr * 1.5, target = entry - curAtr * 3;
+          out.push({ id:'ai-'+uid(), layer:'opportunities', kind:'opportunity', dir:'short', symbol: state.symbol.name, tf: state.timeframe, entry, stop, target, rr:(entry - target) / (stop - entry), time:c[c.length-1].time, confidence: 0.68, status:'developing', evidence: ['Recent bearish BOS', bearOB ? `Unmitigated bearish OB at ${((bearOB.price1 + bearOB.price2)/2).toFixed(PP)}` : `Unfilled bearish FVG at ${((bearFVG.price1 + bearFVG.price2)/2).toFixed(PP)}`, `ATR-based stop and target (${curAtr.toFixed(PP)})`] });
+        }
+      }
+    });
+
+    const filtered = out.filter(o => (o.confidence || 0.5) >= cfg.confidence);
+    return dedupe(filtered);
   }
 
-  /* ---------- RENDERING ---------- */
+  function dedupe(objs) {
+    const seen = new Set();
+    return objs.filter(o => {
+      const price = o.price || (o.price1 && o.price2 ? (o.price1 + o.price2) / 2 : (o.entry || 0)) || 0;
+      const time = o.time || o.time1 || 0;
+      const key = [o.layer, o.kind, o.label || '', Math.round(price * 1000) / 1000, Math.round(time / 300)].join('|');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }
+
+  /* ===== RENDERING (all modes render, only checks cfg.active) ===== */
   function renderAll() {
     if (!aiCtx || !series) return;
     const dpr = aiCanvas._dpr || window.devicePixelRatio || 1;
     aiCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     aiCtx.clearRect(0, 0, $('#chartArea').clientWidth, $('#chartArea').clientHeight);
-    if (!cfg.active || cfg.mode === 'detection') return; // detection mode shows summary only
+    if (!cfg.active) return;
     const pr = paneRect();
     aiCtx.save(); aiCtx.beginPath(); aiCtx.rect(0, 0, pr.w, pr.h); aiCtx.clip();
     for (const o of results) {
@@ -816,18 +801,21 @@ const AI = (() => {
     const y = o.price != null ? series.priceToCoordinate(o.price) : null;
     const x1 = o.time != null ? chart.timeScale().timeToCoordinate(o.time) : null;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
     if (o.kind === 'hline' && y != null) {
       ctx.strokeStyle = o.color || '#a855f7'; ctx.lineWidth = o.width || 1.5;
       ctx.setLineDash(o.dash || []);
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(pr.w, y); ctx.stroke();
       ctx.setLineDash([]);
-      // label
-      ctx.font = '10px -apple-system,Segoe UI,Roboto,sans-serif';
-      const txt = `${o.label}`;
-      const w = ctx.measureText(txt).width + 8;
-      ctx.fillStyle = 'rgba(10,14,22,.85)';
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(pr.w - w - 4, y - 15, w, 14, 3) : ctx.rect(pr.w - w - 4, y - 15, w, 14); ctx.fill();
-      ctx.fillStyle = o.color || '#a855f7'; ctx.textBaseline = 'middle'; ctx.fillText(txt, pr.w - w, y - 8);
+      if (o.label) {
+        ctx.font = '10px -apple-system,Segoe UI,Roboto,sans-serif';
+        const w = ctx.measureText(o.label).width + 8;
+        ctx.fillStyle = 'rgba(10,14,22,.85)';
+        if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(pr.w - w - 4, y - 15, w, 14, 3); ctx.fill(); }
+        else ctx.fillRect(pr.w - w - 4, y - 15, w, 14);
+        ctx.fillStyle = o.color || '#a855f7'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+        ctx.fillText(o.label, pr.w - w, y - 8);
+      }
     }
     else if (o.kind === 'label' && x1 != null && y != null) {
       ctx.fillStyle = o.color || '#2f6bff'; ctx.font = 'bold 10px -apple-system,Segoe UI,Roboto,sans-serif';
@@ -840,47 +828,36 @@ const AI = (() => {
       ctx.strokeStyle = o.color || '#26c6da'; ctx.lineWidth = o.width || 1.5;
       ctx.setLineDash(o.dash || []);
       ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-      // Extend right
       const dx = b.x - a.x, dy = b.y - a.y;
       if (dx !== 0) { const t = (pr.w - b.x) / dx; if (t > 0) ctx.lineTo(pr.w, b.y + dy * t); }
       ctx.stroke(); ctx.setLineDash([]);
-      if (o.label) { ctx.font = '9.5px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.color || '#26c6da'; ctx.textBaseline = 'middle'; ctx.fillText(o.label, b.x + 4, b.y - 4); }
+      if (o.label) { ctx.font = '9.5px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.color || '#26c6da'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(o.label, b.x + 4, b.y - 4); }
     }
     else if (o.kind === 'zone' && o.price1 != null && o.price2 != null) {
       const y1 = series.priceToCoordinate(o.price1), y2 = series.priceToCoordinate(o.price2);
       if (y1 == null || y2 == null) return;
-      const xStart = o.time1 ? chart.timeScale().timeToCoordinate(o.time1) : 0;
-      const xEnd = pr.w;
+      const xStart = o.time1 ? chart.timeScale().timeToCoordinate(o.time1) : null;
       const xs = xStart == null ? 0 : Math.max(0, xStart);
       ctx.fillStyle = o.fill || 'rgba(168,85,247,.12)';
-      ctx.fillRect(xs, Math.min(y1, y2), xEnd - xs, Math.abs(y2 - y1));
+      ctx.fillRect(xs, Math.min(y1, y2), pr.w - xs, Math.abs(y2 - y1));
       ctx.strokeStyle = o.color || '#a855f7'; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
-      ctx.strokeRect(xs, Math.min(y1, y2), xEnd - xs, Math.abs(y2 - y1));
+      ctx.strokeRect(xs, Math.min(y1, y2), pr.w - xs, Math.abs(y2 - y1));
       ctx.setLineDash([]);
-      if (o.label) { ctx.font = '9.5px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.color || '#a855f7'; ctx.textBaseline = 'middle'; ctx.fillText(o.label, xs + 4, Math.min(y1, y2) + 8); }
-    }
-    else if (o.kind === 'pattern' && o.price1 != null && o.price2 != null) {
-      const a = { x: chart.timeScale().timeToCoordinate(o.time1), y: series.priceToCoordinate(o.price1) };
-      const b = { x: chart.timeScale().timeToCoordinate(o.time2), y: series.priceToCoordinate(o.price2) };
-      if (a.x == null || b.x == null || a.y == null || b.y == null) return;
-      ctx.strokeStyle = o.color || '#26a69a'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.setLineDash([]);
-      if (o.label) { ctx.font = 'bold 9.5px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.color || '#26a69a'; ctx.fillText(o.label, (a.x + b.x) / 2 - 20, Math.min(a.y, b.y) - 6); }
+      if (o.label) { ctx.font = '9.5px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.color || '#a855f7'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(o.label, xs + 4, Math.min(y1, y2) + 8); }
     }
     else if (o.kind === 'opportunity') {
       if (o.entry == null || o.stop == null || o.target == null) return;
       const entry = series.priceToCoordinate(o.entry), stop = series.priceToCoordinate(o.stop), target = series.priceToCoordinate(o.target);
       if (entry == null || stop == null || target == null) return;
       const x = pr.w - 120, w = 110;
-      // Target zone (green)
       ctx.fillStyle = 'rgba(16,185,129,.2)';
       ctx.fillRect(x, Math.min(entry, target), w, Math.abs(target - entry));
-      // Stop zone (red)
       ctx.fillStyle = 'rgba(239,83,80,.2)';
       ctx.fillRect(x, Math.min(entry, stop), w, Math.abs(stop - entry));
       ctx.strokeStyle = o.dir === 'long' ? '#10b981' : '#ef5350'; ctx.lineWidth = 1;
       for (const yy of [entry, stop, target]) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
-      ctx.font = 'bold 10px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.fillStyle = o.dir === 'long' ? '#10b981' : '#ef5350';
+      ctx.font = 'bold 10px -apple-system,Segoe UI,Roboto,sans-serif';
+      ctx.fillStyle = o.dir === 'long' ? '#10b981' : '#ef5350';
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
       ctx.fillText(`${o.dir.toUpperCase()} RR ${o.rr.toFixed(1)}`, x + w - 2, Math.min(entry, target) - 6);
       ctx.textAlign = 'left';
@@ -889,9 +866,9 @@ const AI = (() => {
 
   function redraw() { renderAll(); }
 
-  /* ---------- HIT TESTING ---------- */
+  /* ===== HIT TESTING (all modes) ===== */
   function hitTest(x, y) {
-    if (!cfg.active || cfg.mode === 'detection' || !series) return null;
+    if (!cfg.active || !series) return null;
     const pr = paneRect();
     for (let i = results.length - 1; i >= 0; i--) {
       const o = results[i]; if (!cfg.layers[o.layer]) continue;
@@ -921,113 +898,169 @@ const AI = (() => {
   }
   function distSeg(p, a, b) { const dx = b.x - a.x, dy = b.y - a.y; if (dx === 0 && dy === 0) return Math.hypot(p.x - a.x, p.y - a.y); let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy); t = clamp(t, 0, 1); return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)); }
 
-  /* ---------- EXPLANATION PANEL ---------- */
+  /* ===== EXPLANATION ===== */
   function showExplanation(obj) {
     if (!obj) return;
-    const typeMap = { hline: 'Horizontal Level', label: 'Swing Point', trendline: 'Trendline', zone: 'Zone', pattern: 'Pattern', opportunity: 'Opportunity Setup' };
     let body = '';
-    body += `<div class="explain-row"><span class="lbl">Type</span>${obj.label || obj.kind} <span style="color:var(--muted);font-size:10px">(${typeMap[obj.kind] || obj.kind})</span></div>`;
-    body += `<div class="explain-row"><span class="lbl">Layer</span>${obj.layer}</div>`;
-    if (obj.confidence != null) {
-      body += `<div class="explain-row"><span class="lbl">Confidence</span>${(obj.confidence * 100).toFixed(0)}%<div class="confidence-bar"><div class="fill" style="width:${obj.confidence * 100}%"></div></div></div>`;
-    }
+    body += `<div class="explain-row"><span class="lbl">Detection</span>${esc(obj.label || obj.kind)} <span style="color:var(--muted);font-size:10px">(${obj.layer})</span></div>`;
+    if (obj.confidence != null) body += `<div class="explain-row"><span class="lbl">Confidence</span>${(obj.confidence * 100).toFixed(0)}%<div class="confidence-bar"><div class="fill" style="width:${obj.confidence * 100}%"></div></div></div>`;
     if (obj.status) body += `<div class="explain-row"><span class="lbl">Status</span><span style="color:${obj.status === 'confirmed' ? '#26a69a' : obj.status === 'developing' ? '#f0a020' : '#ef5350'}">${obj.status}</span></div>`;
-    if (obj.regime) body += `<div class="explain-row"><span class="lbl">Market Regime</span>${obj.regime}</div>`;
     if (obj.timeframe) body += `<div class="explain-row"><span class="lbl">Timeframe</span>${obj.timeframe}</div>`;
-    if (obj.evidence && obj.evidence.length) {
-      body += `<div class="explain-row"><span class="lbl">Evidence</span><ul class="explain-evidence">${obj.evidence.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
-    }
-    if (obj.conflicts && obj.conflicts.length) {
-      body += `<div class="explain-row"><span class="lbl">Conflicting Factors</span><ul class="explain-evidence">${obj.conflicts.map(e => `<li style="color:#f0a020">${esc(e)}</li>`).join('')}</ul></div>`;
-    }
-    if (obj.kind === 'opportunity') {
-      body += `<div class="explain-row"><span class="lbl">Trade Parameters</span>Direction: <b>${obj.dir.toUpperCase()}</b> · Entry: <b>${obj.entry.toFixed(state.pricePrecision)}</b> · Stop: <b>${obj.stop.toFixed(state.pricePrecision)}</b> · Target: <b>${obj.target.toFixed(state.pricePrecision)}</b> · R:R: <b>${obj.rr.toFixed(2)}</b></div>`;
-    }
-    body += `<div class="explain-row"><span class="lbl">Data Type</span>${obj.layer === 'opportunities' ? 'Analytical scenario (not a prediction)' : 'Algorithmic detection from OHLCV'}</div>`;
-    openModal(`✨ ${obj.label || obj.kind}`, body, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
+    if (obj.evidence && obj.evidence.length) body += `<div class="explain-row"><span class="lbl">Evidence</span><ul class="explain-evidence">${obj.evidence.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+    if (obj.kind === 'opportunity') body += `<div class="explain-row"><span class="lbl">Trade Parameters</span>Direction: <b>${obj.dir.toUpperCase()}</b> · Entry: <b>${obj.entry.toFixed(state.pricePrecision)}</b> · Stop: <b>${obj.stop.toFixed(state.pricePrecision)}</b> · Target: <b>${obj.target.toFixed(state.pricePrecision)}</b> · R:R: <b>${obj.rr.toFixed(2)}</b></div>`;
+    body += `<div class="explain-row"><span class="lbl">Data Source</span>${obj.layer === 'opportunities' ? 'Analytical scenario (not predictive)' : 'Algorithmic detection from OHLCV'}</div>`;
+    openModal(`✨ ${esc(obj.label || obj.kind)}`, body, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
   }
 
-  /* ---------- LIFECYCLE ---------- */
-  function setActive(v) {
-    cfg.active = v;
-    $('#aiBtn').classList.toggle('on', v);
-    $('#aiBanner').classList.toggle('on', v);
-    if (v) run();
-    else { stopLive(); redraw(); }
-    $('#aiSummary').classList.toggle('on', v && cfg.mode === 'detection');
+  /* ===== LIFECYCLE — NO RECURSION ===== */
+  function enable() {
+    if (cfg.active) return;
+    cfg.active = true;
+    $('#aiBtn').classList.add('on');
+    $('#aiBanner').classList.add('on');
+    if (cfg.mode === 'live') startLive();
+    run();
+  }
+  function disable() {
+    cfg.active = false;
+    $('#aiBtn').classList.remove('on');
+    $('#aiBanner').classList.remove('on');
+    $('#aiSummary').classList.remove('on');
+    stopLive();
+    results = [];
+    redraw();
+    updateStats();
+  }
+  function toggle() { if (cfg.active) disable(); else enable(); }
+  function setMode(m) {
+    cfg.mode = m;
+    if (!cfg.active) enable();
+    else { if (m === 'live') startLive(); else stopLive(); run(); }
   }
   function run() {
-    if (!state.candles.length || !state.symbol) { toast('Load a chart first', 1500); return; }
-    setActive(true);
-    const t0 = performance.now();
-    $('#aiBannerText').textContent = 'Analyzing…';
-    results = analyze();
-    const ms = (performance.now() - t0).toFixed(0);
-    if (cfg.mode === 'detection') $('#aiSummary').classList.toggle('on', true);
-    renderSummary();
-    redraw();
-    $('#aiBannerText').textContent = `${results.length} detections · ${ms}ms`;
-    if (cfg.mode === 'live') startLive();
-    else stopLive();
-    if (cfg.mode === 'educational') {
-      const opps = results.filter(r => r.layer === 'opportunities');
-      if (opps.length) showExplanation(opps[0]);
+    if (!state.candles.length || !state.symbol) { setStatus('error', 'Load a chart first'); return; }
+    setStatus('analyzing', 'Analyzing…');
+    try {
+      const t0 = performance.now();
+      results = analyze();
+      const ms = (performance.now() - t0).toFixed(0);
+      lastRunTs = Date.now();
+      analyzedSymbolId = state.symbol.id;
+      analyzedTf = state.timeframe;
+      setStatus('done', `${results.length} detections · ${ms}ms`);
+    } catch (e) {
+      console.error('[AI] analyze failed:', e);
+      setStatus('error', 'Error: ' + (e.message || 'unknown'));
+      results = [];
     }
-    // Save to session
-    App.saveChartState();
+    redraw();
+    updateStats();
   }
   function stopLive() { clearInterval(liveTimer); liveTimer = null; }
   function startLive() {
     stopLive();
     liveTimer = setInterval(() => {
       if (!state.loading && state.candles.length && state.symbol && document.visibilityState === 'visible') {
-        results = analyze(); renderSummary(); redraw();
-        $('#aiBannerText').textContent = `Live · ${results.length} detections · ${new Date().toLocaleTimeString()}`;
+        setStatus('analyzing', 'Live scan…');
+        try { results = analyze(); setStatus('done', `Live · ${results.length} detections`); lastRunTs = Date.now(); analyzedSymbolId = state.symbol.id; analyzedTf = state.timeframe; }
+        catch (e) { setStatus('error', e.message); }
+        redraw(); updateStats();
       }
     }, 20000);
   }
-  function renderSummary() {
-    const el = $('#aiSummary'); if (!el) return;
-    if (!cfg.active || cfg.mode !== 'detection') { el.classList.remove('on'); return; }
-    el.classList.add('on');
-    const counts = {};
-    for (const r of results) counts[r.layer] = (counts[r.layer] || 0) + 1;
-    let html = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI Detection Mode</span><b>${results.length}</b></div>`;
-    for (const [l, c] of Object.entries(counts)) html += `<div class="row"><span>${l}</span><b>${c}</b></div>`;
-    html += `<div class="row" style="color:var(--muted);font-size:9.5px;border-top:1px solid var(--border);padding-top:4px;margin-top:4px"><span>Switch to AutoDraw to render</span></div>`;
-    el.innerHTML = html;
-  }
-  function clear() {
-    results = []; analyzedSymbol = null; redraw();
-    $('#aiBannerText').textContent = 'AI idle';
-    toast('AI drawings cleared (manual drawings untouched)', 1800);
-  }
+  function clear() { results = []; moduleStats = {}; redraw(); updateStats(); setStatus('idle', 'Idle'); }
   function validate() {
-    const opps = results.filter(r => r.layer === 'opportunities' && r.target && r.stop);
-    const bt = backtest(opps);
-    openModal('Historical Validation', `
-      <div class="explain-row"><span class="lbl">Scope</span>${bt.tested} prior opportunity setups tested forward from detection point</div>
-      <div class="explain-row"><span class="lbl">Results</span>Wins: <b>${bt.wins}</b> · Losses: <b>${bt.losses}</b></div>
-      <div class="explain-row"><span class="lbl">Win Rate</span><b>${bt.wr}%</b></div>
-      <div class="explain-row"><span class="lbl">Avg R:R Realized</span><b>${bt.avgR}</b></div>
-      <div class="explain-row"><span class="lbl">Caveat</span>Sample size is small (only opportunities currently visible on this chart). This is forward-looking validation of past setups, NOT a guarantee of future performance. No look-ahead bias: each setup tested only against bars after its detection time.</div>
-    `, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
+    const opps = results.filter(r => r.kind === 'opportunity');
+    if (!opps.length) { openModal('Validation', '<div class="explain-row">No opportunities to validate. Enable the Opportunities module and re-run.</div>', [{ label: 'Close', cls: 'primary', fn: closeModal }]); return; }
+    let wins = 0, losses = 0, tested = 0;
+    for (const d of opps) {
+      const startBar = state.candles.findIndex(b => b.time === d.time);
+      if (startBar < 0) continue;
+      tested++;
+      for (let i = startBar + 1; i < Math.min(startBar + 50, state.candles.length); i++) {
+        const b = state.candles[i];
+        if (d.dir === 'long') { if (b.low <= d.stop) { losses++; break; } if (b.high >= d.target) { wins++; break; } }
+        else { if (b.high >= d.stop) { losses++; break; } if (b.low <= d.target) { wins++; break; } }
+      }
+    }
+    openModal('Validation', `<div class="explain-row"><span class="lbl">Scope</span>${tested} prior opportunities tested forward</div><div class="explain-row"><span class="lbl">Result</span>Wins: <b>${wins}</b> · Losses: <b>${losses}</b> · Win rate: <b>${tested ? (wins / tested * 100).toFixed(0) : '—'}%</b></div><div class="explain-row"><span class="lbl">Caveat</span>Small sample; forward-only (no look-ahead). Not predictive of future performance.</div>`, [{ label: 'Close', cls: 'primary', fn: closeModal }]);
   }
 
-  return { cfg, setSeries, redraw, analyze, run, setActive, clear, validate, hitTest, showExplanation, renderSummary, stopLive };
+  return {
+    cfg, setSeries, redraw, enable, disable, toggle, setMode, run, clear, validate,
+    hitTest, showExplanation, updateStats,
+    getStats: () => ({ results, moduleStats, status, analyzedSymbolId, analyzedTf, lastRunTs }),
+  };
 })();
 
 /* ============================================================================
-   DRAW (manual drawings layer - preserved, with AI integration)
+   ★ DRAW ENGINE — INTERACTION FIXES ★
+   - user-select: none scoped to chart area (CSS)
+   - lostpointercapture + blur cleanup (no stuck drags)
+   - position tool hitTest added
+   - cursor stays armed after deselect (no re-arm needed)
    ============================================================================ */
+const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618];
+const TOOL_DEFS = {
+  cursor: { n: 0, name: 'Cursor / Select', icon: '↖', primary: true },
+  trend: { n: 2, name: 'Trend Line', icon: '╱', seg: p => [[p[0], p[1]]] },
+  ray: { n: 2, name: 'Ray', icon: '⇢', seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y; if (dx === 0 && dy === 0) return [[p[0], p[1]]]; const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy); return [[p[0], { x: p[0].x + dx * t, y: p[0].y + dy * t }]]; } },
+  extended: { n: 2, name: 'Extended Line', icon: '↔', seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y; if (dx === 0 && dy === 0) return [[p[0], p[1]]]; const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy); return [[{ x: p[0].x - dx * t, y: p[0].y - dy * t }, { x: p[1].x + dx * t, y: p[1].y + dy * t }]]; } },
+  channel: { n: 3, name: 'Parallel Channel', icon: '▱', seg: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y }; return [[p[0], p[1]], [p[2], { x: p[1].x + off.x, y: p[1].y + off.y }]]; }, fillQuad: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y }; return [p[0], p[1], { x: p[1].x + off.x, y: p[1].y + off.y }, p[2]]; } },
+  pitchfork: { n: 3, name: 'Pitchfork', icon: '⑂', seg: p => { const mid = { x: (p[0].x + p[2].x) / 2, y: (p[0].y + p[2].y) / 2 }; const dx = mid.x - p[1].x, dy = mid.y - p[1].y; return [[p[1], { x: p[1].x + dx * 2.5, y: p[1].y + dy * 2.5 }], [p[0], { x: p[0].x + dx * 2.5, y: p[0].y + dy * 2.5 }], [p[2], { x: p[2].x + dx * 2.5, y: p[2].y + dy * 2.5 }]]; }, extraSeg: p => [[p[0], p[2]]], dashExtra: true },
+  gannfan: { n: 2, name: 'Gann Fan', icon: '⌒', seg: p => { const angles = [82.5,75,71.25,63.4,45,26.6,18.4,14,7.1].map(a => a * Math.PI / 180); const isLeft = p[1].x < p[0].x, len = 4000; return angles.map(a => [p[0], { x: p[0].x + (isLeft ? -1 : 1) * Math.cos(a) * len, y: p[0].y - Math.sin(a) * len }]); } },
+  gannbox: { n: 2, name: 'Gann Box', icon: '⊡', seg: p => { const a = p[0], b = p[1]; return [[a, { x: b.x, y: a.y }], [{ x: b.x, y: a.y }, b], [b, { x: a.x, y: b.y }], [{ x: a.x, y: b.y }, a], [a, b], [{ x: a.x, y: b.y }, { x: b.x, y: a.y }], [{ x: a.x, y: (a.y + b.y) / 2 }, { x: b.x, y: (a.y + b.y) / 2 }], [{ x: (a.x + b.x) / 2, y: a.y }, { x: (a.x + b.x) / 2, y: b.y }]]; } },
+  hline: { n: 1, name: 'Horizontal Line', icon: '─', hline: true },
+  vline: { n: 1, name: 'Vertical Line', icon: '│', vline: true },
+  fib: { n: 2, name: 'Fib Retracement', icon: '𝐹', fib: 'retrace' },
+  fibext: { n: 3, name: 'Fib Extension', icon: '↗', fib: 'ext' },
+  fibchannel: { n: 3, name: 'Fib Channel', icon: '⫿', fib: 'channel' },
+  fibfan: { n: 2, name: 'Fib Fan', icon: '⌒', fib: 'fan' },
+  fibtime: { n: 2, name: 'Fib Time Zones', icon: '⏱', fib: 'time' },
+  rect: { n: 2, name: 'Rectangle', icon: '▭', box: true, drawKind: 'rect' },
+  ellipse: { n: 2, name: 'Ellipse', icon: '◯', box: true, drawKind: 'ellipse' },
+  triangle: { n: 3, name: 'Triangle', icon: '△', drawKind: 'poly', polyPts: 3 },
+  polygon: { n: 0, name: 'Polygon', icon: '⬠', drawKind: 'poly', variable: true, closeOnDbl: true },
+  text: { n: 1, name: 'Text Note', icon: 'T', textPrompt: 'Note text', drawKind: 'text' },
+  note: { n: 1, name: 'Sticky Note', icon: '📌', textPrompt: 'Note text', drawKind: 'note' },
+  marker: { n: 1, name: 'Marker', icon: '◆', drawKind: 'marker', markerPrompt: 'Marker glyph' },
+  arrow: { n: 2, name: 'Arrow', icon: '→', drawKind: 'arrow' },
+  pencil: { n: 0, name: 'Pencil', icon: '✎', freehand: true, freehandStyle: { width: 1.8 } },
+  brush: { n: 0, name: 'Brush', icon: '🖌', freehand: true, freehandStyle: { width: 3 } },
+  highlighter: { n: 0, name: 'Highlighter', icon: '🖍', freehand: true, freehandStyle: { width: 14, alpha: 0.35, blend: 'multiply' } },
+  eraser: { n: 0, name: 'Eraser', icon: '⌫', erase: true },
+  abcd: { n: 4, name: 'ABCD Pattern', icon: 'A', drawKind: 'poly', polyPts: 4, labels: ['A','B','C','D'] },
+  xabcd: { n: 5, name: 'XABCD Harmonic', icon: 'X', drawKind: 'poly', polyPts: 5, labels: ['X','A','B','C','D'] },
+  elliott: { n: 5, name: 'Elliott Impulse', icon: '⑤', drawKind: 'poly', polyPts: 5, labels: ['1','2','3','4','5'] },
+  long: { n: 3, name: 'Long Position', icon: '▲', drawKind: 'position', dir: 'long' },
+  short: { n: 3, name: 'Short Position', icon: '▼', drawKind: 'position', dir: 'short' },
+  measure: { n: 2, name: 'Measure Range', icon: '⇕', drawKind: 'measure' },
+};
+const TOOL_GROUPS = [
+  { id: 'cursor', primary: 'cursor' },
+  { id: 'trend', primary: 'trend', sub: ['trend', 'ray', 'extended'] },
+  { id: 'hline' }, { id: 'vline' },
+  { id: 'channels', primary: 'channel', sub: ['channel', 'pitchfork', 'gannfan', 'gannbox'], sep: true },
+  { id: 'fib', primary: 'fib', sub: ['fib', 'fibext', 'fibchannel', 'fibfan', 'fibtime'] },
+  { id: 'shapes', primary: 'rect', sub: ['rect', 'ellipse', 'triangle', 'polygon'], sep: true },
+  { id: 'annotate', primary: 'text', sub: ['text', 'note', 'marker'] },
+  { id: 'arrow' },
+  { id: 'freehand', primary: 'pencil', sub: ['pencil', 'brush', 'highlighter'], sep: true },
+  { id: 'eraser' },
+  { id: 'patterns', primary: 'abcd', sub: ['abcd', 'xabcd', 'elliott'], sep: true },
+  { id: 'position', primary: 'long', sub: ['long', 'short', 'measure'] },
+];
+
+function durFmt(sec) { if (sec < 3600) return Math.round(sec / 60) + 'm'; if (sec < 86400) return (sec / 3600).toFixed(1) + 'h'; if (sec < 86400 * 30) return (sec / 86400).toFixed(1) + 'd'; return (sec / 86400 / 30).toFixed(1) + 'mo'; }
+
 const Draw = (() => {
   let cv, ctx, series, dpr = 1;
   let drawings = state.drawings, pending = [], hover = null, drag = null;
-  let undoStack = [], redoStack = [], pane = { x: 0, y: 0, w: 0, h: 0 };
-  function paneRect() { const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight; let psW = 0, tsH = 0; try { psW = chart.priceScale('right').width(); } catch (e) {} try { tsH = chart.timeScale().height(); } catch (e) {} return { x: 0, y: 0, w: Math.max(10, w - psW), h: Math.max(10, h - tsH) }; }
-  function snapTime(t) { const cs = state.candles; if (!cs.length) return t; if (t <= cs[0].time) return cs[0].time; if (t >= cs[cs.length - 1].time) return cs[cs.length - 1].time; let lo = 0, hi = cs.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cs[m].time <= t) lo = m; else hi = m; } return (t - cs[lo].time < cs[hi].time - t) ? cs[lo].time : cs[hi].time; }
+  let undoStack = [], redoStack = [], pane = { x:0, y:0, w:0, h:0 };
+  function paneRect() { const w = $('#chartArea').clientWidth, h = $('#chartArea').clientHeight; let psW=0, tsH=0; try{psW=chart.priceScale('right').width();}catch(e){} try{tsH=chart.timeScale().height();}catch(e){} return { x:0, y:0, w:Math.max(10,w-psW), h:Math.max(10,h-tsH) }; }
+  function snapTime(t) { const cs = state.candles; if (!cs.length) return t; if (t <= cs[0].time) return cs[0].time; if (t >= cs[cs.length-1].time) return cs[cs.length-1].time; let lo = 0, hi = cs.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cs[m].time <= t) lo = m; else hi = m; } return (t - cs[lo].time < cs[hi].time - t) ? cs[lo].time : cs[hi].time; }
   function xy(pt) { if (!pt || !series) return null; const x = chart.timeScale().timeToCoordinate(snapTime(pt.time)); const y = series.priceToCoordinate(pt.price); if (x == null || y == null) return null; return { x, y }; }
-  function xyToData(x, y) { const pr = paneRect(); x = clamp(x, 0, pr.w); y = clamp(y, 0, pr.h); let t = chart.timeScale().coordinateToTime(x); if (t == null) t = state.candles.length ? state.candles[state.candles.length - 1].time : Math.floor(Date.now() / 1000); if (typeof t !== 'number') t = t && t.year ? Date.UTC(t.year, t.month - 1, t.day) / 1000 : Math.floor(Date.now() / 1000); const p = series.coordinateToPrice(y); return { time: t, price: p == null ? 0 : p }; }
+  function xyToData(x, y) { const pr = paneRect(); x = clamp(x, 0, pr.w); y = clamp(y, 0, pr.h); let t = chart.timeScale().coordinateToTime(x); if (t == null) t = state.candles.length ? state.candles[state.candles.length-1].time : Math.floor(Date.now()/1000); if (typeof t !== 'number') t = t && t.year ? Date.UTC(t.year, t.month - 1, t.day) / 1000 : Math.floor(Date.now()/1000); const p = series.coordinateToPrice(y); return { time: t, price: p == null ? 0 : p }; }
   function evPos(e) { const r = $('#chartArea').getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   function distSeg(p, a, b) { const dx = b.x - a.x, dy = b.y - a.y; if (dx === 0 && dy === 0) return dist(p, a); let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / (dx * dx + dy * dy); t = clamp(t, 0, 1); return Math.hypot(p.x - (a.x + t * dx), p.y - (a.y + t * dy)); }
@@ -1035,7 +1068,7 @@ const Draw = (() => {
   function defaultStyle(kind) { if (kind === 'highlighter') return { color: '#ffff00', width: 14, alpha: 0.35, blend: 'multiply' }; if (kind === 'brush') return { color: cssVar('--accent2') || '#5b8cff', width: 3 }; if (kind === 'pencil') return { color: cssVar('--accent2') || '#5b8cff', width: 1.8 }; if (kind && kind.startsWith('fib')) return { color: '#f0a020', width: 1.5, fill: 'rgba(240,160,32,.10)' }; if (kind === 'long') return { color: '#26a69a', width: 1.6, fill: 'rgba(38,166,154,.16)', fill2: 'rgba(239,83,80,.14)' }; if (kind === 'short') return { color: '#ef5350', width: 1.6, fill: 'rgba(239,83,80,.16)', fill2: 'rgba(38,166,154,.14)' }; if (kind === 'measure') return { color: '#ab47bc', width: 1.6, fill: 'rgba(171,71,188,.10)' }; return { color: cssVar('--accent2') || '#5b8cff', width: 1.6, fill: 'rgba(91,140,255,.14)' }; }
   function styleOf(d) { return Object.assign(defaultStyle(d.type), d.style || {}); }
   function drawLabel(text, x, y, color, align) { ctx.font = '11px -apple-system,Segoe UI,Roboto,sans-serif'; const w = ctx.measureText(text).width + 10; let lx = align === 'right' ? x - w : x; lx = clamp(lx, 2, pane.w - w - 2); ctx.fillStyle = 'rgba(10,14,22,.85)'; if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(lx, y - 14, w, 16, 3); ctx.fill(); } else ctx.fillRect(lx, y - 14, w, 16); ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(text, lx + 5, y - 6); }
-  function drawSmooth(ctx, pts) { if (pts.length < 2) { if (pts.length === 1) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, 1.5, 0, Math.PI * 2); ctx.fill(); } return; } ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length - 1; i++) { const xc = (pts[i].x + pts[i + 1].x) / 2, yc = (pts[i].y + pts[i + 1].y) / 2; ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc); } const last = pts[pts.length - 1]; ctx.lineTo(last.x, last.y); ctx.stroke(); }
+  function drawSmooth(ctx, pts) { if (pts.length < 2) { if (pts.length === 1) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, 1.5, 0, Math.PI * 2); ctx.fill(); } return; } ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length - 1; i++) { const xc = (pts[i].x + pts[i+1].x) / 2, yc = (pts[i].y + pts[i+1].y) / 2; ctx.quadraticCurveTo(pts[i].x, pts[i].y, xc, yc); } const last = pts[pts.length-1]; ctx.lineTo(last.x, last.y); ctx.stroke(); }
   function renderOne(d, pts) {
     const st = styleOf(d), kind = d.type, tdef = TOOL_DEFS[kind]; if (!tdef) return;
     ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = st.color; ctx.lineWidth = st.width;
@@ -1050,15 +1083,15 @@ const Draw = (() => {
     if (tdef.drawKind === 'marker') { const g = (d.style && d.style.glyph) || '◆'; ctx.font = '18px -apple-system,Segoe UI,Roboto,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = st.color; ctx.fillText(g, pts[0].x, pts[0].y); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
     if (tdef.drawKind === 'arrow') { ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); const ang = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), h = 10; ctx.beginPath(); ctx.moveTo(pts[1].x, pts[1].y); ctx.lineTo(pts[1].x - h * Math.cos(ang - 0.45), pts[1].y - h * Math.sin(ang - 0.45)); ctx.lineTo(pts[1].x - h * Math.cos(ang + 0.45), pts[1].y - h * Math.sin(ang + 0.45)); ctx.closePath(); ctx.fillStyle = st.color; ctx.fill(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
     if (tdef.drawKind === 'position') { const pr = paneRect(); const x1 = pts[0].x, x2 = Math.min(pr.w, x1 + 90); const entry = pts[0].y, stop = pts[1].y, target = pts[2].y; const upC = st.fill || 'rgba(38,166,154,.16)', dnC = st.fill2 || 'rgba(239,83,80,.14)'; ctx.fillStyle = tdef.dir === 'long' ? upC : dnC; ctx.fillRect(x1, Math.min(entry, target), x2 - x1, Math.abs(target - entry)); ctx.fillStyle = tdef.dir === 'long' ? dnC : upC; ctx.fillRect(x1, Math.min(entry, stop), x2 - x1, Math.abs(stop - entry)); ctx.strokeStyle = st.color; ctx.lineWidth = 1; for (const y of [entry, stop, target]) { ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); } const risk = Math.abs(d.points[0].price - d.points[1].price), reward = Math.abs(d.points[2].price - d.points[0].price); drawLabel(`R:R ${risk ? (reward / risk).toFixed(2) : '—'}`, x2 - 4, entry - 2, st.color, 'right'); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
-    if (tdef.drawKind === 'measure') { ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = st.fill; ctx.fillRect(Math.min(pts[0].x, pts[1].x), Math.min(pts[0].y, pts[1].y), Math.abs(pts[1].x - pts[0].x), Math.abs(pts[1].y - pts[0].y)); const dp = d.points[1].price - d.points[0].price, pct = d.points[0].price ? dp / d.points[0].price * 100 : 0; drawLabel(`${dp >= 0 ? '+' : ''}${dp.toFixed(state.pricePrecision)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`, (pts[0].x + pts[1].x) / 2, Math.min(pts[0].y, pts[1].y) - 6, st.color); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
-    if (tdef.fib) { ctx.font = '10.5px -apple-system,Segoe UI,Roboto,sans-serif'; if (tdef.fib === 'retrace') { const x1 = Math.min(pts[0].x, pts[1].x), x2 = Math.max(pts[0].x, pts[1].x); for (const l of FIB_LEVELS) { const y = pts[1].y + (pts[0].y - pts[1].y) * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); if (x2 - x1 > 60) { const price = d.points[1].price + (d.points[0].price - d.points[1].price) * l; drawLabel(`${(l * 100).toFixed(1)}% · ${price.toFixed(state.pricePrecision)}`, x2 - 4, y - 1, st.color, 'right'); } } } else if (tdef.fib === 'ext') { for (const l of FIB_LEVELS) { const y = pts[1].y + (pts[1].y - pts[0].y) * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(pts[1].x, y); ctx.lineTo(pts[2].x, y); ctx.stroke(); drawLabel(`${(l * 100).toFixed(1)}%`, pts[2].x - 4, y - 1, st.color, 'right'); } } else if (tdef.fib === 'fan') { const a = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), len = 4000; for (const l of FIB_LEVELS) { const ang = a * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[0].x + Math.cos(ang) * len, pts[0].y + Math.sin(ang) * len); ctx.stroke(); } } else if (tdef.fib === 'time') { const base = pts[1].x - pts[0].x; for (const l of FIB_LEVELS.slice(1)) { const x = pts[0].x + base * l; ctx.strokeStyle = st.color + 'aa'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, pane.h); ctx.stroke(); if (x > 0 && x < pane.w) drawLabel(String(l), x + 2, 14, st.color); } } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
+    if (tdef.drawKind === 'measure') { ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[1].x, pts[1].y); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = st.fill; ctx.fillRect(Math.min(pts[0].x, pts[1].x), Math.min(pts[0].y, pts[1].y), Math.abs(pts[1].x - pts[0].x), Math.abs(pts[1].y - pts[0].y)); const dp = d.points[1].price - d.points[0].price, pct = d.points[0].price ? dp / d.points[0].price * 100 : 0; drawLabel(`${dp >= 0 ? '+' : ''}${dp.toFixed(state.pricePrecision)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`, (pts[0].x + pts[1].x) / 2, Math.min(pts[0].y, pts[1].y) - 6, st.color); const cs = state.candles; const idx0 = cs.findIndex(c => c.time >= d.points[0].time), idx1 = cs.findIndex(c => c.time >= d.points[1].time); if (idx0 >= 0 && idx1 >= 0) { const bars = Math.abs(idx1 - idx0); const dt = Math.abs(d.points[1].time - d.points[0].time); drawLabel(`${bars} bars · ${durFmt(dt)}`, (pts[0].x + pts[1].x) / 2, Math.max(pts[0].y, pts[1].y) + 14, st.color); } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
+    if (tdef.fib) { ctx.font = '10.5px -apple-system,Segoe UI,Roboto,sans-serif'; if (tdef.fib === 'retrace') { const x1 = Math.min(pts[0].x, pts[1].x), x2 = Math.max(pts[0].x, pts[1].x); for (const l of FIB_LEVELS) { const y = pts[1].y + (pts[0].y - pts[1].y) * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(x1, y); ctx.lineTo(x2, y); ctx.stroke(); if (x2 - x1 > 60) { const price = d.points[1].price + (d.points[0].price - d.points[1].price) * l; drawLabel(`${(l * 100).toFixed(1)}% · ${price.toFixed(state.pricePrecision)}`, x2 - 4, y - 1, st.color, 'right'); } } } else if (tdef.fib === 'ext') { for (const l of FIB_LEVELS) { const y = pts[1].y + (pts[1].y - pts[0].y) * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(pts[1].x, y); ctx.lineTo(pts[2].x, y); ctx.stroke(); drawLabel(`${(l * 100).toFixed(1)}%`, pts[2].x - 4, y - 1, st.color, 'right'); } } else if (tdef.fib === 'channel') { const dx = pts[1].x - pts[0].x, dy = pts[1].y - pts[0].y; const offX = pts[2].x - pts[0].x, offY = pts[2].y - pts[0].y; for (const l of FIB_LEVELS) { const sx = pts[0].x + offX * l, sy = pts[0].y + offY * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + dx, sy + dy); ctx.stroke(); const txt = `${(l * 100).toFixed(0)}%`; const w = ctx.measureText(txt).width + 10; ctx.fillStyle = 'rgba(10,14,22,.85)'; if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(sx + dx + 4, sy + dy - 8, w, 14, 3); ctx.fill(); } else ctx.fillRect(sx + dx + 4, sy + dy - 8, w, 14); ctx.fillStyle = st.color; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(txt, sx + dx + 8, sy + dy - 1); } } else if (tdef.fib === 'fan') { const a = Math.atan2(pts[1].y - pts[0].y, pts[1].x - pts[0].x), len = 4000; for (const l of FIB_LEVELS) { const ang = a * l; ctx.strokeStyle = l === 0 || l === 1 ? st.color : st.color + 'aa'; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y); ctx.lineTo(pts[0].x + Math.cos(ang) * len, pts[0].y + Math.sin(ang) * len); ctx.stroke(); } } else if (tdef.fib === 'time') { const base = pts[1].x - pts[0].x; for (const l of FIB_LEVELS.slice(1)) { const x = pts[0].x + base * l; ctx.strokeStyle = st.color + 'aa'; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, pane.h); ctx.stroke(); if (x > 0 && x < pane.w) drawLabel(String(l), x + 2, 14, st.color); } } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; return; }
     if (tdef.seg) { const segs = tdef.seg(pts, paneRect()); if (tdef.fillQuad && st.fill) { const q = tdef.fillQuad(pts); ctx.fillStyle = st.fill; ctx.beginPath(); ctx.moveTo(q[0].x, q[0].y); for (let i = 1; i < q.length; i++) ctx.lineTo(q[i].x, q[i].y); ctx.closePath(); ctx.fill(); } for (const [a, b] of segs) { if (!a || !b) continue; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } if (tdef.extraSeg) { if (tdef.dashExtra) ctx.setLineDash([4, 4]); for (const [a, b] of tdef.extraSeg(pts)) { ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } ctx.setLineDash([]); } }
     ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
-  function renderPreview(pts) { ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]); if (pts.length > 1) for (let i = 1; i < pts.length; i++) { ctx.beginPath(); ctx.moveTo(pts[i - 1].x, pts[i - 1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); } if (hover && pts.length) { ctx.beginPath(); ctx.moveTo(pts[pts.length - 1].x, pts[pts.length - 1].y); ctx.lineTo(hover.x, hover.y); ctx.stroke(); } ctx.setLineDash([]); for (const p of pts) { ctx.fillStyle = cssVar('--accent2'); ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill(); } }
+  function renderPreview(pts) { ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.4; ctx.setLineDash([6, 4]); if (pts.length > 1) for (let i = 1; i < pts.length; i++) { ctx.beginPath(); ctx.moveTo(pts[i-1].x, pts[i-1].y); ctx.lineTo(pts[i].x, pts[i].y); ctx.stroke(); } if (hover && pts.length) { ctx.beginPath(); ctx.moveTo(pts[pts.length-1].x, pts[pts.length-1].y); ctx.lineTo(hover.x, hover.y); ctx.stroke(); } ctx.setLineDash([]); for (const p of pts) { ctx.fillStyle = cssVar('--accent2'); ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill(); } }
   function renderHandles(pts) { for (const p of pts) { ctx.fillStyle = '#fff'; ctx.strokeStyle = cssVar('--accent2'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.rect(p.x - 4, p.y - 4, 8, 8); ctx.fill(); ctx.stroke(); } }
   function redraw() { if (!ctx || !cv) return; dpr = cv._dpr || window.devicePixelRatio || 1; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, $('#chartArea').clientWidth, $('#chartArea').clientHeight); pane = paneRect(); ctx.save(); ctx.beginPath(); ctx.rect(0, 0, pane.w, pane.h); ctx.clip(); for (const d of drawings) { if (d.visible === false) continue; const pts = d.points.map(xy); if (pts.some(p => !p)) continue; renderOne(d, pts); if (d.id === state.selectedId) renderHandles(pts); } if (state.tool && pending.length) renderPreview(pending.map(xy).filter(Boolean).concat(hover ? [hover] : [])); ctx.restore(); }
-  function hitTest(x, y) { const pt = { x, y }; for (let i = drawings.length - 1; i >= 0; i--) { const d = drawings[i]; if (d.visible === false) continue; const pts = d.points.map(xy); if (pts.some(p => !p)) continue; const tdef = TOOL_DEFS[d.type]; if (!tdef) continue; if (tdef.box) { const a = pts[0], b = pts[1]; if (insideBox(pt, a, b)) return { id: d.id }; } if (tdef.freehand) { for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k - 1], pts[k]) <= 8) return { id: d.id }; } if (tdef.hline) { if (Math.abs(pt.y - pts[0].y) <= 6) return { id: d.id }; } if (tdef.vline) { if (Math.abs(pt.x - pts[0].x) <= 6) return { id: d.id }; } if (tdef.seg) { for (const [a, b] of tdef.seg(pts, pane)) if (a && b && distSeg(pt, a, b) <= 7) return { id: d.id }; } if (tdef.drawKind === 'poly') { for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k - 1], pts[k]) <= 7) return { id: d.id }; } if (tdef.drawKind === 'text' || tdef.drawKind === 'note' || tdef.drawKind === 'marker') { if (dist(pt, pts[0]) <= 18) return { id: d.id }; } if (tdef.drawKind === 'measure' || tdef.drawKind === 'arrow') { if (distSeg(pt, pts[0], pts[1]) <= 8) return { id: d.id }; } } return null; }
+  function hitTest(x, y) { const pt = { x, y }; for (let i = drawings.length - 1; i >= 0; i--) { const d = drawings[i]; if (d.visible === false) continue; const pts = d.points.map(xy); if (pts.some(p => !p)) continue; const tdef = TOOL_DEFS[d.type]; if (!tdef) continue; if (tdef.box) { const a = pts[0], b = pts[1]; if (insideBox(pt, a, b)) return { id: d.id }; } if (tdef.freehand) { for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k-1], pts[k]) <= 8) return { id: d.id }; } if (tdef.hline) { if (Math.abs(pt.y - pts[0].y) <= 6) return { id: d.id }; } if (tdef.vline) { if (Math.abs(pt.x - pts[0].x) <= 6) return { id: d.id }; } if (tdef.seg) { for (const [a, b] of tdef.seg(pts, pane)) if (a && b && distSeg(pt, a, b) <= 7) return { id: d.id }; } if (tdef.drawKind === 'poly') { for (let k = 1; k < pts.length; k++) if (distSeg(pt, pts[k-1], pts[k]) <= 7) return { id: d.id }; } if (tdef.drawKind === 'text' || tdef.drawKind === 'note' || tdef.drawKind === 'marker') { if (dist(pt, pts[0]) <= 18) return { id: d.id }; } if (tdef.drawKind === 'measure' || tdef.drawKind === 'arrow') { if (distSeg(pt, pts[0], pts[1]) <= 8) return { id: d.id }; } if (tdef.drawKind === 'position') { const pr2 = paneRect(); const x1 = pts[0].x, x2 = Math.min(pr2.w, x1 + 90); const xs = Math.min(x1, x2), xe = Math.max(x1, x2); const ys = [pts[0].y, pts[1].y, pts[2].y]; const ymin = Math.min(...ys), ymax = Math.max(...ys); if (pt.x >= xs && pt.x <= xe && pt.y >= ymin && pt.y <= ymax) return { id: d.id }; } } return null; }
   function hitHandle(x, y, id) { const d = drawings.find(z => z.id === id); if (!d) return null; const pts = d.points.map(xy); for (let i = 0; i < pts.length; i++) if (pts[i] && Math.hypot(pts[i].x - x, pts[i].y - y) <= 8) return i; return null; }
   const snapshot = () => JSON.stringify(drawings);
   function pushUndo() { undoStack.push(snapshot()); if (undoStack.length > 60) undoStack.shift(); redoStack = []; }
@@ -1066,28 +1099,12 @@ const Draw = (() => {
   function redo() { if (!redoStack.length) return; undoStack.push(snapshot()); state.drawings = drawings = JSON.parse(redoStack.pop()); sync(); }
   function sync() { updateSelBar(); redraw(); save(); }
   const save = debounce(() => App.persistDrawings(), 350);
-  function setTool(kind) {
-    state.tool = kind; pending = []; hover = null;
-    $$('#toolRail .tool-btn').forEach(b => { const primary = b.dataset.tool; const hasSub = b.dataset.sub === '1'; b.classList.toggle('active', primary === kind || (hasSub && b.dataset.primary === kind)); });
-    cv.classList.toggle('active', !!kind || !!state.selectedId);
-    cv.classList.toggle('tool', !!kind && kind !== 'cursor' && kind !== 'eraser');
-    cv.classList.toggle('eraser', kind === 'eraser');
-    cv.style.cursor = kind === 'eraser' ? 'cell' : (kind && kind !== 'cursor' ? 'crosshair' : 'default');
-    if (kind === 'cursor') state.tool = null;
-    redraw();
-  }
-  function finishDrawing() {
-    const kind = state.tool; if (!kind || !pending.length) return;
-    const tdef = TOOL_DEFS[kind]; if (!tdef) return;
-    const pts = tdef.n ? pending.slice(0, tdef.n) : pending.slice();
-    if (tdef.n && pts.length < tdef.n) { pending = []; redraw(); return; }
-    const d = { id: uid(), type: kind, points: pts, style: defaultStyle(kind), visible: true };
-    if (tdef.textPrompt) { const txt = prompt(tdef.textPrompt, ''); if (txt === null) { pending = []; redraw(); return; } d.style.text = txt || 'Note'; }
-    if (tdef.markerPrompt) { const g = prompt(tdef.markerPrompt, '◆'); if (g === null) { pending = []; redraw(); return; } d.style.glyph = g || '◆'; }
-    pushUndo(); drawings.push(d); state.selectedId = d.id; pending = []; hover = null; sync();
-  }
+  function setTool(kind) { state.tool = kind; pending = []; hover = null; $$('#toolRail .tool-btn').forEach(b => { const primary = b.dataset.tool; const hasSub = b.dataset.sub === '1'; b.classList.toggle('active', primary === kind || (hasSub && b.dataset.primary === kind)); }); cv.classList.toggle('active', !!kind || !!state.selectedId || (AI && AI.cfg && AI.cfg.active)); cv.classList.toggle('tool', !!kind && kind !== 'cursor' && kind !== 'eraser'); cv.classList.toggle('eraser', kind === 'eraser'); cv.style.cursor = kind === 'eraser' ? 'cell' : (kind && kind !== 'cursor' ? 'crosshair' : 'default'); if (kind === 'cursor') state.tool = null; redraw(); }
+  function finishDrawing() { const kind = state.tool; if (!kind || !pending.length) return; const tdef = TOOL_DEFS[kind]; if (!tdef) return; let pts = tdef.n ? pending.slice(0, tdef.n) : pending.slice(); // dedupe polygon last point if identical
+    if (pts.length >= 2) { const a = pts[pts.length-2], b = pts[pts.length-1]; if (a.time === b.time && a.price === b.price) pts.pop(); } if (tdef.n && pts.length < tdef.n) { pending = []; redraw(); return; } const d = { id: uid(), type: kind, points: pts, style: defaultStyle(kind), visible: true }; if (tdef.textPrompt) { const txt = prompt(tdef.textPrompt, ''); if (txt === null) { pending = []; redraw(); return; } d.style.text = txt || 'Note'; } if (tdef.markerPrompt) { const g = prompt(tdef.markerPrompt, '◆'); if (g === null) { pending = []; redraw(); return; } d.style.glyph = g || '◆'; } pushUndo(); drawings.push(d); state.selectedId = d.id; pending = []; hover = null; sync(); }
   function onDown(e) {
     if (e.button !== 0) return;
+    e.preventDefault(); // prevent text selection
     const p = evPos(e);
     if (state.tool === 'eraser') { const hit = hitTest(p.x, p.y); if (hit) { pushUndo(); state.drawings = drawings = drawings.filter(d => d.id !== hit.id); state.selectedId = null; sync(); } return; }
     if (state.tool && TOOL_DEFS[state.tool] && TOOL_DEFS[state.tool].freehand) { pushUndo(); const d = { id: uid(), type: state.tool, points: [xyToData(p.x, p.y)], style: defaultStyle(state.tool), visible: true }; drawings.push(d); state.selectedId = d.id; drag = { id: d.id, freehand: true, lastX: p.x, lastY: p.y }; cv.setPointerCapture(e.pointerId); redraw(); return; }
@@ -1096,9 +1113,11 @@ const Draw = (() => {
       const hit = hitTest(p.x, p.y);
       if (hit) { state.selectedId = hit.id; pushUndo(); const d = drawings.find(z => z.id === hit.id); drag = { id: hit.id, handle: null, start: xyToData(p.x, p.y), orig: JSON.parse(JSON.stringify(d.points)) }; cv.setPointerCapture(e.pointerId); updateSelBar(); redraw(); return; }
       // Try AI hit test
-      const aiHit = AI.hitTest(p.x, p.y);
-      if (aiHit) { AI.showExplanation(aiHit); return; }
-      state.selectedId = null; cv.classList.remove('active'); updateSelBar(); redraw(); return;
+      if (AI && AI.cfg && AI.cfg.active) { const aiHit = AI.hitTest(p.x, p.y); if (aiHit) { AI.showExplanation(aiHit); return; } }
+      state.selectedId = null; updateSelBar(); redraw();
+      // FIX: keep canvas active if cursor was armed (don't remove)
+      if (state.tool === 'cursor' || state.tool === null) cv.classList.add('active');
+      return;
     }
     const pt = xyToData(p.x, p.y); pending.push(pt);
     const tdef = TOOL_DEFS[state.tool];
@@ -1117,57 +1136,32 @@ const Draw = (() => {
     }
     if (state.tool) { hover = p; redraw(); }
   }
-  function onUp(e) { if (drag) { drag = null; try { cv.releasePointerCapture(e.pointerId); } catch (err) {} sync(); } }
+  function onUp(e) { if (drag) { try { cv.releasePointerCapture(e.pointerId); } catch (err) {} drag = null; sync(); } }
+  function onCancel() { if (drag) { drag = null; sync(); } }
   function onDbl(e) { if (state.tool && TOOL_DEFS[state.tool] && TOOL_DEFS[state.tool].closeOnDbl && pending.length >= 3) finishDrawing(); else if (state.tool && pending.length) finishDrawing(); }
-  function deleteSelected() { if (!state.selectedId) return; pushUndo(); state.drawings = drawings = drawings.filter(d => d.id !== state.selectedId); state.selectedId = null; cv.classList.remove('active'); updateSelBar(); sync(); }
+  function deleteSelected() { if (!state.selectedId) return; pushUndo(); state.drawings = drawings = drawings.filter(d => d.id !== state.selectedId); state.selectedId = null; updateSelBar(); sync(); }
   function duplicateSelected() { const d = drawings.find(z => z.id === state.selectedId); if (!d) return; pushUndo(); const n = JSON.parse(JSON.stringify(d)); n.id = uid(); const dt = state.candles[1] ? state.candles[1].time - state.candles[0].time : 60; n.points = n.points.map(p => ({ time: p.time + dt * 3, price: p.price })); drawings.push(n); state.selectedId = n.id; sync(); }
   function updateSelBar() { const bar = $('#selBar'); const d = drawings.find(z => z.id === state.selectedId); if (!d) { bar.classList.remove('show'); return; } bar.classList.add('show'); $('#selColor').value = toHex((d.style && d.style.color) || '#5b8cff'); $('#selWidth').value = String((d.style && d.style.width) || 1.6); const pr = paneRect(); const pts = d.points.map(xy).filter(Boolean); const anchor = pts[0] || { x: 60, y: 60 }; bar.style.left = clamp(anchor.x + 12, 8, pr.w - 200) + 'px'; bar.style.top = clamp(anchor.y + 12, 8, pr.h - 46) + 'px'; }
   function toHex(c) { if (!c) return '#5b8cff'; if (c[0] === '#') return c.length === 7 ? c : '#5b8cff'; return '#5b8cff'; }
-  function boot(cvEl) { cv = cvEl; ctx = cv.getContext('2d'); cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp); cv.addEventListener('dblclick', onDbl); $('#selColor').addEventListener('input', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.color = e.target.value; redraw(); save(); } }); $('#selWidth').addEventListener('change', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.width = parseFloat(e.target.value); redraw(); save(); } }); $('#selDel').addEventListener('click', deleteSelected); $('#selDup').addEventListener('click', duplicateSelected); }
+  function boot(cvEl) {
+    cv = cvEl; ctx = cv.getContext('2d');
+    cv.addEventListener('pointerdown', onDown);
+    cv.addEventListener('pointermove', onMove);
+    cv.addEventListener('pointerup', onUp);
+    cv.addEventListener('pointercancel', onCancel);
+    cv.addEventListener('lostpointercapture', onCancel);
+    cv.addEventListener('dblclick', onDbl);
+    window.addEventListener('blur', onCancel);
+    cv.addEventListener('contextmenu', e => e.preventDefault());
+    $('#selColor').addEventListener('input', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.color = e.target.value; redraw(); save(); } });
+    $('#selWidth').addEventListener('change', e => { const d = drawings.find(z => z.id === state.selectedId); if (d) { d.style.width = parseFloat(e.target.value); redraw(); save(); } });
+    $('#selDel').addEventListener('click', deleteSelected);
+    $('#selDup').addEventListener('click', duplicateSelected);
+  }
   return { boot, redraw, setSeries: s => { series = s; redraw(); }, loadForSymbol(list) { drawings = list || []; state.drawings = drawings; state.selectedId = null; pending = []; undoStack = []; redoStack = []; updateSelBar(); redraw(); }, getDrawings: () => drawings, setTool, deleteSelected, duplicateSelected, undo, redo };
 })();
 
-const FIB_LEVELS = [0, 0.236, 0.382, 0.5, 0.618, 0.786, 1, 1.272, 1.618];
-const TOOL_DEFS = {
-  cursor: { n: 0, name: 'Cursor / Select', icon: '↖', primary: true },
-  trend: { n: 2, name: 'Trend Line', icon: '╱', seg: p => [[p[0], p[1]]] },
-  ray: { n: 2, name: 'Ray', icon: '⇢', seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y; if (dx === 0 && dy === 0) return [[p[0], p[1]]]; const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy); return [[p[0], { x: p[0].x + dx * t, y: p[0].y + dy * t }]]; } },
-  extended: { n: 2, name: 'Extended Line', icon: '↔', seg: (p, pr) => { const dx = p[1].x - p[0].x, dy = p[1].y - p[0].y; if (dx === 0 && dy === 0) return [[p[0], p[1]]]; const t = Math.max(pr.w, pr.h) * 3 / Math.hypot(dx, dy); return [[{ x: p[0].x - dx * t, y: p[0].y - dy * t }, { x: p[1].x + dx * t, y: p[1].y + dy * t }]]; } },
-  channel: { n: 3, name: 'Parallel Channel', icon: '▱', seg: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y }; return [[p[0], p[1]], [p[2], { x: p[1].x + off.x, y: p[1].y + off.y }]]; }, fillQuad: p => { const off = { x: p[2].x - p[0].x, y: p[2].y - p[0].y }; return [p[0], p[1], { x: p[1].x + off.x, y: p[1].y + off.y }, p[2]]; } },
-  hline: { n: 1, name: 'Horizontal Line', icon: '─', hline: true },
-  vline: { n: 1, name: 'Vertical Line', icon: '│', vline: true },
-  fib: { n: 2, name: 'Fib Retracement', icon: '𝐹', fib: 'retrace' },
-  fibext: { n: 3, name: 'Fib Extension', icon: '↗', fib: 'ext' },
-  fibfan: { n: 2, name: 'Fib Fan', icon: '⌒', fib: 'fan' },
-  fibtime: { n: 2, name: 'Fib Time Zones', icon: '⏱', fib: 'time' },
-  rect: { n: 2, name: 'Rectangle', icon: '▭', box: true, drawKind: 'rect' },
-  ellipse: { n: 2, name: 'Ellipse', icon: '◯', box: true, drawKind: 'ellipse' },
-  triangle: { n: 3, name: 'Triangle', icon: '△', drawKind: 'poly', polyPts: 3 },
-  text: { n: 1, name: 'Text Note', icon: 'T', textPrompt: 'Note text', drawKind: 'text' },
-  note: { n: 1, name: 'Sticky Note', icon: '📌', textPrompt: 'Note text', drawKind: 'note' },
-  marker: { n: 1, name: 'Marker', icon: '◆', drawKind: 'marker', markerPrompt: 'Marker glyph' },
-  arrow: { n: 2, name: 'Arrow', icon: '→', drawKind: 'arrow' },
-  pencil: { n: 0, name: 'Pencil', icon: '✎', freehand: true, freehandStyle: { width: 1.8 } },
-  brush: { n: 0, name: 'Brush', icon: '🖌', freehand: true, freehandStyle: { width: 3 } },
-  highlighter: { n: 0, name: 'Highlighter', icon: '🖍', freehand: true, freehandStyle: { width: 14, alpha: 0.35, blend: 'multiply' } },
-  eraser: { n: 0, name: 'Eraser', icon: '⌫', erase: true },
-  long: { n: 3, name: 'Long Position', icon: '▲', drawKind: 'position', dir: 'long' },
-  short: { n: 3, name: 'Short Position', icon: '▼', drawKind: 'position', dir: 'short' },
-  measure: { n: 2, name: 'Measure Range', icon: '⇕', drawKind: 'measure' },
-};
-const TOOL_GROUPS = [
-  { id: 'cursor', primary: 'cursor' },
-  { id: 'trend', primary: 'trend', sub: ['trend', 'ray', 'extended'] },
-  { id: 'hline' }, { id: 'vline' },
-  { id: 'channels', primary: 'channel', sub: ['channel'], sep: true },
-  { id: 'fib', primary: 'fib', sub: ['fib', 'fibext', 'fibfan', 'fibtime'] },
-  { id: 'shapes', primary: 'rect', sub: ['rect', 'ellipse', 'triangle'], sep: true },
-  { id: 'annotate', primary: 'text', sub: ['text', 'note', 'marker'] },
-  { id: 'arrow' },
-  { id: 'freehand', primary: 'pencil', sub: ['pencil', 'brush', 'highlighter'], sep: true },
-  { id: 'eraser' },
-  { id: 'position', primary: 'long', sub: ['long', 'short', 'measure'] },
-];
+/* ===== TOOL RAIL ===== */
 function renderToolRail() {
   const rail = $('#toolRail'); let html = '';
   for (const g of TOOL_GROUPS) { const defn = TOOL_DEFS[g.primary || g.id]; if (!defn) continue; if (g.sep) html += '<div class="tool-sep"></div>'; const hasSub = g.sub && g.sub.length > 1; html += `<button class="tool-btn" data-tool="${g.primary || g.id}" data-sub="${hasSub ? '1' : '0'}" data-primary="${g.primary || g.id}" title="${defn.name}"><span>${defn.icon}</span>${hasSub ? '<span class="chev" data-chev="1">▾</span>' : ''}</button>`; }
@@ -1176,9 +1170,9 @@ function renderToolRail() {
 }
 function openToolFlyout(group, anchorBtn) { const fly = $('#toolFlyout'); fly.innerHTML = group.sub.map(tid => { const d = TOOL_DEFS[tid]; if (!d) return ''; return `<button class="tool-item ${state.tool === tid ? 'active' : ''}" data-tool="${tid}"><span class="tic">${d.icon}</span><span>${d.name}</span></button>`; }).join(''); const rect = anchorBtn.getBoundingClientRect(); fly.style.top = rect.top + 'px'; fly.style.left = '50px'; fly.classList.add('show'); fly.onclick = e => { const item = e.target.closest('[data-tool]'); if (!item) return; Draw.setTool(item.dataset.tool); fly.classList.remove('show'); }; }
 
-/* ===== FLYOUTS (preserved + AI) ===== */
+/* ===== FLYOUTS ===== */
 function closeAllFlyouts(except) { ['#symbolFlyout', '#indicatorFlyout', '#layoutFlyout', '#toolFlyout', '#aiFlyout'].forEach(id => { if (id !== except) $(id).classList.remove('show'); }); }
-document.addEventListener('click', e => { if (!e.target.closest('.flyout') && !e.target.closest('#toolRail') && !e.target.closest('#symbolBtn') && !e.target.closest('#indBtn') && !e.target.closest('#layBtn') && !e.target.closest('#aiBtn')) { closeAllFlyouts(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.flyout') && !e.target.closest('#toolRail') && !e.target.closest('#symbolBtn') && !e.target.closest('#indBtn') && !e.target.closest('#layBtn') && !e.target.closest('#aiBtn')) closeAllFlyouts(); });
 
 function openSymbolFlyout() { closeAllFlyouts('#symbolFlyout'); const fly = $('#symbolFlyout'); fly.innerHTML = `<div class="flyout-header"><span>Symbols</span><span class="flyout-close" data-x>✕</span></div><div class="market-tabs"><button class="mkt-tab ${state.market === 'crypto' ? 'active' : ''}" data-mkt="crypto">Crypto</button><button class="mkt-tab ${state.market === 'forex' ? 'active' : ''}" data-mkt="forex">Forex</button></div><div class="exch-row" id="exchRow"></div><div style="padding:8px 10px"><input id="symSearch" type="text" placeholder="Search…" style="width:100%;height:28px;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:0 9px;outline:none;font-size:12px"></div><div class="flyout-body" id="symList"></div>`; fly.classList.add('show'); fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show'); fly.querySelectorAll('.mkt-tab').forEach(t => t.onclick = () => { state.market = t.dataset.mkt; openSymbolFlyout(); }); renderExchChips(); renderSymList(); fly.querySelector('#symSearch').addEventListener('input', debounce(renderSymList, 100)); setTimeout(() => fly.querySelector('#symSearch').focus(), 30); }
 function renderExchChips() { const row = $('#exchRow'); if (!row) return; if (state.market !== 'crypto') { row.innerHTML = '<span style="font-size:10.5px;color:var(--muted)">ECB · Frankfurter (daily)</span>'; return; } row.innerHTML = EXCHANGES.map(x => `<button class="exch-chip ${state.exchange === x ? 'active' : ''}" data-ex="${x}">${x === 'all' ? 'All' : x[0].toUpperCase() + x.slice(1)}</button>`).join(''); row.onclick = e => { const b = e.target.closest('[data-ex]'); if (b) { state.exchange = b.dataset.ex; renderExchChips(); renderSymList(); } }; }
@@ -1192,34 +1186,25 @@ function toHex(c) { if (!c) return '#2f6bff'; if (c[0] === '#') return c.length 
 async function openLayoutFlyout() { closeAllFlyouts('#layoutFlyout'); const fly = $('#layoutFlyout'); fly.innerHTML = `<div class="flyout-header"><span>Layouts</span><span class="flyout-close" data-x>✕</span></div><div class="save-row"><input id="newLayName" type="text" placeholder="Layout name…"><button class="btn primary" id="saveLayBtn">Save</button></div><div class="flyout-body" id="layList"></div>`; fly.classList.add('show'); fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show'); renderLayoutList(); fly.querySelector('#saveLayBtn').onclick = async () => { const nm = (fly.querySelector('#newLayName').value || '').trim() || `${state.symbol.name} ${TF_LABEL[state.timeframe]}`; await saveLayout(nm); fly.querySelector('#newLayName').value = ''; renderLayoutList(); }; }
 async function renderLayoutList() { const list = $('#layList'); if (!list) return; const layouts = await listLayouts(); if (!layouts.length) { list.innerHTML = `<div class="flyout-note">No saved layouts yet</div>`; return; } list.innerHTML = layouts.map(l => `<div class="layout-item"><div class="info"><div class="nm">${esc(l.name)}</div><div class="meta">${esc(l.symbol || '')} · ${TF_LABEL[l.timeframe] || l.timeframe} · ${(l.drawings || []).length} drawings</div></div><button class="ibtn" data-load="${esc(l.name)}">↺</button><button class="ibtn" data-exp="${esc(l.name)}">↓</button><button class="ibtn" data-del="${esc(l.name)}">✕</button></div>`).join(''); list.onclick = async e => { const load = e.target.closest('[data-load]'), exp = e.target.closest('[data-exp]'), del = e.target.closest('[data-del]'); if (load) { closeAllFlyouts(); await loadLayoutByName(load.dataset.load); } if (exp) { const l = (await listLayouts()).find(x => x.name === exp.dataset.exp); if (!l) return; const blob = new Blob([JSON.stringify(l, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `tradedesk-${l.name.replace(/[^\w-]+/g, '_')}.json`; a.click(); URL.revokeObjectURL(a.href); } if (del) { await idbDel('layouts', del.dataset.del); renderLayoutList(); } }; }
 
-/* ===== AI FLYOUT ===== */
+/* AI flyout */
 function openAIFlyout() {
   closeAllFlyouts('#aiFlyout');
   const fly = $('#aiFlyout');
+  const modes = ['detection','autodraw','live','deep','educational'];
   fly.innerHTML = `
-    <div class="flyout-header"><span>✨ AI Market Intelligence</span><span class="flyout-close" data-x>✕</span></div>
+    <div class="flyout-header"><span>✨ AI Intelligence</span><span class="flyout-close" data-x>✕</span></div>
     <div class="ai-tabs">
-      <button class="ai-tab ${AI.cfg.mode === 'detection' ? 'active' : ''}" data-mode="detection">Detection</button>
-      <button class="ai-tab ${AI.cfg.mode === 'autodraw' ? 'active' : ''}" data-mode="autodraw">Auto-Draw</button>
-      <button class="ai-tab ${AI.cfg.mode === 'live' ? 'active' : ''}" data-mode="live">Live</button>
-      <button class="ai-tab ${AI.cfg.mode === 'deep' ? 'active' : ''}" data-mode="deep">Deep</button>
-      <button class="ai-tab ${AI.cfg.mode === 'educational' ? 'active' : ''}" data-mode="educational">Educational</button>
+      ${modes.map(m => `<button class="ai-tab ${AI.cfg.mode === m ? 'active' : ''}" data-mode="${m}">${m.charAt(0).toUpperCase() + m.slice(1)}</button>`).join('')}
     </div>
+    <div class="ai-section"><h4>Modules</h4><div id="aiModules"></div></div>
+    <div class="ai-section"><h4>Layers</h4><div id="aiLayers"></div></div>
     <div class="ai-section">
-      <h4>Modules (individual ON/OFF)</h4>
-      <div id="aiModules"></div>
-    </div>
-    <div class="ai-section">
-      <h4>Chart Layers</h4>
-      <div id="aiLayers"></div>
-    </div>
-    <div class="ai-section">
-      <h4>Detection Sensitivity</h4>
-      <div class="ai-slider-row"><label>Confidence threshold</label><input type="range" id="aiConf" min="0.3" max="0.95" step="0.05" value="${AI.cfg.confidence}"><span class="val" id="aiConfVal">${(AI.cfg.confidence * 100).toFixed(0)}%</span></div>
-      <div class="ai-slider-row"><label>Pivot lookback</label><input type="range" id="aiSens" min="2" max="7" step="1" value="${AI.cfg.sensitivity}"><span class="val" id="aiSensVal">${AI.cfg.sensitivity}</span></div>
+      <h4>Sensitivity</h4>
+      <div class="ai-slider-row"><label>Confidence</label><input type="range" id="aiConf" min="0.3" max="0.95" step="0.05" value="${AI.cfg.confidence}"><span class="val" id="aiConfVal">${(AI.cfg.confidence*100).toFixed(0)}%</span></div>
+      <div class="ai-slider-row"><label>Pivot Lookback</label><input type="range" id="aiSens" min="2" max="7" step="1" value="${AI.cfg.sensitivity}"><span class="val" id="aiSensVal">${AI.cfg.sensitivity}</span></div>
     </div>
     <div class="ai-action-row">
-      <button class="btn ai" id="aiRun">Run Analysis</button>
+      <button class="btn ai" id="aiRun">${AI.cfg.active ? 'Re-run' : 'Run'}</button>
       <button class="btn" id="aiValidate">Validate</button>
       <button class="btn" id="aiClear">Clear</button>
     </div>
@@ -1228,37 +1213,29 @@ function openAIFlyout() {
   fly.classList.add('show');
   fly.querySelector('[data-x]').onclick = () => fly.classList.remove('show');
   fly.querySelectorAll('.ai-tab').forEach(t => t.onclick = () => {
-    AI.cfg.mode = t.dataset.mode;
+    AI.setMode(t.dataset.mode);
     fly.querySelectorAll('.ai-tab').forEach(x => x.classList.toggle('active', x === t));
-    if (AI.cfg.active) AI.run();
+    const runBtn = $('#aiRun'); if (runBtn) runBtn.textContent = 'Re-run';
   });
   renderAIModules(); renderAILayers();
   $('#aiConf').oninput = e => { AI.cfg.confidence = parseFloat(e.target.value); $('#aiConfVal').textContent = (AI.cfg.confidence * 100).toFixed(0) + '%'; };
   $('#aiSens').oninput = e => { AI.cfg.sensitivity = parseInt(e.target.value); $('#aiSensVal').textContent = AI.cfg.sensitivity; };
-  $('#aiRun').onclick = () => AI.run();
+  $('#aiRun').onclick = () => { if (!AI.cfg.active) AI.enable(); else AI.run(); $('#aiRun').textContent = 'Re-run'; };
   $('#aiValidate').onclick = () => AI.validate();
-  $('#aiClear').onclick = () => { AI.clear(); renderAIStats(); };
-  renderAIStats();
+  $('#aiClear').onclick = () => AI.clear();
+  AI.updateStats();
 }
 function renderAIModules() {
   const el = $('#aiModules'); if (!el) return;
-  const mods = [['structure', 'Market Structure', 'real'], ['liquidity', 'Liquidity Levels', 'real'], ['ict', 'ICT / SMC (FVG, OB)', 'real'], ['trendlines', 'Trendlines', 'real'], ['sr', 'Support / Resistance', 'real'], ['patterns', 'Patterns (H&S, Double)', 'real'], ['volume', 'Volume Profile (POC/VAH/VAL)', 'real'], ['divergence', 'RSI Divergence', 'real'], ['sessions', 'Session Levels', 'real'], ['opportunities', 'Opportunities', 'est'], ['regime', 'Regime Classification', 'real'], ['fib', 'Fibonacci (auto)', 'real']];
-  el.innerHTML = mods.map(([k, l, t]) => `<div class="ai-toggle"><input type="checkbox" id="mod_${k}" ${AI.cfg.modules[k] ? 'checked' : ''}><label for="mod_${k}">${l}<span class="badge ${t === 'real' ? 'real' : 'est'}">${t === 'real' ? 'detected' : 'scenario'}</span></label></div>`).join('');
+  const mods = [['structure','Market Structure','real'],['trendlines','Trendlines','real'],['liquidity','Liquidity','real'],['ict','ICT / SMC','real'],['sr','Support/Resistance','real'],['patterns','Patterns','real'],['volume','Volume Profile','real'],['divergence','RSI Divergence','real'],['sessions','Sessions','real'],['opportunities','Opportunities','scenario']];
+  el.innerHTML = mods.map(([k, l, t]) => `<div class="ai-toggle"><input type="checkbox" id="mod_${k}" ${AI.cfg.modules[k] ? 'checked' : ''}><label for="mod_${k}">${l}<span class="badge ${t === 'real' ? 'real' : 'est'}">${t}</span></label></div>`).join('');
   el.onchange = () => { for (const [k] of mods) AI.cfg.modules[k] = $('#mod_' + k).checked; };
 }
 function renderAILayers() {
   const el = $('#aiLayers'); if (!el) return;
-  const layers = [['structure', '#2f6bff'], ['liquidity', '#f0a020'], ['ict', '#a855f7'], ['trendlines', '#26c6da'], ['sr', '#ef5350'], ['patterns', '#26a69a'], ['volume', '#ab47bc'], ['divergence', '#fbbf24'], ['fib', '#c084fc'], ['sessions', '#06b6d4'], ['opportunities', '#10b981']];
+  const layers = [['structure','#2f6bff'],['trendlines','#26c6da'],['liquidity','#f0a020'],['ict','#a855f7'],['sr','#ef5350'],['patterns','#26a69a'],['volume','#ab47bc'],['divergence','#fbbf24'],['sessions','#06b6d4'],['opportunities','#10b981']];
   el.innerHTML = layers.map(([k, col]) => `<div class="ai-layer-row"><input type="checkbox" id="ly_${k}" ${AI.cfg.layers[k] ? 'checked' : ''}><span class="swatch" style="background:${col}"></span><label for="ly_${k}">${k.charAt(0).toUpperCase() + k.slice(1)}</label></div>`).join('');
   el.onchange = () => { for (const [k] of layers) AI.cfg.layers[k] = $('#ly_' + k).checked; AI.redraw(); };
-}
-function renderAIStats() {
-  const el = $('#aiStats'); if (!el) return;
-  const counts = {}; for (const r of AI.results) counts[r.layer] = (counts[r.layer] || 0) + 1;
-  const total = AI.results.length;
-  const active = AI.cfg.active;
-  el.innerHTML = `<div style="display:flex;justify-content:space-between"><span>Status: <b>${active ? 'Active' : 'Inactive'}</b></span><span>Detections: <b>${total}</b></span></div>` +
-    (total ? Object.entries(counts).map(([k, v]) => `<div style="display:flex;justify-content:space-between;font-size:10px;padding:2px 0"><span>· ${k}</span><span>${v}</span></div>`).join('') : '<div style="margin-top:6px;color:var(--muted)">Press Run Analysis to scan the chart.</div>');
 }
 
 /* ===== MODALS ===== */
@@ -1302,13 +1279,35 @@ async function loadSymbol(sym, tf, { restore = true } = {}) {
     const last = candles[candles.length - 1]; setLegend(last, candles[candles.length - 2]);
     setStatus(`${sym.exchange} · ${note} · ${candles.length} bars · last ${new Date(last.time * 1000).toLocaleString()}`, sym.venue === 'frankfurter' ? 'warn' : '');
     state.loading = false;
-    // Re-run AI if active
     if (AI.cfg.active) AI.run();
     startPolling();
   } catch (e) { console.error(e); state.loading = false; setStatus('Data error: ' + e.message, 'err'); toast('Failed: ' + e.message, 4000); }
 }
 let pollTimer = null;
-function startPolling() { clearInterval(pollTimer); if (!state.symbol || state.symbol.venue === 'frankfurter') return; pollTimer = setInterval(async () => { if (document.hidden || state.loading || !state.symbol) return; try { const sym = state.symbol, tf = state.timeframe; if (sym.venue === 'binance') { const srcTf = tf === '45m' ? '15m' : tf; const rows = await fetchJSON(`${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${srcTf}&limit=2`, { proxies: false }); if (!rows.length) return; const r = rows[rows.length - 1]; const c = normCandle(Math.floor(r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5]); const arr = state.candles; if (arr.length && c.time === arr[arr.length - 1].time) arr[arr.length - 1] = c; else if (c.time > arr[arr.length - 1].time) arr.push(c); mainSeries.update(seriesDataFor([c], state.chartType)[0]); } } catch (e) {} }, 15000); }
+const debouncedAIRun = debounce(() => { if (AI.cfg.active && !state.loading) AI.run(); }, 1500);
+function startPolling() {
+  clearInterval(pollTimer);
+  if (!state.symbol || state.symbol.venue === 'frankfurter') return;
+  pollTimer = setInterval(async () => {
+    if (document.hidden || state.loading || !state.symbol) return;
+    try {
+      const sym = state.symbol, tf = state.timeframe;
+      if (sym.venue === 'binance') {
+        const srcTf = tf === '45m' ? '15m' : tf;
+        const rows = await fetchJSON(`${BINANCE_BASE}/api/v3/klines?symbol=${sym.symbol}&interval=${srcTf}&limit=2`, { proxies: false });
+        if (!rows.length) return;
+        const r = rows[rows.length - 1];
+        const c = normCandle(Math.floor(r[0] / 1000), +r[1], +r[2], +r[3], +r[4], +r[5]);
+        const arr = state.candles;
+        if (arr.length && c.time === arr[arr.length - 1].time) arr[arr.length - 1] = c;
+        else if (c.time > arr[arr.length - 1].time) arr.push(c);
+        mainSeries.update(seriesDataFor([c], state.chartType)[0]);
+        // AI re-runs on new candle (debounced)
+        debouncedAIRun();
+      }
+    } catch (e) {}
+  }, 15000);
+}
 
 /* ===== UI WIRING ===== */
 function renderTfPills() { const isFx = state.symbol && state.symbol.venue === 'frankfurter'; const pills = $('#tfPills'); const common = TF_COMMON.filter(t => !(isFx && !['1d', '1w', '1M'].includes(t))); pills.innerHTML = common.map(t => `<button class="tf-pill ${state.timeframe === t ? 'active' : ''}" data-tf="${t}">${TF_LABEL[t]}</button>`).join('') + `<button class="tf-more" id="tfMoreBtn" title="More timeframes">▾</button>`; pills.onclick = e => { const b = e.target.closest('.tf-pill'); if (b) { setTimeframe(b.dataset.tf); return; } if (e.target.closest('#tfMoreBtn')) openTfMenu(); }; }
@@ -1336,11 +1335,11 @@ document.addEventListener('keydown', e => {
 });
 
 async function init() {
-  applyTheme(); initChart(); Draw.boot($('#drawCanvas')); AI.setSeries(mainSeries); renderToolRail(); Draw.setTool(null);
+  applyTheme(); initChart(); Draw.boot($('#drawCanvas')); renderToolRail(); Draw.setTool(null);
   $('#symbolBtn').onclick = openSymbolFlyout;
   $('#indBtn').onclick = openIndicatorFlyout;
   $('#layBtn').onclick = openLayoutFlyout;
-  $('#aiBtn').onclick = openAIFlyout;
+  $('#aiBtn').onclick = () => { openAIFlyout(); if (!AI.cfg.active) AI.enable(); };
   $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
   $('#presentBtn').onclick = togglePresentation; $('#presentExit').onclick = togglePresentation;
   $('#fsBtn').onclick = toggleFullscreen;
