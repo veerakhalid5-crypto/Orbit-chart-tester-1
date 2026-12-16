@@ -433,7 +433,7 @@ function addIndicator(id) { const defn = IND[id]; if (!defn) return; const param
 function removeIndicator(u) { state.indicators = state.indicators.filter(i => i.uid !== u); rebuildIndicators(); renderIndicatorFlyout(); App.saveChartState(); }
 function setIndicatorVisible(u, v) { const i = state.indicators.find(x => x.uid === u); if (!i) return; i.visible = v; rebuildIndicators(); App.saveChartState(); }
 
-/* ===== ENHANCED AI ENGINE (STRUCTURE + PRICE ACTION + SMC + LIQUIDITY) ===== */
+/* ===== INSTITUTIONAL AI ENGINE (DEMAND/SUPPLY, PREMIUM/DISCOUNT, IDM, STRUCTURE & PRICE ACTION) ===== */
 const AI = (() => {
   const cfg = {
     active: false, mode: 'autodraw', confidence: 0.5, sensitivity: 3,
@@ -491,7 +491,7 @@ const AI = (() => {
       if (cfg.active && results.length) {
         sum.classList.add('on');
         const opps = results.filter(r => r.kind === 'opportunity').length;
-        let sh = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI Structure &amp; PA</span><b>${results.length}</b></div>`;
+        let sh = `<div class="row" style="font-weight:700;margin-bottom:4px"><span>✨ AI Institutional</span><b>${results.length}</b></div>`;
         if (opps) sh += `<div class="row"><span>Setups</span><b>${opps}</b></div>`;
         for (const [l, c] of Object.entries(counts)) sh += `<div class="row"><span>${l}</span><b>${c}</b></div>`;
         sum.innerHTML = sh;
@@ -620,6 +620,106 @@ const AI = (() => {
       if (!dup) seen.push(ob);
     }
     return seen;
+  }
+  function findSupplyDemandZones(c, atrArr) {
+    const zones = [];
+    const start = Math.max(3, c.length - 220);
+    for (let i = start; i < c.length - 1; i++) {
+      const atr = atrArr[i] || (c[i].close * 0.004);
+      const disp = c[i + 1].close - c[i + 1].open;
+      const bodyNext = Math.abs(disp);
+      // Bullish Demand: impulsive up displacement (> 1.4x ATR) from a base / bearish candle
+      if (disp > 0 && bodyNext >= atr * 1.4 && c[i + 1].close > c[i].high) {
+        const baseLo = Math.min(c[i].low, c[i].open, c[i].close);
+        const baseHi = Math.max(c[i].open, c[i].close, c[i].low + (c[i].high - c[i].low) * 0.65);
+        let mitigated = false, tested = false;
+        for (let k = i + 2; k < c.length; k++) {
+          if (c[k].low <= baseHi) {
+            tested = true;
+            if (c[k].close < baseLo) { mitigated = true; break; }
+          }
+        }
+        if (!mitigated) {
+          zones.push({
+            kind: 'demand',
+            time1: c[i].time,
+            time2: c[c.length - 1].time,
+            price1: baseLo,
+            price2: baseHi,
+            origin: i,
+            tested,
+            strength: clamp(bodyNext / (atr * 2.2), 0.6, 0.92)
+          });
+        }
+      }
+      // Bearish Supply: impulsive down displacement (> 1.4x ATR) from a base / bullish candle
+      if (disp < 0 && bodyNext >= atr * 1.4 && c[i + 1].close < c[i].low) {
+        const baseHi = Math.max(c[i].high, c[i].open, c[i].close);
+        const baseLo = Math.min(c[i].open, c[i].close, c[i].high - (c[i].high - c[i].low) * 0.65);
+        let mitigated = false, tested = false;
+        for (let k = i + 2; k < c.length; k++) {
+          if (c[k].high >= baseLo) {
+            tested = true;
+            if (c[k].close > baseHi) { mitigated = true; break; }
+          }
+        }
+        if (!mitigated) {
+          zones.push({
+            kind: 'supply',
+            time1: c[i].time,
+            time2: c[c.length - 1].time,
+            price1: baseLo,
+            price2: baseHi,
+            origin: i,
+            tested,
+            strength: clamp(bodyNext / (atr * 2.2), 0.6, 0.92)
+          });
+        }
+      }
+    }
+    const unique = [];
+    for (const z of zones.reverse()) {
+      const overlap = unique.find(u => u.kind === z.kind && Math.abs((u.price1 + u.price2) / 2 - (z.price1 + z.price2) / 2) / ((z.price1 + z.price2) / 2 || 1) < 0.004);
+      if (!overlap) unique.push(z);
+      if (unique.length >= 6) break;
+    }
+    return unique;
+  }
+  function findInducements(c, sw) {
+    const idms = [];
+    const recent = sw.filter(s => s.i > c.length - 140);
+    for (let i = 1; i < recent.length - 1; i++) {
+      const prev = recent[i - 1], cur = recent[i], next = recent[i + 1];
+      // Minor swing low between two higher lows often acts as inducement before major demand/sweep
+      if (cur.kind === 'L' && prev.kind === 'L' && next.kind === 'L' && cur.price < prev.price && cur.price < next.price) {
+        let swept = false, sweepTime = null;
+        for (let k = cur.i + 1; k < c.length; k++) {
+          if (c[k].low < cur.price) { swept = true; sweepTime = c[k].time; break; }
+        }
+        idms.push({ kind: 'IDM Low', time: sweepTime || cur.time, price: cur.price, swept, confidence: swept ? 0.82 : 0.7 });
+      }
+      // Minor swing high between two lower highs often acts as inducement before major supply/sweep
+      if (cur.kind === 'H' && prev.kind === 'H' && next.kind === 'H' && cur.price > prev.price && cur.price > next.price) {
+        let swept = false, sweepTime = null;
+        for (let k = cur.i + 1; k < c.length; k++) {
+          if (c[k].high > cur.price) { swept = true; sweepTime = c[k].time; break; }
+        }
+        idms.push({ kind: 'IDM High', time: sweepTime || cur.time, price: cur.price, swept, confidence: swept ? 0.82 : 0.7 });
+      }
+    }
+    return idms.slice(-4);
+  }
+  function calcDealingRange(c, sw) {
+    const slice = c.slice(-120);
+    const swSlice = sw.filter(s => s.i >= c.length - 120);
+    const highs = swSlice.filter(s => s.kind === 'H');
+    const lows = swSlice.filter(s => s.kind === 'L');
+    const rangeHigh = highs.length ? Math.max(...highs.map(h => h.price)) : Math.max(...slice.map(x => x.high));
+    const rangeLow = lows.length ? Math.min(...lows.map(l => l.price)) : Math.min(...slice.map(x => x.low));
+    if (!isFinite(rangeHigh) || !isFinite(rangeLow) || rangeHigh <= rangeLow) return null;
+    const eq = (rangeHigh + rangeLow) / 2;
+    const startTime = slice[0].time;
+    return { rangeHigh, rangeLow, eq, startTime };
   }
   function findLiquidity(c, sw) {
     const out = [];
@@ -818,6 +918,7 @@ const AI = (() => {
     const sw = findSwings(c, cfg.sensitivity, cfg.sensitivity);
     if (sw.length < 4) return [];
     const PP = state.pricePrecision;
+    const atr = rma(trArr(c), 14);
 
     run('structure', () => {
       const st = analyzeStructure(c, sw);
@@ -833,12 +934,25 @@ const AI = (() => {
     run('liquidity', () => {
       const liq = findLiquidity(c, sw);
       for (const l of liq) out.push({ id:'ai-'+uid(), layer:'liquidity', kind:'hline', label:l.kind, time:l.sweepTime || l.time, price:l.price, color: l.swept ? '#fbbf24' : '#f0a020', dash: l.swept ? [3,3] : null, confidence: l.swept ? 0.88 : 0.76, status: l.swept ? 'confirmed' : 'active', evidence: [`${l.kind} liquidity level at ${l.price.toFixed(PP)}`, l.swept ? 'Stop-hunt wick swept level and reclaimed' : 'Resting liquidity pool / equal highs or lows'] });
+      const idms = findInducements(c, sw);
+      for (const m of idms) out.push({ id:'ai-'+uid(), layer:'liquidity', kind:'label', label: m.swept ? `${m.kind} Swept` : m.kind, time:m.time, price:m.price, color:'#f59e0b', confidence: m.confidence, status: m.swept ? 'confirmed' : 'active', evidence: ['Market maker inducement level: attracts premature retail entries ahead of sweep/reversal'] });
     });
     run('ict', () => {
+      const dr = calcDealingRange(c, sw);
+      if (dr) {
+        out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'Premium Zone (>0.5 EQ)', time1:dr.startTime, time2:c[c.length-1].time, price1:dr.eq, price2:dr.rangeHigh, color:'#ef5350', fill:'rgba(239,83,80,.05)', confidence: 0.78, status:'active', evidence: [`Dealing range ${dr.rangeLow.toFixed(PP)} – ${dr.rangeHigh.toFixed(PP)}; above 50% EQ (${dr.eq.toFixed(PP)}) favors sells/distribution`] });
+        out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'Discount Zone (<0.5 EQ)', time1:dr.startTime, time2:c[c.length-1].time, price1:dr.rangeLow, price2:dr.eq, color:'#26a69a', fill:'rgba(38,166,154,.05)', confidence: 0.78, status:'active', evidence: [`Dealing range ${dr.rangeLow.toFixed(PP)} – ${dr.rangeHigh.toFixed(PP)}; below 50% EQ (${dr.eq.toFixed(PP)}) favors buys/accumulation`] });
+        out.push({ id:'ai-'+uid(), layer:'ict', kind:'hline', label:'0.5 EQ', time:c[c.length-1].time, price:dr.eq, color:'#c084fc', width:1.2, dash:[6,4], confidence: 0.82, status:'active', evidence: ['50% Equilibrium midpoint separating Premium and Discount'] });
+      }
+      const sdZones = findSupplyDemandZones(c, atr);
+      for (const z of sdZones) {
+        const isDem = z.kind === 'demand';
+        out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: (z.tested ? 'Tested ' : 'Fresh ') + (isDem ? 'Demand Zone' : 'Supply Zone'), time1:z.time1, time2:z.time2, price1:z.price1, price2:z.price2, color: isDem ? '#10b981' : '#f43f5e', fill: isDem ? 'rgba(16,185,129,.15)' : 'rgba(244,63,94,.15)', confidence: z.strength, status: z.tested ? 'developing' : 'active', evidence: [`Institutional ${isDem ? 'Demand' : 'Supply'} zone (${z.price1.toFixed(PP)} – ${z.price2.toFixed(PP)}) backed by strong displacement`, z.tested ? 'Price has already tapped this zone' : 'Unmitigated fresh institutional zone'] });
+      }
       const fvgs = findFVGs(c);
       const obs = findOrderBlocks(c, fvgs);
-      for (const f of fvgs.filter(x => !x.filled).slice(-7)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'FVG', time1:f.time1, time2:c[c.length-1].time, price1:f.price1, price2:f.price2, color:'#a855f7', fill:'rgba(168,85,247,.12)', confidence: 0.72, status:'active', evidence: ['Fair Value Gap: 3-candle institutional imbalance'] });
-      for (const ob of obs.filter(x => !x.mitigated).slice(-6)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: (ob.swept ? 'Swept ' : '') + (ob.kind === 'bull' ? 'Bull OB' : 'Bear OB'), time1:ob.time1, time2:c[c.length-1].time, price1:ob.price1, price2:ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.14)' : 'rgba(239,83,80,.14)', confidence: ob.swept ? 0.84 : 0.74, status:'active', evidence: ['Last opposing order block before impulsive displacement', ob.swept ? 'Liquidity swept inside OB with close rejection' : 'Unmitigated institutional order block'] });
+      for (const f of fvgs.filter(x => !x.filled).slice(-6)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label:'FVG', time1:f.time1, time2:c[c.length-1].time, price1:f.price1, price2:f.price2, color:'#a855f7', fill:'rgba(168,85,247,.12)', confidence: 0.72, status:'active', evidence: ['Fair Value Gap: 3-candle institutional imbalance'] });
+      for (const ob of obs.filter(x => !x.mitigated).slice(-5)) out.push({ id:'ai-'+uid(), layer:'ict', kind:'zone', label: (ob.swept ? 'Swept ' : '') + (ob.kind === 'bull' ? 'Bull OB' : 'Bear OB'), time1:ob.time1, time2:c[c.length-1].time, price1:ob.price1, price2:ob.price2, color: ob.kind === 'bull' ? '#26a69a' : '#ef5350', fill: ob.kind === 'bull' ? 'rgba(38,166,154,.14)' : 'rgba(239,83,80,.14)', confidence: ob.swept ? 0.84 : 0.74, status:'active', evidence: ['Last opposing order block before impulsive displacement', ob.swept ? 'Liquidity swept inside OB with close rejection' : 'Unmitigated institutional order block'] });
     });
     run('sr', () => {
       const srz = findSRZones(c, sw);
@@ -882,7 +996,6 @@ const AI = (() => {
       const st = analyzeStructure(c, sw);
       const fvgs = findFVGs(c);
       const obs = findOrderBlocks(c, fvgs);
-      const atr = rma(trArr(c), 14);
       const curAtr = atr[atr.length-1] || c[c.length-1].close * 0.01;
       const recentBull = st.events.filter(e => e.dir === 'bull').slice(-1)[0];
       if (recentBull && (c.length - recentBull.bar) < 55) {
@@ -1222,20 +1335,17 @@ const Draw = (() => {
     ctx.lineWidth = isDrawingTool ? 1.2 : 1;
     ctx.setLineDash([4, 4]);
 
-    // Vertical & Horizontal pointer lines
     ctx.beginPath();
     ctx.moveTo(px, 0); ctx.lineTo(px, pr.h);
     ctx.moveTo(0, py); ctx.lineTo(pr.w, py);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Center pointer dot / ring
     ctx.fillStyle = isDrawingTool ? '#5b8cff' : '#d7deea';
     ctx.beginPath();
     ctx.arc(px, py, isDrawingTool ? 4 : 3, 0, Math.PI * 2);
     ctx.fill();
 
-    // Right price scale badge
     if (ptData && isFinite(ptData.price)) {
       const pTxt = ptData.price.toFixed(state.pricePrecision);
       ctx.font = '600 10.5px -apple-system,Segoe UI,Roboto,sans-serif';
@@ -1251,7 +1361,6 @@ const Draw = (() => {
       ctx.fillText(pTxt, badgeX + 5, badgeY + bh / 2);
     }
 
-    // Step indicator when drawing multi-point tools
     if (isDrawingTool && activeToolDef) {
       const stepTxt = activeToolDef.n
         ? `${activeToolDef.name}: pt ${Math.min(pending.length + 1, activeToolDef.n)}/${activeToolDef.n}`
@@ -2060,7 +2169,7 @@ function openAIFlyout() {
 }
 function renderAIModules() {
   const el = $('#aiModules'); if (!el) return;
-  const mods = [['structure','Structure & Price Action','real'],['trendlines','Trendlines','real'],['liquidity','Liquidity & Sweeps','real'],['ict','ICT / SMC','real'],['sr','Support/Resistance','real'],['patterns','Patterns','real'],['volume','Volume Profile','real'],['divergence','RSI Divergence','real'],['sessions','Sessions','real'],['opportunities','Opportunities','scenario']];
+  const mods = [['structure','Structure & Price Action','real'],['trendlines','Trendlines','real'],['liquidity','Liquidity, IDM & Sweeps','real'],['ict','Supply/Demand, P/D & SMC','real'],['sr','Support/Resistance','real'],['patterns','Patterns','real'],['volume','Volume Profile','real'],['divergence','RSI Divergence','real'],['sessions','Sessions','real'],['opportunities','Opportunities','scenario']];
   el.innerHTML = mods.map(([k, l, t]) => `<div class="ai-toggle"><input type="checkbox" id="mod_${k}" ${AI.cfg.modules[k] ? 'checked' : ''}><label for="mod_${k}">${l}<span class="badge ${t === 'real' ? 'real' : 'est'}">${t}</span></label></div>`).join('');
   el.onchange = () => { for (const [k] of mods) AI.cfg.modules[k] = $('#mod_' + k).checked; if (AI.cfg.active) AI.run(); };
 }
@@ -2205,60 +2314,60 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? Draw.redo() : Draw.undo(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd' && state.selectedId) { e.preventDefault(); Draw.duplicateSelected(); return; }
   if ((e.key === 'Delete' || e.key === 'Backspace') && state.selectedId) { e.preventDefault(); Draw.deleteSelected(); return; }
-  if (e.key === 'Tab') { e.preventDefault(); toggleRail(); return; }
-  if (e.key.toLowerCase() === 'g') { Draw.setTool(state.tool === 'laser' ? 'cursor' : 'laser'); return; }
-  if (e.key.toLowerCase() === 'p') { togglePresentation(); return; }
-  if (e.key.toLowerCase() === 'f') { chart.timeScale().fitContent(); scheduleOverlayRedraw(); return; }
-  if (e.key.toLowerCase() === 'i') { openIndicatorFlyout(); return; }
-  if (e.key.toLowerCase() === 's') { openSymbolFlyout(); return; }
-  if (e.key.toLowerCase() === 'l') { openLayoutFlyout(); return; }
-  if (e.key.toLowerCase() === 'a') { openAIFlyout(); return; }
+  if (e.key.toLowerCase() === 'i') openIndicatorFlyout();
+  if (e.key.toLowerCase() === 'l') openLayoutFlyout();
+  if (e.key.toLowerCase() === 'p') togglePresentation();
+  if (e.key.toLowerCase() === 'g') Draw.setTool('laser');
+  if (e.key.toLowerCase() === 'a') openAIFlyout();
 });
 
-async function init() {
-  applyTheme(); initChart(); Draw.boot($('#drawCanvas')); renderToolRail(); Draw.setTool('cursor'); AI.syncToolbarControls();
+$('#symbolBtn').onclick = openSymbolFlyout;
+$('#indBtn').onclick = openIndicatorFlyout;
+$('#layBtn').onclick = openLayoutFlyout;
+$('#aiBtn').onclick = openAIFlyout;
+$('#aiToggleBtn').onclick = () => AI.toggle();
+$('#aiRemoveBtn').onclick = () => AI.removeAll();
+$('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
+$('#presentBtn').onclick = togglePresentation;
+$('#presentExit').onclick = togglePresentation;
+$('#fsBtn').onclick = toggleFullscreen;
+$('#chartTypeSel').onchange = e => { state.chartType = e.target.value; buildMainSeries(); setMainData(); rebuildIndicators(); App.saveChartState(); };
+window.addEventListener('resize', () => { syncOverlaySize(); scheduleOverlayRedraw(); });
 
-  const seedSym = { id: 'binance:BTCUSDT', symbol: 'BTCUSDT', name: 'BTC/USDT', market: 'crypto', exchange: 'Binance', venue: 'binance', type: 'spot', base: 'BTC', quote: 'USDT', tickSize: 0.01 };
-  state.symbol = seedSym;
+/* ===== BOOT ===== */
+(async function boot() {
+  applyTheme();
+  initChart();
+  Draw.boot($('#drawCanvas'));
+  renderToolRail();
+  renderTfPills();
+  Draw.setTool('cursor');
+  AI.syncToolbarControls();
+
+  const fallbackSym = { id: 'binance:BTCUSDT', symbol: 'BTCUSDT', name: 'BTC/USDT', market: 'crypto', exchange: 'Binance', venue: 'binance', type: 'spot', base: 'BTC', quote: 'USDT', tickSize: 0.01 };
+  state.symbol = fallbackSym;
   state.candles = makeSeedCandles(220, 88000, 3600);
-  $('#symName').textContent = seedSym.name;
-  $('#symExch').textContent = seedSym.exchange;
-  $('#lgSym').textContent = seedSym.name;
+  state.pricePrecision = 2;
+  $('#symName').textContent = fallbackSym.name;
+  $('#symExch').textContent = fallbackSym.exchange;
+  $('#lgSym').textContent = fallbackSym.name;
   $('#lgTf').textContent = TF_LABEL[state.timeframe];
   buildMainSeries();
   setMainData();
-  renderTfPills();
   setLegend(state.candles[state.candles.length - 1], state.candles[state.candles.length - 2]);
-  setStatus('Instant seed ready · Syncing live markets…');
+  setStatus('Instant chart ready · Syncing live data…');
 
-  $('#symbolBtn').onclick = openSymbolFlyout;
-  $('#indBtn').onclick = openIndicatorFlyout;
-  $('#layBtn').onclick = openLayoutFlyout;
-  $('#aiBtn').onclick = () => { openAIFlyout(); if (!AI.cfg.active) AI.enable(); };
-  $('#aiToggleBtn').onclick = () => { AI.toggle(); };
-  $('#aiRemoveBtn').onclick = () => { AI.removeAll(); };
-  $('#themeBtn').onclick = () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); };
-  $('#presentBtn').onclick = togglePresentation; $('#presentExit').onclick = togglePresentation;
-  $('#fsBtn').onclick = toggleFullscreen;
-  $('#chartTypeSel').onchange = e => { state.chartType = e.target.value; buildMainSeries(); setMainData(); rebuildIndicators(); App.saveChartState(); };
+  loadCatalogCache();
 
-  const hadCache = loadCatalogCache();
-  if (hadCache) {
-    const cachedFirst = catalog.crypto.find(s => s.venue === 'binance' && s.symbol === 'BTCUSDT') || catalog.crypto[0] || seedSym;
-    await loadSymbol(cachedFirst, '1h', { restore: true });
-  }
+  Promise.all([loadCryptoCatalog(), loadForexCatalog()]).then(() => {
+    const btc = catalog.crypto.find(s => s.symbol === 'BTCUSDT') || catalog.crypto[0] || fallbackSym;
+    if (!state.symbol || state.symbol.id === fallbackSym.id) {
+      loadSymbol(btc, state.timeframe, { restore: true });
+    }
+  }).catch(() => {});
 
-  await Promise.allSettled([loadCryptoCatalog(), loadForexCatalog()]);
-  const tc = catalog.crypto.length, tf = catalog.forex.length;
-  toast(`Loaded ${tc} crypto & ${tf} Forex instruments`, 2800);
-  if (!tc && !tf) { setStatus('No market data', 'err'); return; }
-  const first = catalog.crypto.find(s => s.venue === 'binance' && s.symbol === 'BTCUSDT') || catalog.crypto[0] || catalog.forex[0];
-  state.market = first.market;
-  if (!hadCache || state.symbol.id !== first.id) {
-    await loadSymbol(first, first.market === 'crypto' ? '1h' : '1d', { restore: true });
-  }
-}
-init();
+  loadSymbol(fallbackSym, state.timeframe, { restore: true });
+})();
 </script>
 </body>
 </html>
